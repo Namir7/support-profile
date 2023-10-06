@@ -1,0 +1,46 @@
+version = 0.1
+
+# Dev
+[dev]
+[dev.global]
+[dev.deploy.parameters]
+stack_name = "lms-support-profile"
+resolve_s3 = true
+region = "eu-central-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+disable_rollback = false
+image_repositories = []
+
+# Prod
+s3_prefix = "lms-support-profile"
+[prod-br]
+[prod-br.global]
+[prod-br.global.parameters]
+stack_name = "lms-support-profile"
+resolve_s3 = true
+region = "sa-east-1"
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+disable_rollback = false
+image_repositories = []
+
+[prod-mx]
+[prod-mx.global]
+[prod-mx.global.parameters]
+stack_name = "lms-support-profile"
+resolve_s3 = true
+region = "us-west-1"
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+disable_rollback = false
+image_repositories = []
+
+[default.deploy.parameters]
+stack_name = "lms-support-profile"
+resolve_s3 = true
+s3_prefix = "lms-support-profile"
+region = "eu-central-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+image_repositories = []

@@ -1,0 +1,94 @@
+export type AssessmentsProgress<A, S> = {
+  assessments: AssessmentNode<A, S>[]
+}
+
+type AssessmentNode<A, S = Record<string, unknown>[]> = A & {
+  lecture: any
+  module: any
+  section: any
+  submissions: S[]
+}
+
+export enum AssessmentType {
+  HOMEWORK = 'homework',
+  QUIZ = 'quiz',
+  SURVEY = 'survey'
+}
+
+type MapAssessmentType<A> = (assessement: any) => A
+type MapSubmissionType<S> = (submission: any) => S
+
+export const getAssessmentsProgress = <A, S>(
+  course: any,
+  assessments: any[],
+  submissions: any[],
+  type: AssessmentType,
+  [mapAssessement, mapSubmission]: [MapAssessmentType<A>, MapSubmissionType<S>]
+): AssessmentsProgress<A, S> => {
+  const courseAssessments: AssessmentNode<A, S>[] = []
+
+  for (const assessment of assessments) {
+    const includes = course.lectures
+      .map((lecture: any) => lecture.id)
+      .includes(assessment.lecture.id)
+
+    if (includes) {
+      const assessementSubmissions = getSubmissions<S>(assessment.id, submissions, type).map(
+        mapSubmission
+      )
+
+      const lecture = course.lectures.find((lecture: any) => lecture.id === assessment.lecture.id)
+      const module = course.modules.find((module: any) => module.id === lecture.moduleId)
+      const section = course.sections.find((section: any) => section.id === module.section_id)
+
+      const courseAssessment = {
+        ...mapAssessement(assessment),
+        lecture,
+        module,
+        section,
+        submissions: assessementSubmissions
+      }
+
+      courseAssessments.push(courseAssessment)
+    }
+  }
+
+  const courseAssessmentsSorted = sortAssessmentsByStructure(courseAssessments)
+
+  return { assessments: courseAssessmentsSorted }
+}
+
+const getSubmissions = <S>(assessmentId: string, submissions: any[], type: AssessmentType): S[] =>
+  submissions
+    .filter((submission: any) => {
+      switch (type) {
+        case AssessmentType.HOMEWORK:
+          return submission.assessment && submission.assessment.id === assessmentId
+        case AssessmentType.SURVEY:
+          return submission.assessment && submission.assessment.id === assessmentId
+        case AssessmentType.QUIZ:
+          return submission.quiz && submission.quiz.id === assessmentId
+      }
+    })
+    .sort((a: any, b: any) => b.attempt - a.attempt)
+
+const sortAssessmentsByStructure = <A, S>(
+  assessmentsNodes: AssessmentNode<A, S>[]
+): AssessmentNode<A, S>[] =>
+  assessmentsNodes.sort((a, b) => {
+    const sectionDefined = a.section && b.section
+
+    if (sectionDefined && a.section.sort - b.section.sort !== 0) {
+      return a.section.sort - b.section.sort
+    }
+
+    if (a.module.sort - b.module.sort !== 0) {
+      return a.module.sort - b.module.sort
+    }
+
+    if (a.lecture.sort - b.lecture.sort !== 0) {
+      return a.lecture.sort - b.lecture.sort
+    }
+
+    return 0
+  })
