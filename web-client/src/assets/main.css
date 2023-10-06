@@ -1,0 +1,15 @@
+@import './reset.css';
+
+* {
+  font-family: futura-pt, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  padding-left: 3rem;
+  padding-right: 3rem;
+}
+
+button:hover {
+  cursor: pointer;
+}
