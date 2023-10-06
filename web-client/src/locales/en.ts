@@ -1,0 +1,79 @@
+export const en = {
+  months: {
+    1: 'January',
+    2: 'Febrary',
+    3: 'March',
+    4: 'April',
+    5: 'May',
+    6: 'June',
+    7: 'July',
+    8: 'August',
+    9: 'September',
+    10: 'October',
+    11: 'November',
+    12: 'December'
+  },
+  error: {
+    unknownError: 'unknown error',
+    networkError: 'network error',
+    serverInternalError: 'server internal error',
+    serverUnreachable: 'server unreachable',
+    permissionDenied: 'don`t have access',
+    notAuthorized: 'not authorized',
+    userIdNotProvided: 'user id not provied',
+    userIdNotUuid: 'user id is not uuid'
+  },
+  common: {
+    course: 'coruse | courses',
+    section: 'section | sections',
+    module: 'module | modules',
+    lecture: 'lecture | lectures',
+    submission: 'submission | submissions',
+    survey: 'survey | surveys',
+    webinar: 'webinar | webinars',
+    homework: 'homework | homeworks',
+    quiz: 'quiz | quizes',
+    certificate: 'certificate | certificates',
+    question: 'question | questions',
+
+    success: 'success',
+    inProgress: 'in Progress',
+    failed: 'failed',
+
+    showDetailed: 'show detailed',
+    errorLabel: 'error occured'
+  },
+  userInfo: {
+    registered: 'Registered',
+    lastSeen: 'Last seen',
+
+    lecturesCount: 'Lectures\nviewed',
+    assessmentsCount: 'Assessments\nsent',
+    forumCommentsCount: 'Forum\ncomments',
+    notesCount: 'Notes',
+    surveyCount: 'Survey',
+    webinarsCount: 'Webinars'
+  },
+  enrollment: {
+    enrolled: 'Enrolled',
+    serviceEnd: 'Service ends',
+    graduated: 'Graduated',
+    type: 'Type',
+    inactive: 'Inactive',
+    expired: 'Expired',
+    deletedSubmissions: 'deleted submissions'
+  },
+  lectureDetail: {
+    title: 'Select status for {msg}',
+    currentStatus: 'Current status'
+  },
+  submissionDetail: {
+    type: 'Type',
+    submitted: 'Submitted',
+    started: 'Started at',
+    graded: 'Graded',
+    grade: 'Grade',
+    tutor: 'Tutor',
+    deleted: 'This submission is deleted'
+  }
+}
