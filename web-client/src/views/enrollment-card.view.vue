@@ -100,7 +100,7 @@ const showTier = !props.enrollment.tier.isSingle
   &__title {
     font-size: 1.75rem;
 
-    max-width: 50%;
+    max-width: 80%;
 
     &-wrapper {
       display: flex;
@@ -140,5 +140,15 @@ const showTier = !props.enrollment.tier.isSingle
 
 .course-progress {
   margin-bottom: 1rem;
+}
+
+@media only screen and (max-width: 750px) {
+  .enrollment {
+    &__title {
+      padding-top: 1rem;
+
+      max-width: 95%;
+    }
+  }
 }
 </style>

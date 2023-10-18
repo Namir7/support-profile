@@ -91,8 +91,8 @@ defineProps({
     padding-bottom: 2rem;
     padding-top: 2rem;
 
-    grid-template-columns: minmax(250px, auto) minmax(250px, auto);
-    column-gap: 1fr;
+    // registered_block / gap / counts_block
+    grid-template-columns: minmax(250px, auto) minmax(1rem, 1fr) minmax(250px, auto);
   }
 
   &__dates {
@@ -111,12 +111,19 @@ defineProps({
     display: flex;
     flex-wrap: nowrap;
 
+    justify-content: space-evenly;
+
+    grid-column: 3;
     grid-row: 1;
 
     &-item {
       display: flex;
       flex-direction: column;
       margin-right: 2rem;
+
+      &:last-child {
+        margin-right: 0;
+      }
 
       &-value {
         text-align: center;
@@ -127,7 +134,7 @@ defineProps({
       &-label {
         text-align: center;
         line-height: 0.9rem;
-        font-size: 1rem;
+        font-size: 0.9rem;
 
         white-space: pre-line;
       }
@@ -138,11 +145,31 @@ defineProps({
 @media only screen and (max-width: 1024px) {
   .user-card {
     &__main {
-      row-gap: 2rem;
+      grid-template-columns: minmax(250px, auto);
+
+      column-gap: 0;
+      row-gap: 1rem;
     }
 
     &__counts {
+      grid-column: 1;
       grid-row: 2;
+
+      justify-content: start;
+    }
+  }
+}
+
+@media only screen and (max-width: 750px) {
+  .user-card {
+    &__counts {
+      justify-content: space-evenly;
+
+      &-item {
+        &-label {
+          font-size: 0.75rem;
+        }
+      }
     }
   }
 }

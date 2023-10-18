@@ -139,7 +139,7 @@ defineProps({
   &__walkthrough {
     &-value {
       width: fit-content;
-      
+
       padding-left: 0.5rem;
       padding-right: 0.5rem;
       margin-left: auto;
@@ -147,9 +147,46 @@ defineProps({
 
       border: 2px rgb(143, 96, 178) solid;
       font-size: 2rem;
-      // white-space: nowrap;
+      white-space: nowrap;
       border-radius: 8px;
       color: rgb(143, 96, 178);
+    }
+  }
+}
+
+@media only screen and (max-width: 750px) {
+  .enrollment {
+    &__info {
+      grid-template-columns:
+        minmax(100px, auto)
+        minmax(150px, auto)
+        1fr;
+
+      column-gap: 1rem;
+    }
+
+    &__progress {
+      &-labels {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      &-values {
+        grid-column: 2;
+        grid-row: 1;
+      }
+    }
+
+    &__description {
+      &-labels {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      &-values {
+        grid-column: 2;
+        grid-row: 2;
+      }
     }
   }
 }
