@@ -13,18 +13,16 @@ const offset = props.progress + '%'
 
 <template>
   <div class="progress-bar" id="progressBar">
-    <div class="success" id="progressBarSuccess" :style="{ width: offset }">
-      <div class="pointer" />
-    </div>
+    <div class="success" id="progressBarSuccess" :style="{ width: offset }" />
     <div v-if="showIndicator" class="indicator" :style="{ marginLeft: offset }">
-      {{ progress }}%
+      {{ progress }} %
     </div>
   </div>
 </template>
 
 <style lang="scss" scoped>
 .progress-bar {
-  height: 0.5rem;
+  height: 0.625rem;
 
   background-color: #ebeef5;
   border-radius: 5px;
@@ -38,22 +36,6 @@ const offset = props.progress + '%'
 
   border-radius: 5px;
   background-color: #389e0d;
-}
-
-.pointer {
-  display: block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-left: auto;
-
-  position: absolute;
-
-  top: -5px;
-  right: -5px;
-
-  border-radius: 50%;
-  border: 5px solid #43464b;
-  background-color: #ebeef5;
 }
 
 .indicator {

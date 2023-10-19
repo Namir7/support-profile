@@ -10,10 +10,8 @@ const _modal = ref<Modal>({
 
 type HookReturnType = [typeof _modal, (value: boolean) => void]
 
-export const useModal = (): HookReturnType => {
-  const setOpened = (value: boolean) => {
-    _modal.value.opened = value
-  }
-
-  return [_modal, setOpened]
+const setOpened = (value: boolean) => {
+  _modal.value.opened = value
 }
+
+export const useModal = (): HookReturnType => [_modal, setOpened]

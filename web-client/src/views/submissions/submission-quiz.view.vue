@@ -15,6 +15,10 @@ const submissionGradedStatus =
 const gradedClass = () => {
   let gradedClass = ''
 
+  if (props.submission.success) {
+    return 'submission-grade--success'
+  }
+
   switch (submissionGradedStatus) {
     case AssessmentGradedStatus.SUCCESS:
       gradedClass = 'submission-grade--success'

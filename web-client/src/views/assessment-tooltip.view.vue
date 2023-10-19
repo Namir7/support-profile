@@ -20,7 +20,8 @@ defineProps({
       {{ assessment.section.title }}
     </p>
     <p class="assessment-tooltip__module-title">
-      {{ $t('common.module', 2) }} {{ assessment.module.number }}:
+      <span class="upper"> {{ $t('common.module', 1) }} </span>
+      {{ assessment.module.customNumber || assessment.module.number }}:
       {{ assessment.module.title }}
     </p>
 
@@ -51,12 +52,19 @@ defineProps({
   font-weight: 900;
 }
 
+.upper {
+  text-transform: capitalize;
+}
+
 .assessment-tooltip {
   display: block;
 
   width: fit-content;
   height: fit-content;
   padding: 1.2rem;
+
+  min-width: 200px;
+  max-width: 250px;
 
   position: absolute;
   left: 30px;
@@ -68,7 +76,6 @@ defineProps({
   font-size: 0.7rem;
   color: black;
   background-color: white;
-  white-space: nowrap;
 
   &__section-title {
     font-weight: 900;

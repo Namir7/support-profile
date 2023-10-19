@@ -4,6 +4,7 @@ import { LectureDetail, useLectureDetail } from '../composables/use-lecture-deta
 import { CourseStructure } from '../helpers/get-course-structure'
 import { useModal } from '../ui-state/use-modal.ui-state'
 import { getLectureStatus, LectureStatus } from '../helpers/get-lecture-status'
+import { getSectionRequired, SectionRequired } from '../helpers/get-section-required'
 
 defineProps({
   structure: Object as PropType<CourseStructure>
@@ -15,6 +16,23 @@ const [_modal, setModal] = useModal()
 const [_lectureDetail, setLectureDetail] = useLectureDetail()
 
 const moduleLabel = (index) => `M${index}`
+
+const sectionClassess = (section): string[] => {
+  let requiredClass = ''
+
+  const required = getSectionRequired(section)
+
+  switch (required) {
+    case SectionRequired.REQUIRED:
+      requiredClass = 'course-progress__section--required'
+      break
+    case SectionRequired.NON_REQUIRED:
+      requiredClass = 'course-progress__section--non-required'
+      break
+  }
+
+  return [requiredClass]
+}
 
 const lectureStatus = (lectureId: string) => getLectureStatus(lectureId, lectureProgress.value)
 
@@ -58,7 +76,7 @@ const modulesExist = (section) => section.modules.length
 <template>
   <div class="course-progress">
     <div v-for="section in structure.sections" :key="section.id" class="course-progress__section">
-      <div v-if="modulesExist(section)">
+      <div v-if="modulesExist(section)" :class="sectionClassess(section)">
         <p class="course-progress__section-title">{{ section.title }}</p>
         <div class="course-progress__section-content">
           <div
@@ -148,6 +166,15 @@ const modulesExist = (section) => section.modules.length
     &-content {
       display: flex;
     }
+
+    &--non-required > &-title {
+      color: rgb(134, 84, 205);
+    }
+
+    &--non-required > &-title::before {
+      content: '*';
+      margin-right: 0.25rem;
+    }
   }
 
   &__module {
@@ -187,8 +214,8 @@ const modulesExist = (section) => section.modules.length
     }
 
     &--non-required {
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
 
       border-radius: 50%;
     }
@@ -209,5 +236,9 @@ const modulesExist = (section) => section.modules.length
       background-color: #f63c4e;
     }
   }
+}
+
+.course-progress__lecture--success.course-progress__lecture--non-required {
+  background-color: rgb(134, 84, 205);
 }
 </style>

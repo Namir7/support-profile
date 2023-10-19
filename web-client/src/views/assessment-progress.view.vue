@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import AssessmentsTooltipView from './assessment-tooltip.view.vue'
+import AssessmentTooltipView from './assessment-tooltip.view.vue'
 
 import { PropType, ref } from 'vue'
 import {
   getAssessmentGradedStatus as gradedStatus,
   getAssessmentProgressStatus as assessmentStatus,
   getBestScore as bestScore,
+  getAssessmentSuccess as successStatus,
   AssessmentStatus,
   AssessmentGradedStatus,
   getAssessmentProgressStatus
@@ -35,7 +36,7 @@ const assessmentClasses = (assessment): string[] => {
   }
 
   if (progressStatus === AssessmentStatus.GRADED) {
-    const _gradedStatus = gradedStatus(assessment)
+    const _gradedStatus = successStatus(assessment) || gradedStatus(assessment)
 
     gradedClass =
       _gradedStatus === AssessmentGradedStatus.SUCCESS
@@ -104,7 +105,7 @@ const handleClick = (assessment) => {
         {{ bestScore(assessment) }}
       </span>
 
-      <AssessmentsTooltipView
+      <AssessmentTooltipView
         v-if="tooltipVisible && tooltipAssessment.id === assessment.id"
         class="assessment-tooltip"
         :assessment="assessment"

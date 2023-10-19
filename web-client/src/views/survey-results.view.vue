@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import FileIcon from '../icons/file.icon.vue'
+
 import { PropType, ref } from 'vue'
 import { AnswerNode, QuestionType } from '../helpers/assessments/get-surveys-result'
 
@@ -6,11 +8,23 @@ defineProps({
   surveys: Object as PropType<any[]>
 })
 
-const showAnswers = ref(false)
+const showAnswers = ref([])
 
-const handleClick = () => {
-  showAnswers.value = !showAnswers.value
+const handleClick = (index: number) => {
+  showAnswers.value = toogleOpened(index, showAnswers.value)
 }
+
+const toogleOpened = (index: number, acc: number[]) => {
+  const alreadyOpened = showAnswers.value.includes(index)
+
+  if (alreadyOpened) {
+    return acc.filter((i) => index !== i)
+  } else {
+    return [...acc, index]
+  }
+}
+
+const opened = (index: number) => showAnswers.value.includes(index)
 
 const submission = (survey) => survey.submissions[0]
 
@@ -19,12 +33,12 @@ const questionType = (answer: AnswerNode) => answer.question.type
 
 <template>
   <div v-for="(survey, index) in surveys" :key="survey.id" class="survey">
-    <div class="survey-title" @click="handleClick">
+    <div class="survey-title" @click="handleClick(index)">
       <span class="survey-label">Survey {{ index + 1 }}: </span>
       <span class="survey-value">{{ survey.title }}</span>
     </div>
 
-    <ul v-if="showAnswers" class="survey-answers">
+    <ul v-if="opened(index)" class="survey-answers">
       <li
         class="survey-answer"
         v-for="(answer, index) in submission(survey).answers"
@@ -36,12 +50,6 @@ const questionType = (answer: AnswerNode) => answer.question.type
         <div>
           <p class="survey-answer__question">{{ answer.question.title }}</p>
 
-          <ul v-if="questionType(answer) === QuestionType.MULTICHOICE">
-            <li v-for="subAnswer in answer.value" :key="subAnswer">
-              <p class="survey-answer__value">{{ subAnswer }}</p>
-            </li>
-          </ul>
-
           <p
             v-if="questionType(answer) === QuestionType.SINGLE_CHOICE"
             class="survey-answer__value"
@@ -49,12 +57,33 @@ const questionType = (answer: AnswerNode) => answer.question.type
             {{ answer.value }}
           </p>
 
-          <p
-            v-if="questionType(answer) === QuestionType.SHORT_ANSWER"
-            class="survey-answer__value"
-          >
+          <ul v-if="questionType(answer) === QuestionType.MULTICHOICE">
+            <li v-for="subAnswer in answer.value" :key="subAnswer">
+              <p class="survey-answer__value">{{ subAnswer }}</p>
+            </li>
+          </ul>
+
+          <p v-if="questionType(answer) === QuestionType.RATE" class="survey-answer__value">
             {{ answer.value }}
           </p>
+
+          <p v-if="questionType(answer) === QuestionType.TRUE_FALSE" class="survey-answer__value">
+            {{ answer.value }}
+          </p>
+
+          <p v-if="questionType(answer) === QuestionType.SHORT_ANSWER" class="survey-answer__value">
+            {{ answer.value }}
+          </p>
+
+          <ul v-if="questionType(answer) === QuestionType.FILE_UPLOAD">
+            <p class="survey-answer__value">
+              {{ answer.value }}
+            </p>
+            <li v-for="file in answer.files" :key="file.id" class="survey-answer__file">
+              <FileIcon class="survey-answer__file-icon" />
+              <a class="survey-answer__file-label" :href="file.url"> {{ file.name }} </a>
+            </li>
+          </ul>
         </div>
       </li>
     </ul>
@@ -125,6 +154,27 @@ const questionType = (answer: AnswerNode) => answer.question.type
   &__question {
     color: black;
     font-weight: 900;
+  }
+
+  &__file {
+    display: flex;
+    align-items: center;
+
+    margin-top: 0.5rem;
+
+    &-icon {
+      margin-right: 0.5rem;
+    }
+
+    &-label {
+      text-decoration: none;
+
+      color: black;
+
+      &:hover {
+        opacity: 0.75;
+      }
+    }
   }
 }
 </style>

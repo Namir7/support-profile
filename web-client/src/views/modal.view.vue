@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import CrossIcon from '../icons/cross.icon.vue'
+
 import { watch } from 'vue'
 import { useLectureDetail } from '../composables/use-lecture-detail'
 import { useModal } from '../ui-state/use-modal.ui-state'
@@ -24,7 +26,9 @@ const handleClose = () => {
 <template>
   <div class="modal-wrapper">
     <div class="modal">
-      <button class="close-button" @click="handleClose">X</button>
+      <button class="close-button" @click="handleClose">
+        <CrossIcon class="close-icon" />
+      </button>
       <div class="modal__content">
         <div id="modalContent" />
       </div>
@@ -33,6 +37,11 @@ const handleClose = () => {
 </template>
 
 <style lang="scss" scoped>
+.close-icon {
+  width: 15px;
+  height: 15px;
+}
+
 .close-button {
   position: absolute;
 
@@ -44,22 +53,20 @@ const handleClose = () => {
 }
 
 .modal {
+  width: fit-content;
   margin-left: auto;
   margin-right: auto;
   padding: 2rem;
 
-  width: fit-content;
-
-  background-color: white;
-
   position: relative;
 
+  background-color: white;
   border-radius: 5px;
 
   &-wrapper {
     width: 100vw;
     height: 100vh;
-    padding-top: 25%;
+    padding-top: 25vh;
 
     position: fixed;
     top: 0;

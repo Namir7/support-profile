@@ -15,7 +15,9 @@ type SubmissionNode = {
   id: string
   status: string
   attempt: number
+  isQuestion: boolean
   tutor: string
+  success: boolean
   score: number
   submittedAt: Date
   gradedAt: Date
@@ -47,6 +49,8 @@ const mapHomework = (homework: any): HomeworkNode => ({
 const mapSubmission = (submission: any): SubmissionNode => ({
   id: submission.id,
   status: submission.status,
+  isQuestion: submission.isQuestion,
+  success: !!submission.success,
   attempt: submission.attempt,
   tutor: submission.tutor.name,
   score: submission.score,

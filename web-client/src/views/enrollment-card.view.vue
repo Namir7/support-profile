@@ -133,9 +133,6 @@ const showTier = !props.enrollment.tier.isSingle
     font-weight: bold;
 
     font-size: 0.85rem;
-
-    position: relative;
-    top: -0.5rem;
   }
 
   &__info-section {

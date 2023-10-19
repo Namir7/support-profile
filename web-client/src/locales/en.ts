@@ -17,7 +17,7 @@ export const en = {
     commonMessage: 'Error occured'
   },
   common: {
-    course: 'coruse | courses',
+    course: 'course | courses',
     section: 'section | sections',
     module: 'module | modules',
     lecture: 'lecture | lectures',
@@ -56,7 +56,7 @@ export const en = {
   },
   lectureDetail: {
     title: 'Select status for {msg}',
-    currentStatus: 'Current status'
+    currentStatus: 'current status'
   },
   submissionDetail: {
     type: 'Type',

@@ -3,6 +3,7 @@ import UserCardView from './user-card.view.vue'
 
 import { PropType } from 'vue'
 import { useDetailed } from '../helpers/use-detailed'
+import { useLoading, withLoading } from '../ui-state/use-loading.ui-state'
 
 const props = defineProps({
   user: Object as PropType<any>,
@@ -11,12 +12,14 @@ const props = defineProps({
 })
 
 const [detailed, showDeatiled] = useDetailed()
+const [loading] = useLoading('FETCH_DETAILED')
 
-const expandDetailed = async () => {
-  await props.fetchDetailed()
+const expandDetailed = () =>
+  withLoading('FETCH_DETAILED', async () => {
+    await props.fetchDetailed()
 
-  showDeatiled()
-}
+    showDeatiled()
+  })
 
 const showCertificatesSection = !!props.certificates.length
 </script>
@@ -25,7 +28,12 @@ const showCertificatesSection = !!props.certificates.length
   <main>
     <section class="support-profile__section">
       <UserCardView :user="user" />
-      <button v-if="!detailed" class="expand-detailed-btn" @click="expandDetailed">
+      <button
+        v-if="!detailed"
+        :disabled="loading"
+        class="expand-detailed-btn"
+        @click="expandDetailed"
+      >
         {{ $t('userInfo.showDetailed') }}
       </button>
     </section>
@@ -33,7 +41,7 @@ const showCertificatesSection = !!props.certificates.length
       <slot name="enrollments" />
     </section>
     <section v-if="showCertificatesSection" class="support-profile__section certificates-section">
-      <h2>{{ $t('common.certificate', 2) }}</h2>
+      <h2 class="certificates-section__title">{{ $t('common.certificate', 2) }}</h2>
       <div class="certificates-container">
         <slot name="certificates" />
       </div>
@@ -58,9 +66,21 @@ const showCertificatesSection = !!props.certificates.length
   right: 2rem;
 
   z-index: 100;
+
+  &:disabled {
+    opacity: 0.7;
+
+    cursor: wait;
+  }
 }
 
 .certificates-section {
+  &__title {
+    border-bottom: 1px solid #d5d9de;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+
   & .certificates-container {
     display: flex;
     justify-content: flex-start;
