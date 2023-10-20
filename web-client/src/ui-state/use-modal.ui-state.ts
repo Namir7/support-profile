@@ -5,7 +5,7 @@ type Modal = {
 }
 
 const _modal = ref<Modal>({
-  opened: false
+  opened: false,
 })
 
 type HookReturnType = [typeof _modal, (value: boolean) => void]

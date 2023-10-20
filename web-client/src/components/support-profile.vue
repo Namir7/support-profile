@@ -35,8 +35,6 @@ provide('lectureProgress', lectureProgress)
 provide('surveysAnswers', surveysAnswers)
 
 const fetchDetailed = async () => {
-  await new Promise((resolve) => setTimeout(() => resolve(true), 3000))
-
   const { data: detailed } = await withErrorAsync(() => fetchSupportProfile(userId, 'DETAILED'))
 
   courses.value = detailed.courses
