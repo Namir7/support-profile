@@ -17,7 +17,7 @@ export const pt = {
     course: 'curso | cursos',
     section: 'seção | seções',
     module: 'módulo | módulos',
-    lecture: 'palestra | palestras',
+    lecture: 'aula | aulas',
     survey: 'enquete | pesquisas',
     webinar: 'webinário | webinários',
     homework: 'tarefa de casa | tarefas de casa',
@@ -26,7 +26,7 @@ export const pt = {
 
     success: 'sucesso',
     inProgress: 'em andamento',
-    failed: 'fracassado'
+    failed: 'falhou'
   },
   userInfo: {
     registered: 'Registrado',
@@ -40,7 +40,7 @@ export const pt = {
   },
   lectureDetail: {
     title: 'Selecione o status para {msg}',
-    currentStatus: 'Status atual'
+    currentStatus: 'status atual',
   },
   enrollment: {
     enrolled: 'Inscrito',

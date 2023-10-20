@@ -9,6 +9,7 @@ import { fetchSupportProfile } from '../api'
 import { getParams } from '../utils/get-params'
 import { withError, withErrorAsync } from '../composables/use-error.composable'
 import { useLectureDetail } from '../composables/use-lecture-detail'
+import { sortEnrollments } from '../helpers/sort-enrollments'
 
 const {
   data: { userId }
@@ -55,7 +56,7 @@ const courseProgress = (enrollment: any) =>
   <SupportProfileView :user="user" :certificates="certificates" :fetch-detailed="fetchDetailed">
     <template #enrollments>
       <Enrollment
-        v-for="enrollment in enrollments"
+        v-for="enrollment in sortEnrollments(enrollments)"
         :key="enrollment.id"
         :enrollment="enrollment"
         :courseProgress="courseProgress(enrollment)"

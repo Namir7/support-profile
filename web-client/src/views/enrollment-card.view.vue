@@ -4,6 +4,7 @@ import InfoSectionView from '../views/enrollment-info-section.view.vue'
 import ProgressBarView from '../components-ui/progress-bar.view.vue'
 
 import { PropType } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useDetailed } from '../helpers/use-detailed'
 
 const props = defineProps({
@@ -12,12 +13,22 @@ const props = defineProps({
 })
 
 const [detailed] = useDetailed()
+const { t } = useI18n()
 
 const healthScore = Number(props.enrollment.healthScore)
 
 const healthscoreBadge = props.enrollment.healthScore
-const inactiveBadge = !props.enrollment.active
-const expiredBadge = props.enrollment.dateTo && new Date() > new Date(props.enrollment.dateTo)
+
+const statusBadge = () => {
+  const inactive = !props.enrollment.active
+  const expired = props.enrollment.dateTo && new Date() > new Date(props.enrollment.dateTo)
+
+  if (inactive) {
+    return t('enrollment.inactive')
+  } else if (expired) {
+    return t('enrollment.expired')
+  } else return null
+}
 
 const showVersion = props.enrollment.course.version > 1
 const showTier = !props.enrollment.tier.isSingle
@@ -37,12 +48,9 @@ const showTier = !props.enrollment.tier.isSingle
       <div v-if="healthscoreBadge" class="enrollment__healthscore-badge enrollment__badge">
         <HealtScoreBadgeView :healthscore="healthScore" />
       </div>
-      <div v-if="inactiveBadge" class="enrollment__badge">
-        <span class="enrollment__inactive-badge">{{ $t('enrollment.inactive') }}</span>
-      </div>
 
-      <div v-if="expiredBadge" class="enrollment__badge">
-        <span class="enrollment__expired-badge">{{ $t('enrollment.expired') }}</span>
+      <div v-if="statusBadge()" class="enrollment__badge">
+        <span class="enrollment__status-badge">{{ statusBadge() }}</span>
       </div>
     </div>
 
@@ -80,7 +88,8 @@ const showTier = !props.enrollment.tier.isSingle
 }
 
 .enrollment__inactive-badge,
-.enrollment__expired-badge {
+.enrollment__expired-badge,
+.enrollment__status-badge {
   padding: 0.5rem 0.75rem;
 
   line-height: 1rem;

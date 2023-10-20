@@ -34,3 +34,13 @@ export const getBestScore = (assessment: any) =>
   assessment.submissions
     .map(({ score }) => score)
     .reduce((best: number, current: number) => Math.max(current, best), 0)
+
+export const getAssessmentSuccess = (assessment: any): AssessmentGradedStatus => {
+  for (const { success } of assessment.submissions) {
+    if (success) {
+      return AssessmentGradedStatus.SUCCESS
+    }
+  }
+
+  return AssessmentGradedStatus.FAILED
+}

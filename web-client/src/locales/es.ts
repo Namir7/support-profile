@@ -17,7 +17,7 @@ export const es = {
     course: 'curso | cursos',
     section: 'sección | secciones',
     module: 'módulo | módulos',
-    lecture: 'conferencia | conferencias',
+    lecture: 'lección | leccións',
     survey: 'encuesta | encuestas',
     webinar: 'seminario web | seminarios web',
     homework: 'tarea | tareas escolares',
@@ -48,7 +48,7 @@ export const es = {
   },
   lectureDetail: {
     title: 'Seleccionar estado para {msg}',
-    currentStatus: 'Estado actual'
+    currentStatus: 'estado actual'
   },
   submissionTooltip: {
     type: 'Tipo',

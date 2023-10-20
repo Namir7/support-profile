@@ -40,35 +40,51 @@ const handleFailed = async () => {
       <h3 class="lecture-detail__title">{{ $t('lectureDetail.title') }} {{ title }}</h3>
 
       <div class="lecture-detail__course-description">
+        <div>
+          <span class="upper"> {{ $t('common.course') }}: </span>
+          <span class="bold">{{ course.title }}</span>
+        </div>
         <p>
-          {{ $t('common.course') }}: <span class="bold">{{ course.title }}</span>
+          <span class="upper"> {{ $t('common.module') }}: </span>
+          <span class="bold">{{ module.title }}</span>
         </p>
         <p>
-          {{ $t('common.module') }}: <span class="bold">{{ module.title }}</span>
+          <span class="upper"> {{ $t('common.lecture') }}: </span>
+          <span class="bold">{{ lecture.title }}</span>
         </p>
         <p>
-          {{ $t('common.lecture') }}: <span class="bold">{{ lecture.title }}</span>
-        </p>
-        <p>
-          {{ $t('lectureDetail.currentStatus') }}: <span class="bold">{{ lecture.status }}</span>
+          <span class="upper"> {{ $t('lectureDetail.currentStatus') }}: </span>
+          <span class="bold">{{ lecture.status }}</span>
         </p>
       </div>
 
       <div class="lecture-detail__actions">
         <button
-          class="lecture-detail__actions-button lecture-detail__actions-button--success"
+          :class="[
+            'lecture-detail__actions-button',
+            'lecture-detail__actions-button--success',
+            'upper'
+          ]"
           @click="handleSuccess"
         >
           {{ $t('common.success') }}
         </button>
         <button
-          class="lecture-detail__actions-button lecture-detail__actions-button--in-progress"
+          :class="[
+            'lecture-detail__actions-button',
+            'lecture-detail__actions-button--in-progress',
+            'upper'
+          ]"
           @click="handleInProgress"
         >
           {{ $t('common.inProgress') }}
         </button>
         <button
-          class="lecture-detail__actions-button lecture-detail__actions-button--failed"
+          :class="[
+            'lecture-detail__actions-button',
+            'lecture-detail__actions-button--failed',
+            'upper'
+          ]"
           @click="handleFailed"
         >
           {{ $t('common.failed') }}
@@ -83,7 +99,14 @@ const handleFailed = async () => {
   font-weight: bold;
 }
 
+.upper {
+  text-transform: capitalize;
+}
+
 .lecture-detail {
+  max-width: 35vw;
+  min-width: 25vw;
+
   &__title {
     margin-bottom: 1rem;
   }
@@ -94,7 +117,7 @@ const handleFailed = async () => {
 
   &__actions {
     display: flex;
-    justify-content: space-evenly;
+    justify-content: space-between;
 
     &-button {
       padding: 1rem 1.5rem;
@@ -102,6 +125,7 @@ const handleFailed = async () => {
       border-radius: 30px;
       border: none;
       color: white;
+
       &--success {
         background-color: #4bb543;
       }
@@ -114,6 +138,14 @@ const handleFailed = async () => {
         background-color: #f63c4e;
       }
     }
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  .lecture-detail {
+    width: 400px;
+    min-width: 400px;
+    max-width: 400px;
   }
 }
 </style>

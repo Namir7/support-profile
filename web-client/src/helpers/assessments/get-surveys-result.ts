@@ -4,7 +4,10 @@ import { AssessmentType, getAssessmentsProgress } from './get-assessments-progre
 export enum QuestionType {
   SINGLE_CHOICE = 'singleChoice',
   MULTICHOICE = 'multiChoice',
-  SHORT_ANSWER = 'shortAnswer'
+  RATE = 'rate',
+  TRUE_FALSE = 'trueFalse',
+  SHORT_ANSWER = 'shortAnswer',
+  FILE_UPLOAD = 'upload'
 }
 
 export type SurveysResults = {
@@ -25,7 +28,15 @@ type SubmissionNode = {
 export type AnswerNode = {
   id: string
   value: string | string[]
+
+  files?: FileNode[]
   question: QuestionNode
+}
+
+type FileNode = {
+  id: string
+  name: string
+  url: string
 }
 
 type QuestionNode = {
@@ -68,18 +79,27 @@ const mapSurvey = (survey: any): SurveyNode => ({
 
 const mapAnswer = (answer: any): AnswerNode => {
   let answerValue: string | string[] = ''
+  let files: FileNode[] | null = null
 
   if (answer.question.type === QuestionType.SINGLE_CHOICE) {
-    answerValue = answer.data.value
+    answerValue = answer.data.isUserInput ? answer.data.userInput : answer.data.value
   } else if (answer.question.type === QuestionType.MULTICHOICE) {
-    answerValue = answer.data.map(({ value }) => value)
+    answerValue = answer.data.map(({ value, userInput, isUserInput }) => isUserInput ? userInput : value)
+  } else if (answer.question.type === QuestionType.RATE) {
+    answerValue = answer.data.value
+  } else if (answer.question.type === QuestionType.TRUE_FALSE) {
+    answerValue = answer.data.value
   } else if (answer.question.type === QuestionType.SHORT_ANSWER) {
     answerValue = cleanHTML(answer.data.userInput)
+  } else if(answer.question.type === QuestionType.FILE_UPLOAD) {
+    answerValue = cleanHTML(answer.data.userInput)
+    files = answer.files.map(mapFiles)
   }
 
   return {
     id: answer.id,
     value: answerValue,
+    ...(files && { files }),
     question: mapQuestion(answer.question)
   }
 }
@@ -88,4 +108,10 @@ const mapQuestion = (question: any): QuestionNode => ({
   id: question.id,
   type: question.type,
   title: question.title
+})
+
+const mapFiles = (file: any): FileNode => ({
+  id: file.id,
+  name: `${file.title}.${file.extension}`,
+  url: file.url
 })

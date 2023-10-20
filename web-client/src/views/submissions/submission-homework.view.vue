@@ -12,6 +12,8 @@ enum SubmissionStatus {
   GRADED = 'graded'
 }
 
+console.log('submission', props.submission)
+
 const submissionGradedStatus =
   props.submission.score >= props.assessment.passingScore
     ? AssessmentGradedStatus.SUCCESS
@@ -23,6 +25,10 @@ const submissionSubmittedStatus = props.submission.gradedAt
 
 const gradedClass = () => {
   let gradedClass = ''
+
+  if (props.submission.success) {
+    return 'submission-grade--success'
+  }
 
   switch (submissionGradedStatus) {
     case AssessmentGradedStatus.SUCCESS:
@@ -61,10 +67,14 @@ const showDeleted = props.assessment.deleted
           <span class="bold">{{ getDate(submission.gradedAt) }}</span>
         </p>
 
-        <div class="submission-grade" :class="gradedClass()">
+        <div v-if="!submission.isQuestion" class="submission-grade" :class="gradedClass()">
           <span class="submission-grade-label">Grade: </span>
           <span class="submission-grade-value bold">{{ submission.score }}%</span>
         </div>
+
+        <p class="submission-question-label upper">
+          {{ $t('common.question') }}
+        </p>
 
         <p>
           {{ $t('submissionDetail.tutor') }}: <span class="bold">{{ submission.tutor }}</span>
@@ -83,6 +93,10 @@ const showDeleted = props.assessment.deleted
   font-weight: 900;
 }
 
+.upper {
+  text-transform: capitalize;
+}
+
 .submission {
   display: flex;
 
@@ -93,6 +107,11 @@ const showDeleted = props.assessment.deleted
 
     font-weight: 900;
     color: rgb(151, 150, 150);
+  }
+
+  &-question-label {
+    color: gray;
+    font-weight: 900;
   }
 
   &-grade {
