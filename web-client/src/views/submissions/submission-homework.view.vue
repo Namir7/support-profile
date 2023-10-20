@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { AssessmentGradedStatus } from '../../helpers/get-assessment-status'
 import { getDate } from '../../utils/get-date-formatted'
+import { upper } from '../../utils/upper'
 
 const props = defineProps({
   submission: Object,
@@ -11,8 +12,6 @@ enum SubmissionStatus {
   SUBMITTED = 'submitted',
   GRADED = 'graded'
 }
-
-console.log('submission', props.submission)
 
 const submissionGradedStatus =
   props.submission.score >= props.assessment.passingScore
@@ -53,27 +52,27 @@ const showDeleted = props.assessment.deleted
     <div>
       <div v-if="showType" class="submission-type">
         <span class="submission-type-label">{{ $t('submissionDetail.type') }}: </span>
-        <span class="submission-type-value bold">{{ assessment.type }}</span>
+        <span class="submission-type-value bold">{{ upper(assessment.type) }}</span>
       </div>
 
       <p>
         {{ $t('submissionDetail.submitted') }}:
-        <span class="bold">{{ getDate(submission.submittedAt) }}</span>
+        <span class="bold">{{ getDate(submission.submittedAt, { trim: true }) }}</span>
       </p>
 
       <div v-if="submissionSubmittedStatus === SubmissionStatus.GRADED">
         <p>
           {{ $t('submissionDetail.graded') }}:
-          <span class="bold">{{ getDate(submission.gradedAt) }}</span>
+          <span class="bold">{{ getDate(submission.gradedAt, { trim: true }) }}</span>
         </p>
 
         <div v-if="!submission.isQuestion" class="submission-grade" :class="gradedClass()">
-          <span class="submission-grade-label">Grade: </span>
+          <span class="submission-grade-label">{{ $t('submissionDetail.grade') }}: </span>
           <span class="submission-grade-value bold">{{ submission.score }}%</span>
         </div>
 
-        <p class="submission-question-label upper">
-          {{ $t('common.question') }}
+        <p v-if="submission.isQuestion" class="submission-question-label upper">
+          {{ upper($t('common.question')) }}
         </p>
 
         <p>
@@ -82,7 +81,7 @@ const showDeleted = props.assessment.deleted
       </div>
 
       <p v-if="showDeleted" class="submission-deleted-label">
-        {{ $t('submissionDetail.deleted') }}
+        {{ $t('deletedReason.' + submission.deletedReason) }}
       </p>
     </div>
   </div>
@@ -91,10 +90,6 @@ const showDeleted = props.assessment.deleted
 <style lang="scss" scoped>
 .bold {
   font-weight: 900;
-}
-
-.upper {
-  text-transform: capitalize;
 }
 
 .submission {

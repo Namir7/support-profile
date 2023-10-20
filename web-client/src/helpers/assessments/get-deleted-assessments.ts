@@ -1,3 +1,4 @@
+import { getDeletedReason, type DeletedReason } from '../get-deleted-submission-reason'
 import { AssessmentType } from './get-assessments-progress'
 
 enum SubmissionStatus {
@@ -14,6 +15,7 @@ export type DeletedAssessmentNode = {
   type: AssessmentType
   submissions: SubmissionNode[]
   deleted: true
+  required: boolean
 
   lecture: any
   module: any
@@ -25,6 +27,7 @@ export type SubmissionNode = {
   attempt: number
   score: number
   status?: SubmissionStatus
+  deletedReason: DeletedReason
   gradedAt: Date
   submittedAt: Date
   startedAt: Date
@@ -42,9 +45,17 @@ export const getDeletedAssessments = (
 
     const mappedSubmission = mapDeletedSubmission(submission)
 
-    const assessement = mapDeletedAssessment(submission.assessment, submission)
+    const condidateIndex = deletedAssessments.findIndex(
+      ({ id }) => id === submission.assessment.id
+    )
 
-    deletedAssessments.push({ ...assessement, submissions: [mappedSubmission] })
+    if (condidateIndex !== -1) {
+      deletedAssessments[condidateIndex].submissions.push(mappedSubmission)
+    } else {
+      const assessement = mapDeletedAssessment(submission.assessment, submission)
+
+      deletedAssessments.push({ ...assessement, submissions: [mappedSubmission] })
+    }
   }
 
   return { assessments: deletedAssessments }
@@ -57,6 +68,7 @@ const mapDeletedAssessment = (assessment: any, submission: any): DeletedAssessme
   module: submission.module,
   type: mapAssessmentType(assessment.type),
   deleted: true,
+  required: assessment.required,
   submissions: submission
 })
 
@@ -65,6 +77,7 @@ const mapDeletedSubmission = (submission: any): SubmissionNode => ({
   attempt: submission.attempt,
   score: submission.score,
   gradedAt: submission.gradedAt,
+  deletedReason: getDeletedReason(submission),
   submittedAt: submission.submittedAt,
   startedAt: submission.created,
   tutor: submission.tutor.name,

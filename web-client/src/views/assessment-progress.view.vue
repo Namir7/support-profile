@@ -11,15 +11,28 @@ import {
   AssessmentGradedStatus,
   getAssessmentProgressStatus
 } from '../helpers/get-assessment-status'
+import { getTutorUIUrl } from '../utils/get-tutor-ui-url'
 
 defineProps({
   assessments: Object as PropType<any[]>
 })
 
 const assessmentClasses = (assessment): string[] => {
+  let typeClass = ''
   let progressClass = ''
   let gradedClass = ''
   let requiredClass = ''
+  let questionableClass = ''
+  let deletedClass = ''
+
+  switch (assessment.type) {
+    case 'homework':
+      typeClass = 'assessments-progress__assessment--homework'
+      break
+    case 'survey':
+      typeClass = 'assessments-progress__assessment--survey'
+      break
+  }
 
   const progressStatus = assessmentStatus(assessment)
 
@@ -29,6 +42,9 @@ const assessmentClasses = (assessment): string[] => {
       break
     case AssessmentStatus.SUBMITTED:
       progressClass = 'assessments-progress__assessment--submitted'
+      break
+    case AssessmentStatus.DECLINED:
+      progressClass = 'assessments-progress__assessment--declined'
       break
     case AssessmentStatus.GRADED:
       progressClass = 'assessments-progress__assessment--graded'
@@ -44,11 +60,19 @@ const assessmentClasses = (assessment): string[] => {
         : 'assessments-progress__assessment--grade-failed'
   }
 
+  const isQuestionable = assessment.submissions.every(({ isQuestion }) => isQuestion)
+
+  if (isQuestionable) {
+    questionableClass = 'assessments-progress__assessment--questionable'
+  }
+
   requiredClass = assessment.required
     ? 'assessments-progress__assessment--required'
     : 'assessments-progress__assessment--non-required'
 
-  return [progressClass, gradedClass, requiredClass]
+  deletedClass = assessment.deleted ? 'assessments-progress__assessment--deleted' : ''
+
+  return [typeClass, progressClass, gradedClass, requiredClass, questionableClass, deletedClass]
 }
 
 const tooltipVisible = ref(false)
@@ -69,7 +93,15 @@ const handleMouseLeave = () => {
 }
 
 const handleClick = (assessment) => {
-  console.log('assessment', assessment)
+  if (assessment.submissions.length && assessment.type === 'homework') {
+    const base = getTutorUIUrl()
+
+    const lastSubmission = assessment.submissions[assessment.submissions.length - 1]
+
+    const url = base + '/submission/' + lastSubmission.id
+
+    window.open(url, '_blank').focus()
+  }
 }
 </script>
 
@@ -85,21 +117,58 @@ const handleClick = (assessment) => {
       @click="() => handleClick(assessment)"
     >
       <span
-        v-if="assessmentStatus(assessment) === AssessmentStatus.NOT_SUBMITTED"
+        v-if="
+          assessment.type === 'survey' && assessmentStatus(assessment) === AssessmentStatus.GRADED
+        "
+        class="assessments-progress__assessment-inner"
+      >
+        S
+      </span>
+
+      <span
+        v-if="
+          assessment.type === 'survey' &&
+          assessmentStatus(assessment) === AssessmentStatus.SUBMITTED
+        "
+        class="assessments-progress__assessment-inner"
+      >
+        n
+      </span>
+
+      <span
+        v-if="
+          assessment.type === 'homework' &&
+          assessmentStatus(assessment) === AssessmentStatus.NOT_SUBMITTED
+        "
         class="assessments-progress__assessment-inner"
       >
         -
       </span>
 
       <span
-        v-if="assessmentStatus(assessment) === AssessmentStatus.SUBMITTED"
+        v-if="
+          assessment.type === 'homework' &&
+          assessmentStatus(assessment) === AssessmentStatus.SUBMITTED
+        "
         class="assessments-progress__assessment-inner"
       >
         ?
       </span>
 
       <span
-        v-if="assessmentStatus(assessment) === AssessmentStatus.GRADED"
+        v-if="
+          assessment.type === 'homework' &&
+          assessmentStatus(assessment) === AssessmentStatus.DECLINED
+        "
+        class="assessments-progress__assessment-inner"
+      >
+        d
+      </span>
+
+      <span
+        v-if="
+          assessment.type === 'homework' && assessmentStatus(assessment) === AssessmentStatus.GRADED
+        "
         class="assessments-progress__assessment-inner"
       >
         {{ bestScore(assessment) }}
@@ -117,6 +186,10 @@ const handleClick = (assessment) => {
 <style lang="scss" scoped>
 .assessment-tooltip {
   z-index: 10;
+}
+
+.upper {
+  text-transform: capitalize;
 }
 
 .assessments-progress {
@@ -165,6 +238,14 @@ const handleClick = (assessment) => {
       background-color: rgba(134, 84, 205, 0.2);
     }
 
+    //
+
+    &--declined {
+      color: #e10808;
+    }
+
+    //
+
     &--grade-success {
       color: #62ba12;
     }
@@ -172,6 +253,26 @@ const handleClick = (assessment) => {
     &--grade-failed {
       color: #e10808;
     }
+
+    &--questionable {
+      color: #000;
+    }
+  }
+
+  .assessments-progress__assessment--deleted.assessments-progress__assessment--non-required {
+    background-color: #f2f2f2;
+  }
+
+  .assessments-progress__assessment--deleted.assessments-progress__assessment--required {
+    background-color: #f2f2f2;
+  }
+
+  .assessments-progress__assessment--survey.assessments-progress__assessment--graded {
+    color: #62ba12;
+  }
+
+  .assessments-progress__assessment--survey.assessments-progress__assessment--submitted {
+    color: #e10808;
   }
 }
 </style>

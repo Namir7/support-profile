@@ -1,5 +1,5 @@
 <template>
-  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg width="9" height="9" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path
       d="M17.7272 6.93943L11.385 6.50628L8.9965 0.272728L6.60799 6.50628L0.272705 6.93943L5.13182 11.2255L3.53732 17.7273L8.9965 14.1426L14.4557 17.7273L12.8612 11.2255L17.7272 6.93943Z"
       fill="#8654CD"

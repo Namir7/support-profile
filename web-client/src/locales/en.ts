@@ -14,15 +14,21 @@ export const en = {
     12: 'December'
   },
   error: {
-    commonMessage: 'Error occured'
+    unknownError: 'unknown error',
+    networkError: 'network error',
+    serverInternalError: 'server internal error',
+    serverUnreachable: 'server unreachable',
+    permissionDenied: 'don`t have access',
+    notAuthorized: 'not authorized',
+    userIdNotProvided: 'user id not provied',
+    userIdNotUuid: 'user id is not uuid'
   },
   common: {
-    course: 'course | courses',
+    course: 'coruse | courses',
     section: 'section | sections',
     module: 'module | modules',
     lecture: 'lecture | lectures',
     submission: 'submission | submissions',
-    deletedSubmission: 'deleted submission | deleted submissions',
     survey: 'survey | surveys',
     webinar: 'webinar | webinars',
     homework: 'homework | homeworks',
@@ -32,7 +38,10 @@ export const en = {
 
     success: 'success',
     inProgress: 'in Progress',
-    failed: 'failed'
+    failed: 'failed',
+
+    showDetailed: 'Show detailed',
+    errorLabel: 'error occured'
   },
   userInfo: {
     registered: 'Registered',
@@ -40,11 +49,10 @@ export const en = {
 
     lecturesCount: 'Lectures\nviewed',
     assessmentsCount: 'Assessments\nsent',
-    forumCommentsCount: 'Forum\ncomments', 
+    forumCommentsCount: 'Forum\ncomments',
     notesCount: 'Notes',
     surveyCount: 'Survey',
-    webinarsCount: 'Webinars',
-    showDetailed: 'show detailed'
+    webinarsCount: 'Webinars'
   },
   enrollment: {
     enrolled: 'Enrolled',
@@ -52,11 +60,12 @@ export const en = {
     graduated: 'Graduated',
     type: 'Type',
     inactive: 'Inactive',
-    expired: 'Expired'
+    expired: 'Expired',
+    deletedSubmissions: 'deleted submissions'
   },
   lectureDetail: {
     title: 'Select status for {msg}',
-    currentStatus: 'current status'
+    currentStatus: 'Current status'
   },
   submissionDetail: {
     type: 'Type',
@@ -66,5 +75,13 @@ export const en = {
     grade: 'Grade',
     tutor: 'Tutor',
     deleted: 'This submission is deleted'
+  },
+  deletedReason: {
+    moduleInactive: 'Module is inactive',
+    lectureDeleted: 'Lecture is deleted',
+    lectureInactive: 'Lecture is inactive',
+    contentDeleted: 'Task content block is deleted',
+    contentInactive: 'Task content block is inactive',
+    submissionDeleted: 'Submission is deleted'
   }
 }

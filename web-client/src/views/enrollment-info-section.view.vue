@@ -20,27 +20,27 @@ defineProps({
     </div>
     <div class="enrollment__description-values">
       <span class="enrollment__description-value">
-        {{ getDate(enrollment.dateFrom || enrollment.created) }}
+        {{ getDate(enrollment.dateFrom || enrollment.created, { trim: true }) }}
       </span>
       <span class="enrollment__description-value">
-        {{ getDate(enrollment.serviceEndsAt) }}
+        {{ getDate(enrollment.serviceEndsAt, { trim: true }) }}
       </span>
       <span class="enrollment__description-value">
-        {{ getDate(enrollment.graduatedAt) }}
+        {{ getDate(enrollment.graduatedAt, { trim: true }) }}
       </span>
       <span class="enrollment__description-value">
         {{ enrollment.type }}
       </span>
     </div>
     <div class="enrollment__progress-labels">
-      <span class="enrollment__progress-label">{{ $t('common.module', 2) }}</span>
-      <span v-if="courseProgress.homeworksRequiredTotal" class="enrollment__progress-label">{{
+      <span class="enrollment__progress-label upper">{{ $t('common.module', 2) }}</span>
+      <span v-if="courseProgress.homeworksRequiredTotal" class="enrollment__progress-label upper">{{
         $t('common.homework', 2)
       }}</span>
-      <span v-if="courseProgress.quizesRequiredTotal" class="enrollment__progress-label">{{
+      <span v-if="courseProgress.quizesRequiredTotal" class="enrollment__progress-label upper">{{
         $t('common.quiz', 2)
       }}</span>
-      <span v-if="courseProgress.surveysRequiredTotal" class="enrollment__progress-label">{{
+      <span v-if="courseProgress.surveysRequiredTotal" class="enrollment__progress-label upper">{{
         $t('common.survey', 2)
       }}</span>
     </div>
@@ -71,6 +71,10 @@ defineProps({
 <style scoped lang="scss">
 .bold {
   font-weight: bold;
+}
+
+.upper {
+  text-transform: capitalize;
 }
 
 .enrollment {
@@ -139,6 +143,7 @@ defineProps({
   &__walkthrough {
     &-value {
       width: fit-content;
+
       padding-left: 0.5rem;
       padding-right: 0.5rem;
       margin-left: auto;

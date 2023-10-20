@@ -4,9 +4,10 @@ import AssessmentsTooltipView from './assessment-tooltip.view.vue'
 import { PropType, ref } from 'vue'
 import { AssessmentGradedStatus, AssessmentStatus } from '../helpers/get-assessment-status'
 
-const props = defineProps({
+defineProps({
   assessments: Object as PropType<any[]>
 })
+
 
 const assessmentClasses = (assessment): string[] => {
   let progressClass = ''
@@ -53,9 +54,6 @@ const handleMouseLeave = () => {
 
 // has only one submission
 const submission = (assessment: any) => assessment.submissions[0]
-
-console.log('submission', submission(props.assessments[0]));
-
 </script>
 
 <template>

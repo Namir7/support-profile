@@ -18,6 +18,7 @@ type SubmissionNode = {
   score: number
   success: boolean
   submittedAt: Date
+  startedAt?: Date
   gradedAt: Date
   answersTotal: number,
   answersCorrect: number
@@ -53,6 +54,7 @@ const mapSubmission = (submission: any): SubmissionNode => ({
   attempt: submission.attempt,
   score: submission.score,
   submittedAt: submission.submittedAt,
+  startedAt: submission.created,
   gradedAt: submission.gradedAt,
   answersTotal: submission.answersCount,
   answersCorrect: submission.correct_answer_count,

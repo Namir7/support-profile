@@ -13,20 +13,34 @@ export const es = {
     11: 'Noviembre',
     12: 'Diciembre'
   },
+  error: {
+    unknownError: 'error desconocido',
+    networkError: 'error de red',
+    serverInternalError: 'error interno del servidor',
+    serverUnreachable: 'servidor inalcanzable',
+    permissionDenied: 'no tengo acceso',
+    notAuthorized: 'no autorizado',
+    userIdNotProvided: 'identificación de usuario no proporcionada',
+    userIdNotUuid: 'la identificación de usuario no es uuid'
+  },
   common: {
     course: 'curso | cursos',
     section: 'sección | secciones',
     module: 'módulo | módulos',
     lecture: 'lección | leccións',
+    submission: 'envío | envíos',
     survey: 'encuesta | encuestas',
     webinar: 'seminario web | seminarios web',
-    homework: 'tarea | tareas escolares',
+    homework: 'tarea | tareas',
     quiz: 'prueba | pruebas',
     question: 'pregunta | preguntas',
 
     success: 'éxito',
     inProgress: 'en progreso',
-    failed: 'fallido'
+    failed: 'fallido',
+
+    showDetailed: 'Mostrar detallada',
+    errorLabel: 'ocurrió un error'
   },
   userInfo: {
     registered: 'Registrado',
@@ -36,7 +50,7 @@ export const es = {
     forumCommentsCount: 'Comentarios\ndel foro',
     notesCount: 'Notas',
     surveyCount: 'Encuestas',
-    webinarsCount: 'Webinars',
+    webinarsCount: 'Webinars'
   },
   enrollment: {
     enrolled: 'Inscrito',
@@ -44,19 +58,28 @@ export const es = {
     graduated: 'Graduado',
     type: 'Tipo',
     inactive: 'Inactivo',
-    expired: 'Caducado'
+    expired: 'Caducado',
+    deletedSubmissions: 'envíos eliminados'
   },
   lectureDetail: {
     title: 'Seleccionar estado para {msg}',
-    currentStatus: 'estado actual'
+    currentStatus: 'Estado actual'
   },
-  submissionTooltip: {
+  submissionDetail: {
     type: 'Tipo',
-    submitted: 'Enviada',
+    submitted: 'Enviado',
     started: 'Empieza en',
-    graded: 'Calificada',
-    grade: 'Calificación',
+    graded: 'Calificado',
+    grade: 'Grado',
     tutor: 'Tutor',
     deleted: 'Este envío ha sido eliminado'
+  },
+  deletedReason: {
+    moduleInactive: 'El módulo está inactivo',
+    lectureDeleted: 'Clase eliminada',
+    lectureInactive: 'La clase está inactiva',
+    contentDeleted: 'Se eliminó el bloque de contenido de la tarea',
+    contentInactive: 'El bloque de contenido de la tarea está inactivo',
+    submissionDeleted: 'El envío se eliminó'
   }
 }

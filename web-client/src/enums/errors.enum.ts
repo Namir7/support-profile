@@ -1,0 +1,12 @@
+export enum Errors {
+  UNKNOWN_ERROR = 'unknownError',
+
+  NETWORK_ERROR = 'networkError',
+  SERVER_INTERNAL_ERROR = 'serverInternalError',
+  SERVER_UNREACHABLE = 'serverUnreachable',
+  PERMISSION_DENIED = 'permissionDenied',
+  NOT_AUTHORIZED = 'notAuthorized',
+
+  USER_ID_NOT_PROVIDED = 'userIdNotProvided',
+  USER_ID_NOT_UUID = 'userIdNotUuid'
+}

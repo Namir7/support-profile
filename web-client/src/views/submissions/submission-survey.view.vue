@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { AssessmentGradedStatus } from '../../helpers/get-assessment-status'
 import { getDate } from '../../utils/get-date-formatted'
+import { upper } from '../../utils/upper'
 
 const props = defineProps({
   submission: Object,
@@ -18,16 +18,16 @@ const showDeleted = props.assessment.deleted
     <div>
       <div v-if="showType" class="submission-type">
         <span class="submission-type-label">{{ $t('submissionDetail.type') }}: </span>
-        <span class="submission-type-value bold">{{ assessment.type }}</span>
+        <span class="submission-type-value bold">{{ upper(assessment.type) }}</span>
       </div>
 
       <p>
         {{ $t('submissionDetail.started') }}:
-        <span class="bold">{{ getDate(submission.startedAt) }}</span>
+        <span class="bold">{{ getDate(submission.startedAt, { trim: true }) }}</span>
       </p>
 
       <p v-if="showDeleted" class="submission-deleted-label">
-        {{ $t('submissionDetail.deleted') }}
+        {{ $t('deletedReason.' + submission.deletedReason) }}
       </p>
     </div>
   </div>
