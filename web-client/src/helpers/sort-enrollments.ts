@@ -1,4 +1,4 @@
-const NONACTIVE_WEIGHT = 1000
+const NONACTIVE_WEIGHT = -1000
 const DATESTAMP_POW = Math.pow(0.1, 12)
 
 /*
@@ -30,5 +30,5 @@ export const sortEnrollments = (enrollments: any[]) =>
     const first = firstWeight + firstDateStamp * DATESTAMP_POW
     const second = secondWeight + secondDateStamp * DATESTAMP_POW
 
-    return first - second
+    return second - first
   })

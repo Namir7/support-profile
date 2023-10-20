@@ -13,12 +13,16 @@ type SectionNode = {
 type ModuleNode = {
   id: string
   title: string
+  number: string
+  active: boolean
+  published: boolean
   lectures: LectureNode[]
 }
 
 type LectureNode = {
   id: string
   title: string
+  number: string
   required: boolean
 }
 
@@ -72,6 +76,9 @@ const mapModules = (sectionId: string, course: any): ModuleNode[] =>
       id: module.id,
       title: module.title,
       sort: module.sort,
+      number: module.customNumber || module.number,
+      active: module.active,
+      published: module.published,
       lectures: []
     }))
     .sort((a: any, b: any) => a.sort - b.sort)
@@ -83,6 +90,7 @@ const mapLectures = (moduleId: string, course: any): LectureNode[] =>
       id: lecture.id,
       title: lecture.title,
       sort: lecture.sort,
+      number: lecture.customNumber || lecture.number,
       required: lecture.required
     }))
     .sort((a: any, b: any) => a.sort - b.sort)

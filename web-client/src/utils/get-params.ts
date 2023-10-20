@@ -1,3 +1,5 @@
+import { Errors } from '@/enums/errors.enum'
+
 type Lang = 'en' | 'pt' | 'es'
 
 type ReturnType = {
@@ -15,11 +17,11 @@ export const getParams = (href: string): ReturnType => {
   const userId = url.searchParams.get('userId')
 
   if (!userId) {
-    throw new Error('can`t get "userId" param from url')
+    throw new Error(Errors.USER_ID_NOT_PROVIDED)
   }
 
   if (!userId.match(UUID_REG_EX)) {
-    throw new Error('"userId" param is not UUID_V4')
+    throw new Error(Errors.USER_ID_NOT_UUID)
   }
 
   const lang = (url.searchParams.get('lang') as Lang) || LANG_DEFAULT

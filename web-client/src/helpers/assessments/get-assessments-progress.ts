@@ -78,15 +78,19 @@ const sortAssessmentsByStructure = <A, S>(
   assessmentsNodes.sort((a, b) => {
     const sectionDefined = a.section && b.section
 
+    // got error where module is undefined
+    const moduleDefined = a.module && b.module
+    const lectureDefined = a.lecture && b.lecture
+
     if (sectionDefined && a.section.sort - b.section.sort !== 0) {
       return a.section.sort - b.section.sort
     }
 
-    if (a.module.sort - b.module.sort !== 0) {
+    if (moduleDefined && a.module.sort - b.module.sort !== 0) {
       return a.module.sort - b.module.sort
     }
 
-    if (a.lecture.sort - b.lecture.sort !== 0) {
+    if (lectureDefined && a.lecture.sort - b.lecture.sort !== 0) {
       return a.lecture.sort - b.lecture.sort
     }
 

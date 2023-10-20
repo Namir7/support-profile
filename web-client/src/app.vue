@@ -2,7 +2,7 @@
 import Modal from './views/modal.view.vue'
 import SupportProfile from './components/support-profile.vue'
 import ErrorPage from './views/error-page.view.vue'
-import LoaderIcon from './icons/loader.icon.vue'
+import LoaderView from './components-ui/loader.view.vue'
 
 import { useModal } from './ui-state/use-modal.ui-state'
 import { useError } from './composables/use-error.composable'
@@ -16,7 +16,7 @@ const [error] = useError()
     <SupportProfile v-if="!error" />
 
     <template #fallback>
-      <LoaderIcon />
+      <LoaderView size="xl" color="purple" />
     </template>
   </Suspense>
 

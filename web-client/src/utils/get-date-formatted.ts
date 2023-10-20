@@ -2,17 +2,36 @@ import { i18n } from '../i18n'
 
 const { t } = i18n.global
 
-export const getDate = (dateStr: Date): string => {
+type Options = {
+  trim?: boolean
+}
+
+export const getDate = (dateStr: Date, options?: Options): string => {
   if (!dateStr) return ''
 
   const date = new Date(dateStr)
 
   const day = date.getDate()
-  const month = t('months.' + date.getMonth())
+  let month = t('months.' + (date.getMonth() + 1))
   const year = date.getFullYear()
 
-  const hour = date.getHours()
-  const minute = date.getMinutes()
+  let hour: string | number = date.getHours()
+  let minute: string | number = date.getMinutes()
+
+  if (options?.trim) {
+    month = month.slice(0, 3)
+  }
+
+  const hourStrLenght = hour.toString().length
+  const minuteStrLenght = minute.toString().length
+
+  if (hourStrLenght <= 1) {
+    hour = '0' + hour
+  }
+
+  if (minuteStrLenght <= 1) {
+    minute = '0' + minute
+  }
 
   return `${day} ${month} ${year}, ${hour}:${minute}`
 }

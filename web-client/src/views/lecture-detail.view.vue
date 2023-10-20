@@ -13,7 +13,9 @@ const props = defineProps({
 
 const [_, setModal] = useModal()
 
-const title = `M${props.module.number} L${props.lecture.number}`
+const title = `M${props.module.customNumber || props.module.number} L${
+  props.lecture.customNumber || props.lecture.number
+}`
 
 const handleSuccess = async () => {
   await props.resolveSuccess()
@@ -104,27 +106,32 @@ const handleFailed = async () => {
 }
 
 .lecture-detail {
-  max-width: 35vw;
-  min-width: 25vw;
+  max-width: 500px;
+  min-width: 450px;
 
   &__title {
     margin-bottom: 1rem;
   }
 
   &__course-description {
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
   }
 
   &__actions {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-evenly;
 
     &-button {
-      padding: 1rem 1.5rem;
+      padding: 0.5rem 1rem;
 
       border-radius: 30px;
       border: none;
       color: white;
+
+      max-width: 120px;
+      min-width: 100px;
+
+      margin-right: 1rem;
 
       &--success {
         background-color: #4bb543;

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import StarIcon from '../icons/star-icon.vue'
+
 import { defineProps, inject, PropType, Ref } from 'vue'
 import { LectureDetail, useLectureDetail } from '../composables/use-lecture-detail'
 import { CourseStructure } from '../helpers/get-course-structure'
@@ -71,21 +73,30 @@ const openLectureDetailModal = (value: LectureDetail) => {
 
 const lecturesExist = (module) => module.lectures.length
 const modulesExist = (section) => section.modules.length
+
+const activeAndPublished = (modules: any[]) =>
+  modules.filter(({ active, published }) => active && published)
 </script>
 
 <template>
   <div class="course-progress">
     <div v-for="section in structure.sections" :key="section.id" class="course-progress__section">
       <div v-if="modulesExist(section)" :class="sectionClassess(section)">
-        <p class="course-progress__section-title">{{ section.title }}</p>
+        <div class="course-progress__section-title-wrapper">
+          <StarIcon
+            v-if="getSectionRequired(section) === SectionRequired.NON_REQUIRED"
+            class="course-progress__section-non-required-icon"
+          />
+          <p class="course-progress__section-title">{{ section.title }}</p>
+        </div>
         <div class="course-progress__section-content">
           <div
-            v-for="(module, moduleIndex) in section.modules"
+            v-for="module in activeAndPublished(section.modules)"
             :key="module.id"
             class="course-progress__module"
           >
             <div v-if="lecturesExist(module)">
-              <p class="course-progress__module-label">{{ moduleLabel(moduleIndex) }}</p>
+              <p class="course-progress__module-label">{{ moduleLabel(module.number) }}</p>
               <div class="course-progress__section-content">
                 <div
                   v-for="lecture in module.lectures"
@@ -140,26 +151,35 @@ const modulesExist = (section) => section.modules.length
   &__section {
     margin-right: 1rem;
 
-    &-title {
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
+    &-non-required-icon {
+      margin-right: 0.25rem;
+    }
 
-      border-bottom: 1px solid #d5d9de;
+    &-title {
       font-size: 0.7rem;
       font-weight: 700;
       white-space: nowrap;
 
-      position: relative;
+      &-wrapper {
+        display: flex;
+        align-items: center;
 
-      &::after {
-        content: '';
-        position: absolute;
-        bottom: -5px;
-        left: 0;
-        width: 100%;
-        height: 5px;
-        border-left: 1px solid #d5d9de;
-        border-right: 1px solid #d5d9de;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+
+        position: relative;
+        border-bottom: 1px solid #d5d9de;
+
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -5px;
+          left: 0;
+          width: 100%;
+          height: 5px;
+          border-left: 1px solid #d5d9de;
+          border-right: 1px solid #d5d9de;
+        }
       }
     }
 
@@ -167,14 +187,20 @@ const modulesExist = (section) => section.modules.length
       display: flex;
     }
 
-    &--non-required > &-title {
+    &--non-required > &-title-wrapper > &-title {
       color: rgb(134, 84, 205);
     }
 
-    &--non-required > &-title::before {
-      content: '*';
-      margin-right: 0.25rem;
-    }
+    // &--non-required > &-title-wrapper {
+    //   border-bottom: 1px solid rgb(134, 84, 205);
+    // }
+
+    // &--non-required > &-title-wrapper {
+    //   &::after {
+    //     border-left: 1px solid rgb(134, 84, 205);
+    //     border-right: 1px solid rgb(134, 84, 205);
+    //   }
+    // }
   }
 
   &__module {

@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { AssessmentGradedStatus } from '../../helpers/get-assessment-status'
+import { AssessmentGradedStatus, AssessmentStatus } from '../../helpers/get-assessment-status'
 import { getDate } from '../../utils/get-date-formatted'
+import { upper } from '../../utils/upper'
+import { getSubmissionStatus as submissionStatus } from '../../helpers/get-submission-status'
 
 const props = defineProps({
   submission: Object,
@@ -45,20 +47,25 @@ const showDeleted = props.assessment.deleted
         <span class="submission-type-value bold">{{ assessment.type }}</span>
       </div>
 
-      <p>
+      <p v-if="submissionStatus(submission) === AssessmentStatus.GRADED">
         {{ $t('submissionDetail.submitted') }}:
-        <span class="bold">{{ getDate(submission.submittedAt) }}</span>
+        <span class="bold">{{ getDate(submission.submittedAt, { trim: true }) }}</span>
       </p>
 
-      <div>
+      <p v-if="submissionStatus(submission) === AssessmentStatus.SUBMITTED">
+        {{ $t('submissionDetail.started') }}:
+        <span class="bold">{{ getDate(submission.startedAt, { trim: true }) }}</span>
+      </p>
+
+      <div v-if="submissionStatus(submission) === AssessmentStatus.GRADED">
         <div class="submission-grade" :class="gradedClass()">
-          <span class="submission-grade-label">Grade: </span>
+          <span class="submission-grade-label">{{ $t('submissionDetail.grade') }}: </span>
           <span class="submission-grade-value bold">{{ submission.score }}%</span>
         </div>
       </div>
 
-      <div>
-        {{ $t('common.question', 2) }}
+      <div v-if="submissionStatus(submission) === AssessmentStatus.GRADED">
+        {{ upper($t('common.question', 2)) }}
         <span class="bold">{{ submission.answersCorrect }} / {{ submission.answersTotal }}</span>
       </div>
 

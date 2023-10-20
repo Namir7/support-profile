@@ -3,6 +3,7 @@ import FileIcon from '../icons/file.icon.vue'
 
 import { PropType, ref } from 'vue'
 import { AnswerNode, QuestionType } from '../helpers/assessments/get-surveys-result'
+import { upper } from '../utils/upper'
 
 defineProps({
   surveys: Object as PropType<any[]>
@@ -29,12 +30,16 @@ const opened = (index: number) => showAnswers.value.includes(index)
 const submission = (survey) => survey.submissions[0]
 
 const questionType = (answer: AnswerNode) => answer.question.type
+
+const handleOpenFile = (url: string) => {
+  window.open(url, '_blank').focus()
+}
 </script>
 
 <template>
   <div v-for="(survey, index) in surveys" :key="survey.id" class="survey">
     <div class="survey-title" @click="handleClick(index)">
-      <span class="survey-label">Survey {{ index + 1 }}: </span>
+      <span class="survey-label">{{ upper($t('common.survey', 1)) }} {{ index + 1 }}: </span>
       <span class="survey-value">{{ survey.title }}</span>
     </div>
 
@@ -79,9 +84,16 @@ const questionType = (answer: AnswerNode) => answer.question.type
             <p class="survey-answer__value">
               {{ answer.value }}
             </p>
-            <li v-for="file in answer.files" :key="file.id" class="survey-answer__file">
+            <li
+              v-for="file in answer.files"
+              :key="file.id"
+              class="survey-answer__file"
+              @click.stop="() => handleOpenFile(file.url)"
+            >
               <FileIcon class="survey-answer__file-icon" />
-              <a class="survey-answer__file-label" :href="file.url"> {{ file.name }} </a>
+              <a class="survey-answer__file-label">
+                {{ file.name }}
+              </a>
             </li>
           </ul>
         </div>
@@ -103,12 +115,14 @@ const questionType = (answer: AnswerNode) => answer.question.type
     margin-right: 0.5rem;
 
     font-weight: 600;
+    font-size: 0.95rem;
     color: rgb(143, 96, 178);
   }
 
   .survey-value {
     color: black;
-    font-weight: 900;
+    font-weight: 700;
+    font-size: 0.95rem;
   }
 }
 
@@ -153,7 +167,12 @@ const questionType = (answer: AnswerNode) => answer.question.type
 
   &__question {
     color: black;
-    font-weight: 900;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  &__value {
+    font-size: 0.9rem;
   }
 
   &__file {
@@ -164,6 +183,10 @@ const questionType = (answer: AnswerNode) => answer.question.type
 
     &-icon {
       margin-right: 0.5rem;
+    }
+
+    &:hover {
+      cursor: pointer;
     }
 
     &-label {

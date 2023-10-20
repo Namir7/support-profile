@@ -5,11 +5,13 @@ import DeletedAssessmentsView from './deleted-assessments.view.vue'
 import SurveyResultView from './survey-results.view.vue'
 
 import { PropType } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { HomeworkNode } from '../helpers/assessments/get-homeworks-progress'
 import { QuizNode } from '../helpers/assessments/get-quizes-progress'
 import { SurveyNode } from '../helpers/assessments/get-surveys-result'
 import { CourseStructure } from '../helpers/get-course-structure'
 import { DeletedAssessmentNode } from '../helpers/assessments/get-deleted-assessments'
+import { upper } from '../utils/upper'
 
 defineProps({
   courseProgress: Object as PropType<CourseStructure>,
@@ -18,6 +20,12 @@ defineProps({
   surveys: Object as PropType<SurveyNode[]>,
   deletedAssessments: Object as PropType<DeletedAssessmentNode[]>
 })
+
+const { t } = useI18n()
+
+const homeworksTitle = upper(t('common.homework', 2))
+const quizesTitle = upper(t('common.quiz', 2))
+const deletedSubmissionsTitle = upper(t('enrollment.deletedSubmissions', 2))
 </script>
 
 <template>
@@ -27,14 +35,14 @@ defineProps({
     </div>
 
     <div v-if="homeworks.length" class="enrollment-progress__item enrollment-progress__homeworks">
-      <p class="enrollment-progress__title">{{ $t('common.homework', 2) }}</p>
+      <p class="enrollment-progress__title">{{ homeworksTitle }}</p>
       <div class="enrollment-progress__value">
         <AssessmentsProgressView :assessments="homeworks" />
       </div>
     </div>
 
     <div v-if="quizes.length" class="enrollment-progress__item enrollment-progress__quizes">
-      <p class="enrollment-progress__title">{{ $t('common.quiz', 2) }}</p>
+      <p class="enrollment-progress__title">{{ quizesTitle }}</p>
       <div class="enrollment-progress__value">
         <AssessmentsProgressView :assessments="quizes" />
       </div>
@@ -44,9 +52,9 @@ defineProps({
       v-if="deletedAssessments.length"
       class="enrollment-progress__item enrollment-progress__deleted-assessments"
     >
-      <p class="enrollment-progress__title">{{ $t('common.deletedSubmission', 2) }}</p>
+      <p class="enrollment-progress__title">{{ deletedSubmissionsTitle }}</p>
       <div class="enrollment-progress__value">
-        <DeletedAssessmentsView :assessments="deletedAssessments" />
+        <AssessmentsProgressView :assessments="deletedAssessments" />
       </div>
     </div>
 

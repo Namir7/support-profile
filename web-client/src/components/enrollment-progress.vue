@@ -28,10 +28,12 @@ const homeworks = assessments.value.filter((assessment) => assessment.type === '
 const quizes = assessments.value.filter((assessment) => assessment.type === 'quiz')
 const surveys = assessments.value.filter((assessment) => assessment.type === 'survey')
 
+const onlyGradedSubmissions = submissions.value.filter(({ status }) => status === 'graded')
+
 const courseProgressStructure = getCourseStructure(course)
 const homeworksProgress = getHomeworksProgress(course, homeworks, submissions.value)
 const quizesProgress = getQuizesProgress(course, quizes, submissions.value)
-const surveysResults = getSurveysResult(course, surveys, submissions.value, surveysAnswers.value)
+const surveysResults = getSurveysResult(course, surveys, onlyGradedSubmissions, surveysAnswers.value)
 const deletedAssessments = getDeletedAssessments(course, deletedSubmissions.value)
 
 const surveysSubmittedOnly = filterAssessmentsSubmittedOnly(surveysResults.surveys)

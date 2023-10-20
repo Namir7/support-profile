@@ -8,6 +8,9 @@ const props = defineProps({
   assessments: Object as PropType<any[]>
 })
 
+console.log('deleted assessment', props.assessments);
+
+
 const assessmentClasses = (assessment): string[] => {
   let progressClass = ''
   let gradedClass = ''
@@ -53,9 +56,6 @@ const handleMouseLeave = () => {
 
 // has only one submission
 const submission = (assessment: any) => assessment.submissions[0]
-
-console.log('submission', submission(props.assessments[0]));
-
 </script>
 
 <template>

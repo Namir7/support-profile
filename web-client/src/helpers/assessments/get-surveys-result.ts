@@ -50,7 +50,7 @@ export const getSurveysResult = (
   surveys: any[],
   submissions: any[],
   answers: any[]
-) => {
+) => {  
   const mapSubmission = (submission: any): SubmissionNode => {
     const submissionAnswers = answers.find(({ id }) => id === submission.id)
 

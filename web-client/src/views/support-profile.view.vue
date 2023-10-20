@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import UserCardView from './user-card.view.vue'
+import LoaderView from '../components-ui/loader.view.vue'
 
-import { PropType } from 'vue'
+import { computed, PropType } from 'vue'
 import { useDetailed } from '../helpers/use-detailed'
 import { useLoading, withLoading } from '../ui-state/use-loading.ui-state'
 
@@ -22,6 +23,8 @@ const expandDetailed = () =>
   })
 
 const showCertificatesSection = !!props.certificates.length
+
+const showDetailedClass = computed(() => (loading.value ? 'expand-detailed-btn--loading' : ''))
 </script>
 
 <template>
@@ -32,9 +35,15 @@ const showCertificatesSection = !!props.certificates.length
         v-if="!detailed"
         :disabled="loading"
         class="expand-detailed-btn"
+        :class="showDetailedClass"
         @click="expandDetailed"
       >
-        {{ $t('userInfo.showDetailed') }}
+        <template v-if="!loading">
+          {{ $t('common.showDetailed') }}
+        </template>
+        <template v-else>
+          <LoaderView size="m" color="white" />
+        </template>
       </button>
     </section>
     <section class="support-profile__section enrollments-section">
@@ -65,12 +74,19 @@ const showCertificatesSection = !!props.certificates.length
   bottom: 1.5rem;
   right: 2rem;
 
+  max-height: 55px;
+  min-width: 155px;
+
   z-index: 100;
 
   &:disabled {
     opacity: 0.7;
 
     cursor: wait;
+  }
+
+  &--loading {
+    padding: 0;
   }
 }
 

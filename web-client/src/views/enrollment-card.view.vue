@@ -151,9 +151,11 @@ const showTier = !props.enrollment.tier.isSingle
 @media only screen and (max-width: 750px) {
   .enrollment {
     &__title {
-      padding-top: 1rem;
-
       max-width: 95%;
+      
+      &-wrapper {
+        padding-top: 1rem;
+      }
     }
   }
 }
