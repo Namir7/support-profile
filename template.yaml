@@ -1,0 +1,27 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  lms-support-profile
+
+  Sample SAM Template for lms-support-profile
+
+Resources:
+  LmsSupportProfile:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: LmsSupportProfile/
+      Handler: index.handler
+      Runtime: nodejs18.x
+      Architectures:
+        - x86_64
+      Events:
+        LmsSupportProfile:
+          Type: Api
+          Properties:
+            Path: /lms-support-profile
+            Method: get
+
+Outputs:
+  Endpoint:
+    Description: "API Gateway endpoint URL for Lms Support Profile"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/lms-support-profile"
