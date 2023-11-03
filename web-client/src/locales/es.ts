@@ -34,6 +34,7 @@ export const es = {
     homework: 'tarea | tareas',
     quiz: 'prueba | pruebas',
     question: 'pregunta | preguntas',
+    ticket: 'pregunta | preguntas',
 
     success: 'éxito',
     inProgress: 'en progreso',
@@ -81,5 +82,9 @@ export const es = {
     contentDeleted: 'Se eliminó el bloque de contenido de la tarea',
     contentInactive: 'El bloque de contenido de la tarea está inactivo',
     submissionDeleted: 'El envío se eliminó'
+  },
+  tickets: {
+    showAll: 'mostrar todo',
+    hide: 'esconder'
   }
 }

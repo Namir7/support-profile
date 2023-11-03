@@ -8,6 +8,7 @@ import { getQuizesProgress } from '../helpers/assessments/get-quizes-progress'
 import { getSurveysResult } from '../helpers/assessments/get-surveys-result'
 import { getDeletedAssessments } from '../helpers/assessments/get-deleted-assessments'
 import { filterAssessmentsSubmittedOnly } from '../helpers/filter-assessments-submitted-only'
+import { getTicketsResult } from '../helpers/get-tickets-result'
 
 const props = defineProps({
   courseId: {
@@ -21,6 +22,7 @@ const submissions = inject<Ref<any[]>>('submissions')
 const assessments = inject<Ref<any[]>>('assessments')
 const surveysAnswers = inject<Ref<any[]>>('surveysAnswers')
 const deletedSubmissions = inject<Ref<any[]>>('deletedSubmissions')
+const tickets = inject<Ref<any[]>>('tickets')
 
 const course = courses.value.find((course) => course.id === props.courseId)
 
@@ -33,8 +35,14 @@ const onlyGradedSubmissions = submissions.value.filter(({ status }) => status ==
 const courseProgressStructure = getCourseStructure(course)
 const homeworksProgress = getHomeworksProgress(course, homeworks, submissions.value)
 const quizesProgress = getQuizesProgress(course, quizes, submissions.value)
-const surveysResults = getSurveysResult(course, surveys, onlyGradedSubmissions, surveysAnswers.value)
+const surveysResults = getSurveysResult(
+  course,
+  surveys,
+  onlyGradedSubmissions,
+  surveysAnswers.value
+)
 const deletedAssessments = getDeletedAssessments(course, deletedSubmissions.value)
+const ticketsResult = getTicketsResult(course, tickets.value)
 
 const surveysSubmittedOnly = filterAssessmentsSubmittedOnly(surveysResults.surveys)
 </script>
@@ -46,5 +54,6 @@ const surveysSubmittedOnly = filterAssessmentsSubmittedOnly(surveysResults.surve
     :quizes="quizesProgress.quizes"
     :surveys="surveysSubmittedOnly"
     :deletedAssessments="deletedAssessments.assessments"
+    :tickets="ticketsResult.tickets"
   />
 </template>

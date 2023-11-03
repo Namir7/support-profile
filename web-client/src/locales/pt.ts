@@ -34,6 +34,7 @@ export const pt = {
     homework: 'tarefa | tarefas',
     quiz: 'questionário | questionários',
     question: 'pergunta | perguntas',
+    ticket: 'pergunta | perguntas',
 
     success: 'sucesso',
     inProgress: 'em andamento',
@@ -81,5 +82,9 @@ export const pt = {
     contentDeleted: 'O bloco de conteúdo da tarefa foi excluído',
     contentInactive: 'O bloco de conteúdo da tarefa está inativo',
     submissionDeleted: 'O envio foi deletado'
+  },
+  tickets: {
+    showAll: 'mostre tudo',
+    hide: 'esconder'
   }
 }

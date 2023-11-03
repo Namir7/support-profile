@@ -35,6 +35,7 @@ export const en = {
     quiz: 'quiz | quizes',
     certificate: 'certificate | certificates',
     question: 'question | questions',
+    ticket: 'ticket | tickets',
 
     success: 'success',
     inProgress: 'in Progress',
@@ -83,5 +84,9 @@ export const en = {
     contentDeleted: 'Task content block is deleted',
     contentInactive: 'Task content block is inactive',
     submissionDeleted: 'Submission is deleted'
+  },
+  tickets: {
+    showAll: 'show all',
+    hide: 'hide'
   }
 }

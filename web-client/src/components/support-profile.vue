@@ -27,6 +27,7 @@ const assessments = ref<any[] | null>(null)
 const deletedSubmissions = ref<any[] | null>(null)
 const lectureProgress = ref<any[] | null>(null)
 const surveysAnswers = ref<any[] | null>(null)
+const tickets = ref<any[] | null>(null)
 
 provide('courses', courses)
 provide('submissions', submissions)
@@ -34,6 +35,7 @@ provide('assessments', assessments)
 provide('deletedSubmissions', deletedSubmissions)
 provide('lectureProgress', lectureProgress)
 provide('surveysAnswers', surveysAnswers)
+provide('tickets', tickets)
 
 const fetchDetailed = async () => {
   const { data: detailed } = await withErrorAsync(() => fetchSupportProfile(userId, 'DETAILED'))
@@ -44,6 +46,7 @@ const fetchDetailed = async () => {
   deletedSubmissions.value = detailed.deletedSubmissions
   lectureProgress.value = detailed.lectureProgress
   surveysAnswers.value = detailed.surveysAnswers
+  tickets.value = detailed.tickets
 }
 
 const certificates = user.certs.filter(({ file, template }) => file && template !== 'enrollment')
