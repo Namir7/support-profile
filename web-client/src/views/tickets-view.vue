@@ -6,7 +6,7 @@ import { getTutorUIUrl } from '../utils/get-tutor-ui-url'
 
 const props = defineProps({
   tickets: Object as PropType<TicketNode[]>,
-  expanded: Object as PropType<Boolean>
+  expanded: Boolean
 })
 
 const MAX_VIEW = 5
@@ -70,33 +70,35 @@ const handleOpen = (ticket: TicketNode) => {
 </script>
 
 <template>
-  <div
-    v-for="ticket of ticketsSizable"
-    :key="ticket.id"
-    class="ticket"
-    :class="ticketClasses(ticket)"
-    @click="() => handleOpen(ticket)"
-  >
-    <div class="ticket__info">
-      <div>
-        <span class="ticket__number bold"> {{ ticket.number }}:</span>
-        <span class="ticket__location bold">
-          {{ locationLabel(ticket) }}
-        </span>
+  <div>
+    <div
+      v-for="ticket of ticketsSizable"
+      :key="ticket.id"
+      class="ticket"
+      :class="ticketClasses(ticket)"
+      @click="() => handleOpen(ticket)"
+    >
+      <div class="ticket__info">
+        <div>
+          <span class="ticket__number bold"> {{ ticket.number }}:</span>
+          <span class="ticket__location bold">
+            {{ locationLabel(ticket) }}
+          </span>
 
-        <p class="ticket__status">
-          {{ ticket.status }}
+          <p class="ticket__status">
+            {{ ticket.status }}
+          </p>
+        </div>
+
+        <p class="ticket__date bold">
+          {{ getDate(ticket.createdAt, { trim: true }) }}
         </p>
       </div>
 
-      <p class="ticket__date bold">
-        {{ getDate(ticket.createdAt, { trim: true }) }}
+      <p class="ticket__message">
+        {{ ticket.message }}
       </p>
     </div>
-
-    <p class="ticket__message">
-      {{ ticket.message }}
-    </p>
   </div>
 </template>
 

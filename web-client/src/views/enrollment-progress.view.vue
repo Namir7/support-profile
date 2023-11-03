@@ -129,10 +129,8 @@ const ticketsToogleLabel = computed(() =>
       border: none;
 
       margin-bottom: 1rem;
-
       margin-left: auto;
-      position: relative;
-      right: -30px;
+      padding-right: 0;
     }
   }
 
