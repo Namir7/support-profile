@@ -1,32 +1,52 @@
 <script setup lang="ts">
-import { computed, PropType } from 'vue'
+import FileIcon from '../icons/file.icon.vue'
+import ImageIcon from '../icons/image.icon.vue'
+
+import { computed, PropType, inject, type Ref } from 'vue'
 import { TicketNode, TicketStatus } from '../helpers/get-tickets-result'
 import { getDate } from '../utils/get-date-formatted'
+import {
+  getLectureScopedNumber,
+  getModuleScopedNumber,
+  getSectionOverallNumber
+} from '../helpers/get-section-number'
 import { getTutorUIUrl } from '../utils/get-tutor-ui-url'
+import { upper } from '../utils/upper'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
   tickets: Object as PropType<TicketNode[]>,
-  expanded: Boolean
+  courseId: String,
+  expanded: Boolean,
+  maxItems: Number
 })
 
-const MAX_VIEW = 5
+const { t } = useI18n()
+
+const courses = inject<Ref<any>>('courses')
 
 const ticketsSizable = computed(() => {
-  if (props.tickets.length > MAX_VIEW) {
-    return props.expanded ? props.tickets : props.tickets.slice(0, MAX_VIEW)
+  if (props.tickets.length > props.maxItems && !props.expanded) {
+    return props.tickets.slice(0, props.maxItems)
   } else {
     return props.tickets
   }
 })
 
-const locationLabel = (ticket: TicketNode) =>
-  ticket.section
-    ? `${ticket.section.customNumber || ticket.section.number}.${
-        ticket.module.customNumber || ticket.module.number
-      }.${ticket.lecture.customNumber || ticket.lecture.number}`
-    : `${ticket.module.customNumber || ticket.module.number}.${
-        ticket.lecture.customNumber || ticket.lecture.number
-      }`
+const course = courses.value.find((course) => course.id === props.courseId)
+
+const locationLabel = (ticket: TicketNode) => {
+  const lectureNumber = getLectureScopedNumber(ticket.lecture.id, course) + 1
+  const moduleNumber = getModuleScopedNumber(ticket.module.id, course) + 1
+
+  if (ticket.section) {
+    const sectionNumber = getSectionOverallNumber(ticket.section.id, course) + 1
+
+    return `${sectionNumber}.${moduleNumber}.${lectureNumber}`
+  } else {
+    return `${moduleNumber}.${lectureNumber}`
+  }
+}
 
 const ticketClasses = (ticket: TicketNode): string[] => {
   let statusClass = ''
@@ -66,7 +86,15 @@ const handleOpen = (ticket: TicketNode) => {
   window.open(url, '_blank').focus()
 }
 
-// const toogleTitle = computed(() => (!expanded.value ? 'show all' : 'hide'))
+const statusLabel = (status: TicketStatus) => upper(t('tickets.' + status))
+
+const showLectureDeleted = (ticket: TicketNode) => ticket.sourceDeleted
+const showLectureInactive = (ticket: TicketNode) => !ticket.lecture?.active
+const showModuleInactive = (ticket: TicketNode) => !ticket.module?.active
+
+const LECTURE_DELETED_LABEL = `${t('common.lecture')} ${t('common.deleted')}`
+const LECTURE_INACTIVE_LABEL = `${t('common.lecture')} ${t('common.inactive')}`
+const MODULE_INACTIVE_LABEL = `${t('common.module')} ${t('common.inactive')}`
 </script>
 
 <template>
@@ -80,24 +108,57 @@ const handleOpen = (ticket: TicketNode) => {
     >
       <div class="ticket__info">
         <div>
-          <span class="ticket__number bold"> {{ ticket.number }}:</span>
-          <span class="ticket__location bold">
+          <span class="ticket__number bold"> {{ ticket.number }}</span>
+
+          <span v-if="!ticket.sourceDeleted" class="ticket__location bold">
             {{ locationLabel(ticket) }}
           </span>
 
           <p class="ticket__status">
-            {{ ticket.status }}
+            {{ statusLabel(ticket.status) }}
           </p>
         </div>
 
-        <p class="ticket__date bold">
-          {{ getDate(ticket.createdAt, { trim: true }) }}
-        </p>
+        <div class="ticket__additional">
+          <p class="ticket__date bold">
+            {{ getDate(ticket.createdAt, { trim: true }) }}
+          </p>
+
+          <p v-if="showLectureDeleted(ticket)" class="ticket__deleted-label upper">
+            {{ LECTURE_DELETED_LABEL }}
+          </p>
+
+          <p
+            v-else-if="showModuleInactive(ticket)"
+            class="ticket__inactive-label ticket__inactive-label--module upper"
+          >
+            {{ MODULE_INACTIVE_LABEL }}
+          </p>
+
+          <p
+            v-else-if="showLectureInactive(ticket)"
+            class="ticket__inactive-label ticket__inactive-label--lecture upper"
+          >
+            {{ LECTURE_INACTIVE_LABEL }}
+          </p>
+        </div>
       </div>
 
-      <p class="ticket__message">
-        {{ ticket.message }}
-      </p>
+      <p v-if="ticket.message.length" class="ticket__message" v-html="ticket.message" />
+
+      <div v-if="ticket.includesImage" class="ticket__attachment">
+        <image-icon class="ticket__attachment-icon" />
+        <span class="ticket__attachment-label">
+          {{ upper($t('tickets.imageAttached')) }}
+        </span>
+      </div>
+
+      <div v-if="ticket.includesFile" class="ticket__attachment">
+        <file-icon class="ticket__attachment-icon" />
+        <span class="ticket__attachment-label">
+          {{ upper($t('tickets.fileAttached')) }}
+        </span>
+      </div>
     </div>
   </div>
 </template>
@@ -105,6 +166,10 @@ const handleOpen = (ticket: TicketNode) => {
 <style lang="scss" scoped>
 .bold {
   font-weight: bold;
+}
+
+.upper {
+  text-transform: uppercase;
 }
 
 .show-all-btn {
@@ -141,32 +206,33 @@ const handleOpen = (ticket: TicketNode) => {
     position: relative;
 
     width: fit-content;
+    height: fit-content;
 
-    &::after {
-      content: '';
-      display: block;
-
-      width: 10px;
-      height: 10px;
-
-      border-radius: 5px;
-
-      position: absolute;
-      right: -15px;
-      top: 7px;
-    }
+    padding: 0.1rem 0.35rem;
+    border-radius: 5px;
+    color: #fff;
   }
 
   &__number {
-    font-size: 1.1rem;
-    margin-right: 0.25rem;
+    display: inline-block;
 
+    margin-right: 0.25rem;
+    margin-bottom: 0.25rem;
+
+    font-size: 1.1rem;
     color: rgb(80, 162, 235);
   }
 
-  &__date {
+  &__additional {
     margin-left: auto;
     margin-right: 0.5rem;
+  }
+
+  &__inactive-label,
+  &__deleted-label {
+    margin-top: 0.25rem;
+
+    color: #f63c4e;
   }
 
   &__message {
@@ -177,33 +243,46 @@ const handleOpen = (ticket: TicketNode) => {
     border-radius: 15px;
   }
 
+  &__attachment {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+
+    margin-top: 1rem;
+    padding-left: 0.25rem;
+
+    &-icon {
+      margin-right: 0.5rem;
+    }
+  }
+
   &--draft {
-    .ticket__status::after {
-      background-color: rgb(10, 146, 180);
+    .ticket__status {
+      background-color: #bdbdbd;
     }
   }
 
   &--new {
-    .ticket__status::after {
-      background-color: rgb(10, 146, 180);
+    .ticket__status {
+      background-color: #d1613a;
     }
   }
 
   &--open {
-    .ticket__status::after {
-      background-color: #f9ca55;
+    .ticket__status {
+      background-color: #d1613a;
     }
   }
 
   &--answered {
-    .ticket__status::after {
-      background-color: #4bb543;
+    .ticket__status {
+      background-color: #d1613a;
     }
   }
 
   &--resolved {
-    .ticket__status::after {
-      background-color: #4bb543;
+    .ticket__status {
+      background-color: #148000;
     }
   }
 }

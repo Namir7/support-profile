@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import SupportProfileView from '../views/support-profile.view.vue'
 import Enrollment from './enrollment.vue'
-import Certificate from './certificate.vue'
 import LectureDetail from './lecture-detail.vue'
 
 import { ref, provide } from 'vue'
-import { fetchSupportProfile } from '../api'
+import { fetchMeUser, fetchSupportProfile } from '../api'
 import { getParams } from '../utils/get-params'
 import { withError, withErrorAsync } from '../composables/use-error.composable'
 import { useLectureDetail } from '../composables/use-lecture-detail'
+import { useMeUser } from '../composables/use-me-user'
 import { sortEnrollments } from '../helpers/sort-enrollments'
+import { getCertificates } from '../helpers/get-certificates'
+
+const [_meUser, setMeUser] = useMeUser()
 
 const {
   data: { userId }
@@ -18,6 +21,10 @@ const {
 const {
   data: { user, enrollments, coursesProgress }
 } = await withErrorAsync(() => fetchSupportProfile(userId, 'COMPACT'))
+
+const { data: meUserRaw } = await withErrorAsync(() => fetchMeUser())
+
+setMeUser(meUserRaw)
 
 const [lectureDetail] = useLectureDetail()
 
@@ -49,7 +56,7 @@ const fetchDetailed = async () => {
   tickets.value = detailed.tickets
 }
 
-const certificates = user.certs.filter(({ file, template }) => file && template !== 'enrollment')
+const certificates = getCertificates(user.certs)
 
 const courseProgress = (enrollment: any) =>
   coursesProgress.find(({ courseId }) => courseId === enrollment.courseId)
@@ -64,9 +71,6 @@ const courseProgress = (enrollment: any) =>
         :enrollment="enrollment"
         :courseProgress="courseProgress(enrollment)"
       />
-    </template>
-    <template #certificates>
-      <Certificate v-for="cert in certificates" :key="cert.id" :cert="cert" />
     </template>
   </SupportProfileView>
   <LectureDetail v-if="lectureDetail" />

@@ -7,6 +7,9 @@ export type CourseStructure = {
 type SectionNode = {
   id: string
   title: string
+  sort: number
+  active: boolean
+  published: boolean
   modules: ModuleNode[]
 }
 
@@ -23,6 +26,8 @@ type LectureNode = {
   id: string
   title: string
   number: string
+  active: boolean
+  published: boolean
   required: boolean
 }
 
@@ -64,6 +69,8 @@ const mapSections = (course: any): SectionNode[] =>
         id: section.id,
         title: section.title || null,
         sort: section.sort,
+        active: section.active,
+        published: section.published,
         modules: []
       }))
     : [{ id: null, modules: [] }]
@@ -91,6 +98,8 @@ const mapLectures = (moduleId: string, course: any): LectureNode[] =>
       title: lecture.title,
       sort: lecture.sort,
       number: lecture.customNumber || lecture.number,
+      active: lecture.active,
+      published: lecture.published,
       required: lecture.required
     }))
     .sort((a: any, b: any) => a.sort - b.sort)

@@ -107,16 +107,13 @@ const showTier = !props.enrollment.tier.isSingle
   position: relative;
 
   &__title {
-    font-size: 1.75rem;
-
+    display: inline;
     max-width: 80%;
 
-    &-wrapper {
-      display: flex;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
+    font-size: 1.75rem;
 
-      align-items: center;
+    &-wrapper {
+      margin-bottom: 1rem;
     }
   }
 

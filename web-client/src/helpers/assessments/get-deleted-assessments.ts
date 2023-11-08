@@ -28,6 +28,7 @@ export type SubmissionNode = {
   score: number
   status?: SubmissionStatus
   deletedReason: DeletedReason
+  isQuestion: boolean
   gradedAt: Date
   submittedAt: Date
   startedAt: Date
@@ -79,6 +80,7 @@ const mapDeletedSubmission = (submission: any): SubmissionNode => ({
   gradedAt: submission.gradedAt,
   deletedReason: getDeletedReason(submission),
   submittedAt: submission.submittedAt,
+  isQuestion: submission.isQuestion,
   startedAt: submission.created,
   tutor: submission.tutor.name,
   status: submission.status

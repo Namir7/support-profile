@@ -13,7 +13,8 @@ const {
   data: { userId }
 } = withError(() => getParams(location.href))
 
-const [lectureDetail, _, clearLectureDetail] = useLectureDetail()
+const [lectureDetail] = useLectureDetail()
+
 const courses = inject<Ref<any[]>>('courses')
 const lecturesProgress = inject<Ref<any[]>>('lectureProgress')
 
@@ -23,8 +24,6 @@ const resolveLectureStatus = async (status: LectureStatus) => {
   const lectureProgress = await setLectureProgress(userId, lecture.id, status)
 
   lecturesProgress.value = [lectureProgress, ...lecturesProgress.value]
-
-  clearLectureDetail()
 }
 </script>
 

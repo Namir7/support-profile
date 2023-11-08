@@ -20,8 +20,12 @@ export type TicketNode = {
   id: string
   number: string
   message: string
+  // lecture deleted
+  sourceDeleted: boolean
   createdAt: Date
   status: TicketStatus
+  includesImage: boolean
+  includesFile: boolean
   lecture: any
   module: any
   section: any | null
@@ -33,12 +37,22 @@ export const getTicketsResult = (course: any, tickets: any[]): TicketsResult => 
   for (const ticket of tickets) {
     if (ticket.courseId !== course.id) continue
 
-    const lecture = course.lectures.find(({ id }) => id === ticket.lecture.id)
-    const module = course.modules.find(({ id }) => id === lecture.moduleId)
-    const section = course.sections.find(({ id }) => id === module.section_id) || null
+    let lecture: any = null
+    let module: any = null
+    let section: any = null
+
+    lecture = course.lectures.find(({ id }) => id === ticket.lecture?.id) || null
+
+    if (lecture) {
+      module = course.modules.find(({ id }) => id === lecture?.moduleId) || null
+      section = course.sections.find(({ id }) => id === module?.section_id) || null
+    }
+
+    const sourceDeleted = !lecture
 
     result.push({
       ...mapTicket(ticket),
+      sourceDeleted,
       lecture,
       module,
       section
@@ -48,11 +62,15 @@ export const getTicketsResult = (course: any, tickets: any[]): TicketsResult => 
   return { tickets: result }
 }
 
-const mapTicket = (ticket: any): Omit<TicketNode, 'lecture' | 'module' | 'section'> => ({
+const mapTicket = (
+  ticket: any
+): Omit<TicketNode, 'sourceDeleted' | 'lecture' | 'module' | 'section'> => ({
   id: ticket.id,
   number: ticket.ticketNumber,
   createdAt: new Date(ticket.created),
   message: formatMessage(cleanHTML(getMessage(ticket.messages).message)),
+  includesImage: checkIncludesImage(getMessage(ticket.messages)),
+  includesFile: checkIncludesFile(getMessage(ticket.messages)),
   status: ticket.status
 })
 
@@ -60,4 +78,12 @@ const getMessage = (messages: any[]) =>
   messages.sort((a, b) => new Date(a.created).getTime() - new Date(b.created).getTime())[0]
 
 const formatMessage = (value: string): string =>
-  value.length > MESSAGE_MAX_CHAR ? value.substring(0, MESSAGE_MAX_CHAR) : value
+  value.length > MESSAGE_MAX_CHAR ? value.substring(0, MESSAGE_MAX_CHAR - 3) + '...' : value
+
+const checkIncludesImage = (message: any): boolean => {
+  const pattern = /<img\s[^>]*?src\s*=\s*['\"]([^'\"]*?)['\"][^>]*?>/
+
+  return pattern.test(message.message)
+}
+
+const checkIncludesFile = (message: any) => message.files.length > 0

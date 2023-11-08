@@ -116,63 +116,81 @@ const handleClick = (assessment) => {
       @mouseleave="() => handleMouseLeave(assessment)"
       @click="() => handleClick(assessment)"
     >
-      <span
-        v-if="
-          assessment.type === 'survey' && assessmentStatus(assessment) === AssessmentStatus.GRADED
-        "
-        class="assessments-progress__assessment-inner"
-      >
-        S
-      </span>
+      <template v-if="assessment.type === 'survey'">
+        <span
+          v-if="assessmentStatus(assessment) === AssessmentStatus.GRADED"
+          class="assessments-progress__assessment-inner"
+        >
+          S
+        </span>
 
-      <span
-        v-if="
-          assessment.type === 'survey' &&
-          assessmentStatus(assessment) === AssessmentStatus.SUBMITTED
-        "
-        class="assessments-progress__assessment-inner"
-      >
-        n
-      </span>
+        <span
+          v-if="assessmentStatus(assessment) === AssessmentStatus.SUBMITTED"
+          class="assessments-progress__assessment-inner"
+        >
+          n
+        </span>
+      </template>
 
-      <span
-        v-if="
-          assessment.type === 'homework' &&
-          assessmentStatus(assessment) === AssessmentStatus.NOT_SUBMITTED
-        "
-        class="assessments-progress__assessment-inner"
-      >
-        -
-      </span>
+      <template v-if="assessment.type === 'homework'">
+        <span
+          v-if="assessmentStatus(assessment) === AssessmentStatus.NOT_SUBMITTED"
+          class="assessments-progress__assessment-inner"
+        >
+          -
+        </span>
 
-      <span
-        v-if="
-          assessment.type === 'homework' &&
-          assessmentStatus(assessment) === AssessmentStatus.SUBMITTED
-        "
-        class="assessments-progress__assessment-inner"
-      >
-        ?
-      </span>
+        <span
+          v-if="assessmentStatus(assessment) === AssessmentStatus.SUBMITTED"
+          class="assessments-progress__assessment-inner"
+        >
+          ?
+        </span>
 
-      <span
-        v-if="
-          assessment.type === 'homework' &&
-          assessmentStatus(assessment) === AssessmentStatus.DECLINED
-        "
-        class="assessments-progress__assessment-inner"
-      >
-        d
-      </span>
+        <span
+          v-if="assessmentStatus(assessment) === AssessmentStatus.DECLINED"
+          class="assessments-progress__assessment-inner"
+        >
+          d
+        </span>
 
-      <span
-        v-if="
-          assessment.type === 'homework' && assessmentStatus(assessment) === AssessmentStatus.GRADED
-        "
-        class="assessments-progress__assessment-inner"
-      >
-        {{ bestScore(assessment) }}
-      </span>
+        <span
+          v-if="assessmentStatus(assessment) === AssessmentStatus.GRADED"
+          class="assessments-progress__assessment-inner"
+        >
+          {{ bestScore(assessment) }}
+        </span>
+      </template>
+
+      <template v-if="assessment.type === 'quiz'">
+        <span
+          v-if="assessmentStatus(assessment) === AssessmentStatus.NOT_SUBMITTED"
+          class="assessments-progress__assessment-inner"
+        >
+          -
+        </span>
+
+        <span
+          v-if="assessmentStatus(assessment) === AssessmentStatus.SUBMITTED"
+          class="assessments-progress__assessment-inner"
+        >
+          ?
+        </span>
+
+        <span
+          v-if="assessmentStatus(assessment) === AssessmentStatus.DECLINED"
+          class="assessments-progress__assessment-inner"
+        >
+          d
+        </span>
+
+        <span
+          v-if="assessmentStatus(assessment) === AssessmentStatus.GRADED"
+          class="assessments-progress__assessment-inner"
+        >
+          {{ bestScore(assessment) }}
+        </span>
+      </template>
 
       <AssessmentTooltipView
         v-if="tooltipVisible && tooltipAssessment.id === assessment.id"

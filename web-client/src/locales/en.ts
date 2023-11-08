@@ -41,7 +41,14 @@ export const en = {
     inProgress: 'in Progress',
     failed: 'failed',
 
+    inactive: 'inactive',
+    active: 'active',
+    deleted: 'deleted',
+
     showDetailed: 'Show detailed',
+    showAll: 'show all',
+    hide: 'hide',
+
     errorLabel: 'error occured'
   },
   userInfo: {
@@ -63,6 +70,10 @@ export const en = {
     inactive: 'Inactive',
     expired: 'Expired',
     deletedSubmissions: 'deleted submissions'
+  },
+  certificates: {
+    courseCerts: 'course certificates',
+    webinarCerts: 'webinar certificates'
   },
   lectureDetail: {
     title: 'Select status for {msg}',
@@ -86,7 +97,14 @@ export const en = {
     submissionDeleted: 'Submission is deleted'
   },
   tickets: {
-    showAll: 'show all',
-    hide: 'hide'
+    imageAttached: 'image attached',
+    fileAttached: 'file attached',
+    draft: 'draft',
+    new: 'new',
+    answered: 'answered',
+    open: 'open',
+    resolved: 'resolved',
+    autoresolved: 'autoresolved',
+    reopen: 'reopen'
   }
 }

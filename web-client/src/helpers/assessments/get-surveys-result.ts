@@ -22,6 +22,8 @@ export type SurveyNode = {
 
 type SubmissionNode = {
   id: string
+  submittedAt: Date,
+  gradedAt: Date,
   answers: AnswerNode[]
 }
 
@@ -52,10 +54,12 @@ export const getSurveysResult = (
   answers: any[]
 ) => {  
   const mapSubmission = (submission: any): SubmissionNode => {
-    const submissionAnswers = answers.find(({ id }) => id === submission.id)
+    const submissionAnswers = answers.find(({ id }) => id === submission.id)    
 
     return {
       id: submission.id,
+      submittedAt: submission.submittedAt,
+      gradedAt:submission.gradedAt,
       answers: submissionAnswers.answers.map(mapAnswer)
     }
   }

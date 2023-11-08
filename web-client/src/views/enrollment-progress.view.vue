@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import CourseProgressView from './course-progress.view.vue'
 import AssessmentsProgressView from './assessment-progress.view.vue'
-import DeletedAssessmentsView from './deleted-assessments.view.vue'
 import SurveyResultView from './survey-results.view.vue'
 import TicketsView from './tickets-view.vue'
 
@@ -39,7 +38,7 @@ const ticketsToogleShow = () => {
 }
 
 const ticketsToogleLabel = computed(() =>
-  !ticketsExpand.value ? t('tickets.showAll') : t('tickets.hide')
+  !ticketsExpand.value ? upper(t('common.showAll')) : upper(t('common.hide'))
 )
 </script>
 
@@ -85,7 +84,12 @@ const ticketsToogleLabel = computed(() =>
         </button>
       </div>
       <div class="enrollment-progress__value">
-        <TicketsView :tickets="tickets" :expanded="ticketsExpand" />
+        <TicketsView
+          :tickets="tickets"
+          :expanded="ticketsExpand"
+          :maxItems="TICKETS_MAX_SIZE"
+          :courseId="courseProgress.id"
+        />
       </div>
     </div>
 
@@ -103,6 +107,7 @@ const ticketsToogleLabel = computed(() =>
 
   &__title {
     margin-bottom: 1rem;
+    font-weight: bold;
   }
 
   &__homeworks,
@@ -131,6 +136,12 @@ const ticketsToogleLabel = computed(() =>
       margin-bottom: 1rem;
       margin-left: auto;
       padding-right: 0;
+      padding-left: 0;
+      padding-bottom: 0.25rem;
+
+      border-bottom: dotted rgb(80, 162, 235) 1px;
+      color: rgb(80, 162, 235);
+      line-height: 1.2rem;
     }
   }
 

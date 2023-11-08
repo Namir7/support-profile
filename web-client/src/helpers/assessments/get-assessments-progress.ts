@@ -2,7 +2,7 @@ export type AssessmentsProgress<A, S> = {
   assessments: AssessmentNode<A, S>[]
 }
 
-type AssessmentNode<A, S = Record<string, unknown>[]> = A & {
+export type AssessmentNode<A, S = Record<string, unknown>[]> = A & {
   lecture: any
   module: any
   section: any
@@ -33,7 +33,7 @@ export const getAssessmentsProgress = <A, S>(
       .includes(assessment.lecture.id)
 
     if (includes) {
-      const assessementSubmissions = getSubmissions<S>(assessment.id, submissions, type).map(
+      const assessementSubmissions = getSubmissions<S>(assessment, submissions, type).map(
         mapSubmission
       )
 
@@ -58,19 +58,39 @@ export const getAssessmentsProgress = <A, S>(
   return { assessments: courseAssessmentsSorted }
 }
 
-const getSubmissions = <S>(assessmentId: string, submissions: any[], type: AssessmentType): S[] =>
+const getSubmissions = <S>(assessment: any, submissions: any[], type: AssessmentType): S[] =>
   submissions
     .filter((submission: any) => {
       switch (type) {
         case AssessmentType.HOMEWORK:
-          return submission.assessment && submission.assessment.id === assessmentId
+          return submission.assessment && submission.assessment.id === assessment.id
         case AssessmentType.SURVEY:
-          return submission.assessment && submission.assessment.id === assessmentId
+          return submission.assessment && submission.assessment.id === assessment.id
         case AssessmentType.QUIZ:
-          return submission.quiz && submission.quiz.id === assessmentId
+          return submission.quiz && submission.quiz.commonId === assessment.commonId
       }
     })
-    .sort((a: any, b: any) => b.attempt - a.attempt)
+    .sort((a: any, b: any) => {
+      switch (type) {
+        case AssessmentType.HOMEWORK:
+          // return b.attempt - a.attempt
+          return (
+            new Date(b.created).valueOf() -
+            new Date(a.created).valueOf()
+          )
+        case AssessmentType.SURVEY:
+          // return b.attempt - a.attempt
+          return (
+            new Date(b.created).valueOf() -
+            new Date(a.created).valueOf()
+          )
+        case AssessmentType.QUIZ:
+          return (
+            new Date(b.created).valueOf() -
+            new Date(a.created).valueOf()
+          )
+      }
+    })
 
 const sortAssessmentsByStructure = <A, S>(
   assessmentsNodes: AssessmentNode<A, S>[]

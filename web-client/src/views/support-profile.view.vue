@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import UserCardView from './user-card.view.vue'
 import LoaderView from '../components-ui/loader.view.vue'
+import CertificatesView from '../views/certificates.view.vue'
 
 import { computed, PropType } from 'vue'
 import { useDetailed } from '../helpers/use-detailed'
 import { useLoading, withLoading } from '../ui-state/use-loading.ui-state'
+import { CertificateNode } from '../helpers/get-certificates'
 
 const props = defineProps({
   user: Object as PropType<any>,
-  certificates: Object as PropType<any[]>,
+  certificates: Object as PropType<CertificateNode[]>,
   fetchDetailed: Function as PropType<() => void>
 })
 
@@ -50,9 +52,8 @@ const showDetailedClass = computed(() => (loading.value ? 'expand-detailed-btn--
       <slot name="enrollments" />
     </section>
     <section v-if="showCertificatesSection" class="support-profile__section certificates-section">
-      <h2 class="certificates-section__title">{{ $t('common.certificate', 2) }}</h2>
-      <div class="certificates-container">
-        <slot name="certificates" />
+      <div class="certificates-wrapper">
+        <CertificatesView :certificates="certificates" />
       </div>
     </section>
   </main>
@@ -91,16 +92,9 @@ const showDetailedClass = computed(() => (loading.value ? 'expand-detailed-btn--
 }
 
 .certificates-section {
-  &__title {
-    border-bottom: 1px solid #d5d9de;
-    padding-bottom: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  & .certificates-container {
-    display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
+  & .certificates-wrapper {
+    border-top: 1px solid #d5d9de;
+    padding-top: 2rem;
   }
 }
 </style>

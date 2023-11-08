@@ -1,6 +1,11 @@
 <script setup lang="ts">
+import LoaderView from '../components-ui/loader.view.vue'
+
 import { PropType } from 'vue'
 import { useModal } from '../ui-state/use-modal.ui-state'
+import { useLoading, withLoading } from '../ui-state/use-loading.ui-state'
+import { useLectureDetail } from '../composables/use-lecture-detail'
+import { upper } from '../utils/upper';
 
 const props = defineProps({
   course: Object,
@@ -12,27 +17,41 @@ const props = defineProps({
 })
 
 const [_, setModal] = useModal()
+const [_lectureDetail, __, clearLectureDetail] = useLectureDetail()
+const [loading] = useLoading('SET_LECTURE_PROGRESS_STATUS')
 
 const title = `M${props.module.customNumber || props.module.number} L${
   props.lecture.customNumber || props.lecture.number
 }`
 
 const handleSuccess = async () => {
-  await props.resolveSuccess()
+  withLoading('SET_LECTURE_PROGRESS_STATUS', async () => {
+    await props.resolveSuccess()
+  })
 
   setModal(false)
+
+  clearLectureDetail()
 }
 
 const handleInProgress = async () => {
-  await props.resolveInProgress()
+  withLoading('SET_LECTURE_PROGRESS_STATUS', async () => {
+    await props.resolveInProgress()
+  })
 
   setModal(false)
+
+  clearLectureDetail()
 }
 
 const handleFailed = async () => {
-  await props.resolveFailed()
+  withLoading('SET_LECTURE_PROGRESS_STATUS', async () => {
+    await props.resolveFailed()
+  })
 
   setModal(false)
+
+  clearLectureDetail()
 }
 </script>
 
@@ -62,34 +81,34 @@ const handleFailed = async () => {
 
       <div class="lecture-detail__actions">
         <button
+          :disabled="loading"
           :class="[
             'lecture-detail__actions-button',
             'lecture-detail__actions-button--success',
-            'upper'
           ]"
           @click="handleSuccess"
         >
-          {{ $t('common.success') }}
+          {{ upper($t('common.success')) }}
         </button>
         <button
+          :disabled="loading"
           :class="[
             'lecture-detail__actions-button',
             'lecture-detail__actions-button--in-progress',
-            'upper'
           ]"
           @click="handleInProgress"
         >
-          {{ $t('common.inProgress') }}
+          {{ upper($t('common.inProgress')) }}
         </button>
         <button
+          :disabled="loading"
           :class="[
             'lecture-detail__actions-button',
             'lecture-detail__actions-button--failed',
-            'upper'
           ]"
           @click="handleFailed"
         >
-          {{ $t('common.failed') }}
+          {{ upper($t('common.failed')) }}
         </button>
       </div>
     </div>
@@ -99,10 +118,6 @@ const handleFailed = async () => {
 <style lang="scss" scoped>
 .bold {
   font-weight: bold;
-}
-
-.upper {
-  text-transform: capitalize;
 }
 
 .lecture-detail {
@@ -129,9 +144,11 @@ const handleFailed = async () => {
       color: white;
 
       max-width: 120px;
-      min-width: 100px;
+      min-width: fit-content;
 
       margin-right: 1rem;
+
+      white-space: nowrap;
 
       &--success {
         background-color: #4bb543;
@@ -143,6 +160,12 @@ const handleFailed = async () => {
 
       &--failed {
         background-color: #f63c4e;
+      }
+
+      &:disabled {
+        opacity: 0.7;
+
+        cursor: wait;
       }
     }
   }

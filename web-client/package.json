@@ -4,9 +4,12 @@
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
-    "build2": "vite build",
     "preview": "vite preview",
     "build-only": "vite build",
+    "build:local": "vite build",
+    "build:prod-br": "vite build",
+    "build:prod-mx": "vite build",
+    "build:review": "vite build",
     "type-check": "vue-tsc --noEmit -p tsconfig.app.json --composite false"
   },
   "dependencies": {

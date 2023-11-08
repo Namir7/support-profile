@@ -29,7 +29,7 @@ export const pt = {
     module: 'módulo | módulos',
     lecture: 'aula | aulas',
     submission: 'envio | envios',
-    survey: 'enquete | pesquisas',
+    survey: 'pesquisa | pesquisas',
     webinar: 'webinário | webinários',
     homework: 'tarefa | tarefas',
     quiz: 'questionário | questionários',
@@ -40,7 +40,14 @@ export const pt = {
     inProgress: 'em andamento',
     failed: 'falhou',
 
+    inactive: 'inativo',
+    active: 'ativo',
+    deleted: 'excluído',
+
     showDetailed: 'Mostrar detalhadas',
+    showAll: 'mostre tudo',
+    hide: 'esconder',
+
     errorLabel: 'ocorreu um erro'
   },
   userInfo: {
@@ -66,6 +73,10 @@ export const pt = {
     expired: 'Expirado',
     deletedSubmissions: 'envios excluídos'
   },
+  certificates: {
+    courseCerts: 'certificados de cursos',
+    webinarCerts: 'certificados de webinars'
+  },
   submissionDetail: {
     type: 'Tipo',
     submitted: 'Enviado',
@@ -84,7 +95,14 @@ export const pt = {
     submissionDeleted: 'O envio foi deletado'
   },
   tickets: {
-    showAll: 'mostre tudo',
-    hide: 'esconder'
+    imageAttached: 'imagem anexada',
+    fileAttached: 'arquivo anexado',
+    draft: 'rascunho',
+    new: 'novo',
+    answered: 'respondidos',
+    open: 'abrir',
+    resolved: 'resolvido',
+    autoresolved: 'Resolvido automaticamente',
+    reopen: 'reabrir'
   }
 }

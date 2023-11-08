@@ -40,7 +40,14 @@ export const es = {
     inProgress: 'en progreso',
     failed: 'fallido',
 
+    inactive: 'inactivo',
+    active: 'activo',
+    deleted: 'eliminado',
+
     showDetailed: 'Mostrar detallada',
+    showAll: 'mostrar todo',
+    hide: 'esconder',
+
     errorLabel: 'ocurrió un error'
   },
   userInfo: {
@@ -61,6 +68,10 @@ export const es = {
     inactive: 'Inactivo',
     expired: 'Caducado',
     deletedSubmissions: 'envíos eliminados'
+  },
+  certificates: {
+    courseCerts: 'certificados de cursos',
+    webinarCerts: 'certificados de webinars'
   },
   lectureDetail: {
     title: 'Seleccionar estado para {msg}',
@@ -84,7 +95,14 @@ export const es = {
     submissionDeleted: 'El envío se eliminó'
   },
   tickets: {
-    showAll: 'mostrar todo',
-    hide: 'esconder'
+    imageAttached: 'imagen adjunta',
+    fileAttached: 'archivo adjunto',
+    draft: 'borrador',
+    new: 'nueva',
+    answered: 'contestada',
+    open: 'abierto',
+    resolved: 'resuelto',
+    autoresolved: 'Resuelto automáticamente',
+    reopen: 'reabrir'
   }
 }

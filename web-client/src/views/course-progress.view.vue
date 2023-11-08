@@ -7,6 +7,9 @@ import { CourseStructure } from '../helpers/get-course-structure'
 import { useModal } from '../ui-state/use-modal.ui-state'
 import { getLectureStatus, LectureStatus } from '../helpers/get-lecture-status'
 import { getSectionRequired, SectionRequired } from '../helpers/get-section-required'
+import { useMeUser } from '../composables/use-me-user'
+
+const REQUIRED_PERMISSION = 'SUPPORT_MANAGE'
 
 defineProps({
   structure: Object as PropType<CourseStructure>
@@ -16,6 +19,9 @@ const lectureProgress = inject<Ref<any[]>>('lectureProgress')
 
 const [_modal, setModal] = useModal()
 const [_lectureDetail, setLectureDetail] = useLectureDetail()
+const [meUser] = useMeUser()
+
+const canChangeLectureDetail = meUser.value.permissions.includes(REQUIRED_PERMISSION)
 
 const moduleLabel = (index) => `M${index}`
 
@@ -67,8 +73,10 @@ const lectureClasses = (lecture): string[] => {
 }
 
 const openLectureDetailModal = (value: LectureDetail) => {
-  setLectureDetail(value)
-  setModal(true)
+  if (canChangeLectureDetail) {
+    setLectureDetail(value)
+    setModal(true)
+  }
 }
 
 const lecturesExist = (module) => module.lectures.length

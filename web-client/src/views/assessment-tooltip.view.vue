@@ -3,19 +3,68 @@ import SubmissionHomeworkView from './submissions/submission-homework.view.vue'
 import SubmissionQuizView from './submissions/submission-quiz.view.vue'
 import SubmissionSurveyView from './submissions/submission-survey.view.vue'
 
-import { PropType } from 'vue'
+import { onMounted, PropType, ref } from 'vue'
 import { HomeworkNode } from '../helpers/assessments/get-homeworks-progress'
 import { QuizNode } from '../helpers/assessments/get-quizes-progress'
 import { DeletedAssessmentNode } from '../helpers/assessments/get-deleted-assessments'
 import { AssessmentType } from '../helpers/assessments/get-assessments-progress'
+import { DeletedReason } from '../helpers/get-deleted-submission-reason'
 
 defineProps({
   assessment: Object as PropType<HomeworkNode | QuizNode | DeletedAssessmentNode>
 })
+
+const DEFAULT_OFFSET = 30
+
+const getDistanceToRightScreenEdge = (el: HTMLElement) => {
+  return window.innerWidth - (el.getBoundingClientRect().x + el.clientWidth / 2)
+}
+
+const style = ref({
+  left: null,
+  right: null
+})
+
+onMounted(() => {
+  const el = document.getElementById('assessmentTooltip')
+
+  const distance = getDistanceToRightScreenEdge(el)
+
+  if (distance > window.innerWidth / 2) {
+    style.value.left = DEFAULT_OFFSET + 'px'
+  } else {
+    style.value.right = DEFAULT_OFFSET + 'px'
+  }
+})
+
+const indexDescending = (length: number, i: number) => length - (i + 1)
+
+const showDeletedLabel = (assessment: any) => {
+  return (
+    (assessment.deleted &&
+      assessment.submissions.every(
+        ({ deletedReason }) => deletedReason !== DeletedReason.SUBMISSION_DELETED
+      )) ||
+    assessment.submissions.every(
+      ({ deletedReason }) => deletedReason === DeletedReason.LECTURE_INACTIVE
+    ) ||
+    assessment.submissions.every(
+      ({ deletedReason }) => deletedReason === DeletedReason.LECTURE_DELETED
+    ) ||
+    assessment.submissions.every(
+      ({ deletedReason }) => deletedReason === DeletedReason.CONTENT_INACTIVE
+    ) ||
+    assessment.submissions.every(
+      ({ deletedReason }) => deletedReason === DeletedReason.CONTENT_DELETED
+    )
+  )
+}
+
+const deletedReason = (assessment: any) => assessment.submissions[0].deletedReason
 </script>
 
 <template>
-  <div class="assessment-tooltip" id="assessmentTooltip">
+  <div class="assessment-tooltip" id="assessmentTooltip" :style="style">
     <p v-if="assessment.section" class="assessment-tooltip__section-title">
       {{ assessment.section.title }}
     </p>
@@ -25,7 +74,11 @@ defineProps({
       {{ assessment.module.title }}
     </p>
 
-    <div v-for="submission in assessment.submissions" :key="submission.id">
+    <div v-if="showDeletedLabel(assessment)" class="assessment-tooltip__deleted-label">
+      {{ $t('deletedReason.' + deletedReason(assessment)) }}
+    </div>
+
+    <div v-for="(submission, index) in assessment.submissions" :key="submission.id">
       <SubmissionHomeworkView
         v-if="assessment.type === AssessmentType.HOMEWORK"
         :assessment="assessment"
@@ -36,6 +89,7 @@ defineProps({
         v-if="assessment.type === AssessmentType.QUIZ"
         :assessment="assessment"
         :submission="submission"
+        :index="indexDescending(assessment.submissions.length, index) + 1"
       />
 
       <SubmissionSurveyView
@@ -48,6 +102,28 @@ defineProps({
 </template>
 
 <style lang="scss" scoped>
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  width: 5px;
+  background: white;
+}
+
+::-webkit-scrollbar-thumb {
+  width: 7px;
+  background: rgb(134, 84, 205);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(134, 84, 205);
+  width: 7px;
+  box-shadow: inset 0 0 5px grey;
+}
+
 .bold {
   font-weight: 900;
 }
@@ -61,13 +137,15 @@ defineProps({
 
   width: fit-content;
   height: fit-content;
-  padding: 1.2rem;
+  padding-left: 1.2rem;
+  padding-right: 1.2rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
 
   min-width: 200px;
   max-width: 250px;
 
   position: absolute;
-  left: 30px;
   bottom: 30px;
 
   border-radius: 8px;
@@ -76,6 +154,10 @@ defineProps({
   font-size: 0.7rem;
   color: black;
   background-color: white;
+
+  
+  max-height: 250px;
+  overflow-y: auto;
 
   &__section-title {
     font-weight: 900;
@@ -87,6 +169,12 @@ defineProps({
     font-weight: 900;
 
     margin-bottom: 0.5rem;
+  }
+
+  &__deleted-label {
+    margin-bottom: 0.5rem;
+
+    color: #f63c4e;
   }
 }
 </style>

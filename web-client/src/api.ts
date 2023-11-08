@@ -70,4 +70,13 @@ export const setLectureProgress = (userId: string, lectureId: string, status: Le
         }
       }
     )
+    .then(async (res) => res.data)
+
+export const fetchMeUser = () =>
+  axios
+    .get(API_URL + '/auth/info', {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    })
     .then((res) => res.data)

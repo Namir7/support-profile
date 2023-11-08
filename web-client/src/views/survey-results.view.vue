@@ -4,6 +4,7 @@ import FileIcon from '../icons/file.icon.vue'
 import { PropType, ref } from 'vue'
 import { AnswerNode, QuestionType } from '../helpers/assessments/get-surveys-result'
 import { upper } from '../utils/upper'
+import { getLastSubmission } from '../helpers/get-last-submission'
 
 defineProps({
   surveys: Object as PropType<any[]>
@@ -27,7 +28,8 @@ const toogleOpened = (index: number, acc: number[]) => {
 
 const opened = (index: number) => showAnswers.value.includes(index)
 
-const submission = (survey) => survey.submissions[0]
+// get last submission
+const submission = (survey) => getLastSubmission(survey)
 
 const questionType = (answer: AnswerNode) => answer.question.type
 
@@ -37,68 +39,73 @@ const handleOpenFile = (url: string) => {
 </script>
 
 <template>
-  <div v-for="(survey, index) in surveys" :key="survey.id" class="survey">
-    <div class="survey-title" @click="handleClick(index)">
-      <span class="survey-label">{{ upper($t('common.survey', 1)) }} {{ index + 1 }}: </span>
-      <span class="survey-value">{{ survey.title }}</span>
-    </div>
+  <div>
+    <div v-for="(survey, index) in surveys" :key="survey.id" class="survey">
+      <div class="survey-title" @click="handleClick(index)">
+        <span class="survey-label">{{ upper($t('common.survey', 1)) }} {{ index + 1 }}: </span>
+        <span class="survey-value">{{ survey.title }}</span>
+      </div>
 
-    <ul v-if="opened(index)" class="survey-answers">
-      <li
-        class="survey-answer"
-        v-for="(answer, index) in submission(survey).answers"
-        :key="answer.id"
-      >
-        <div class="survey-answer__index-wrapper">
-          <span class="survey-answer__index">{{ index + 1 }}</span>
-        </div>
-        <div>
-          <p class="survey-answer__question">{{ answer.question.title }}</p>
+      <ul v-if="opened(index)" class="survey-answers">
+        <li
+          class="survey-answer"
+          v-for="(answer, index) in submission(survey).answers"
+          :key="answer.id"
+        >
+          <div class="survey-answer__index-wrapper">
+            <span class="survey-answer__index">{{ index + 1 }}</span>
+          </div>
+          <div>
+            <p class="survey-answer__question">{{ answer.question.title }}</p>
 
-          <p
-            v-if="questionType(answer) === QuestionType.SINGLE_CHOICE"
-            class="survey-answer__value"
-          >
-            {{ answer.value }}
-          </p>
-
-          <ul v-if="questionType(answer) === QuestionType.MULTICHOICE">
-            <li v-for="subAnswer in answer.value" :key="subAnswer">
-              <p class="survey-answer__value">{{ subAnswer }}</p>
-            </li>
-          </ul>
-
-          <p v-if="questionType(answer) === QuestionType.RATE" class="survey-answer__value">
-            {{ answer.value }}
-          </p>
-
-          <p v-if="questionType(answer) === QuestionType.TRUE_FALSE" class="survey-answer__value">
-            {{ answer.value }}
-          </p>
-
-          <p v-if="questionType(answer) === QuestionType.SHORT_ANSWER" class="survey-answer__value">
-            {{ answer.value }}
-          </p>
-
-          <ul v-if="questionType(answer) === QuestionType.FILE_UPLOAD">
-            <p class="survey-answer__value">
+            <p
+              v-if="questionType(answer) === QuestionType.SINGLE_CHOICE"
+              class="survey-answer__value"
+            >
               {{ answer.value }}
             </p>
-            <li
-              v-for="file in answer.files"
-              :key="file.id"
-              class="survey-answer__file"
-              @click.stop="() => handleOpenFile(file.url)"
+
+            <ul v-if="questionType(answer) === QuestionType.MULTICHOICE">
+              <li v-for="subAnswer in answer.value" :key="subAnswer">
+                <p class="survey-answer__value">{{ subAnswer }}</p>
+              </li>
+            </ul>
+
+            <p v-if="questionType(answer) === QuestionType.RATE" class="survey-answer__value">
+              {{ answer.value }}
+            </p>
+
+            <p v-if="questionType(answer) === QuestionType.TRUE_FALSE" class="survey-answer__value">
+              {{ answer.value }}
+            </p>
+
+            <p
+              v-if="questionType(answer) === QuestionType.SHORT_ANSWER"
+              class="survey-answer__value"
             >
-              <FileIcon class="survey-answer__file-icon" />
-              <a class="survey-answer__file-label">
-                {{ file.name }}
-              </a>
-            </li>
-          </ul>
-        </div>
-      </li>
-    </ul>
+              {{ answer.value }}
+            </p>
+
+            <ul v-if="questionType(answer) === QuestionType.FILE_UPLOAD">
+              <p class="survey-answer__value">
+                {{ answer.value }}
+              </p>
+              <li
+                v-for="file in answer.files"
+                :key="file.id"
+                class="survey-answer__file"
+                @click.stop="() => handleOpenFile(file.url)"
+              >
+                <FileIcon class="survey-answer__file-icon" />
+                <a class="survey-answer__file-label">
+                  {{ file.name }}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
   </div>
 </template>
 

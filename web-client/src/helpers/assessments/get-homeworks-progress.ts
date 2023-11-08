@@ -20,7 +20,8 @@ type SubmissionNode = {
   success: boolean
   score: number
   submittedAt: Date
-  gradedAt: Date
+  gradedAt: Date,
+  startedAt: Date,
 }
 
 export const getHomeworksProgress = (
@@ -48,6 +49,7 @@ const mapHomework = (homework: any): HomeworkNode => ({
 
 const mapSubmission = (submission: any): SubmissionNode => ({
   id: submission.id,
+  startedAt: submission.created,
   status: submission.status,
   isQuestion: submission.isQuestion,
   success: !!submission.success,

@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import View from '../views/enrollment-progress.view.vue'
 
-import { inject, Ref } from 'vue'
+import { inject, provide, Ref } from 'vue'
 import { getCourseStructure } from '../helpers/get-course-structure'
 import { getHomeworksProgress } from '../helpers/assessments/get-homeworks-progress'
 import { getQuizesProgress } from '../helpers/assessments/get-quizes-progress'
 import { getSurveysResult } from '../helpers/assessments/get-surveys-result'
 import { getDeletedAssessments } from '../helpers/assessments/get-deleted-assessments'
-import { filterAssessmentsSubmittedOnly } from '../helpers/filter-assessments-submitted-only'
+import {
+  filterAssessmentsOnlyFromActiveLecture,
+  filterAssessmentsSubmittedOnly,
+  reduceAssessmentsUnique
+} from '../helpers/transform-assessments'
 import { getTicketsResult } from '../helpers/get-tickets-result'
 
 const props = defineProps({
@@ -44,16 +48,23 @@ const surveysResults = getSurveysResult(
 const deletedAssessments = getDeletedAssessments(course, deletedSubmissions.value)
 const ticketsResult = getTicketsResult(course, tickets.value)
 
-const surveysSubmittedOnly = filterAssessmentsSubmittedOnly(surveysResults.surveys)
+const homeworksEnhanced = filterAssessmentsOnlyFromActiveLecture(homeworksProgress.homeworks)
+
+let surveysEnhanced = filterAssessmentsSubmittedOnly(surveysResults.surveys)
+surveysEnhanced = reduceAssessmentsUnique(surveysEnhanced)
+
+const ticketsEnhanced = ticketsResult.tickets.sort(
+  (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+)
 </script>
 
 <template>
   <View
     :courseProgress="courseProgressStructure"
-    :homeworks="homeworksProgress.homeworks"
+    :homeworks="homeworksEnhanced"
     :quizes="quizesProgress.quizes"
-    :surveys="surveysSubmittedOnly"
+    :surveys="surveysEnhanced"
     :deletedAssessments="deletedAssessments.assessments"
-    :tickets="ticketsResult.tickets"
+    :tickets="ticketsEnhanced"
   />
 </template>

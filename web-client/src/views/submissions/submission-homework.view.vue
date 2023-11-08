@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { AssessmentGradedStatus } from '../../helpers/get-assessment-status'
+import { DeletedReason } from '../../helpers/get-deleted-submission-reason'
 import { getDate } from '../../utils/get-date-formatted'
 import { upper } from '../../utils/upper'
 
@@ -42,7 +43,8 @@ const gradedClass = () => {
 }
 
 const showType = props.assessment.deleted
-const showDeleted = props.assessment.deleted
+const showDeleted =
+  props.assessment.deleted && props.submission.deletedReason === DeletedReason.SUBMISSION_DELETED
 </script>
 
 <template>
@@ -52,7 +54,7 @@ const showDeleted = props.assessment.deleted
     <div>
       <div v-if="showType" class="submission-type">
         <span class="submission-type-label">{{ $t('submissionDetail.type') }}: </span>
-        <span class="submission-type-value bold">{{ upper(assessment.type) }}</span>
+        <span class="submission-type-value bold">{{ upper($t('common.homework')) }}</span>
       </div>
 
       <p>

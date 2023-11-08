@@ -5,6 +5,21 @@ defineProps({
   cert: Object
 })
 
+enum CertificateType {
+  COURSE = 'COURSE',
+  WEBINAR = 'WEBINAR'
+}
+
+const certType = (certificate: any): CertificateType => {
+  if (certificate.courseId) {
+    return CertificateType.COURSE
+  } else if (certificate.webinarId) {
+    return CertificateType.WEBINAR
+  } else {
+    throw new Error(`can't get certificate type: ${certificate.id}`)
+  }
+}
+
 const mapCertificate = (certificate: any) => {
   const id = certificate.id
   const title = certificate.file.title
@@ -14,10 +29,13 @@ const mapCertificate = (certificate: any) => {
     ? urlOrigin.replace('original.pdf', '800xAUTO.png')
     : urlOrigin.replace('.pdf', '/800xAUTO.png')
 
+  const type = certType(certificate)
+
   return {
     id,
     title,
-    url
+    url,
+    type
   }
 }
 </script>
