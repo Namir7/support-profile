@@ -10,12 +10,18 @@ type El = {
 
 export const locateBlocks = (containerEl: HTMLElement): Container => {
   const container: Container = []
-  const containerWidth = parseInt(window.getComputedStyle(containerEl).width)
+  const containerWidth = containerEl.offsetWidth
+
+  console.log('container width', containerWidth)
 
   let remainingWidth = containerWidth
   let row: Row = []
 
+  // const childEls = Array.from(containerEl.children)
+
   const childEls = Array.from(containerEl.children)
+
+  console.log('childEls[0].clientWidth', childEls[0].offsetWidth)
 
   for (const index of childEls.keys()) {
     const htmlEl = childEls[index] as HTMLElement
@@ -53,7 +59,10 @@ export const locateBlocks = (containerEl: HTMLElement): Container => {
 }
 
 const getSpaceX = (el: HTMLElement): number => {
-  const width = parseInt(window.getComputedStyle(el).width)
+  const width = el.offsetWidth
+  console.log('width', width);
+  
+
   const marginLeft = parseInt(window.getComputedStyle(el).marginLeft)
   const marginRight = parseInt(window.getComputedStyle(el).marginRight)
 
@@ -61,7 +70,9 @@ const getSpaceX = (el: HTMLElement): number => {
 }
 
 const getSpaceY = (el: HTMLElement): number => {
-  const height = parseInt(window.getComputedStyle(el).height)
+  const height = el.offsetHeight
+  console.log('height', height);
+
   const marginTop = parseInt(window.getComputedStyle(el).marginTop)
   const marginBottom = parseInt(window.getComputedStyle(el).marginBottom)
 

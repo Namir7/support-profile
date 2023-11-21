@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import CertificateCardView from '../views/certificate-card.view.vue'
 
-import { computed, onMounted, PropType, ref } from 'vue'
+import { onMounted, PropType, ref } from 'vue'
 import { CertificateNode, CertificateType } from '../helpers/get-certificates'
 import { upper } from '../utils/upper'
 import { useI18n } from 'vue-i18n'
-import { locateBlocks, getRowSpaceY } from '../helpers-ui/locate-blocks.helper-ui'
 
 const SHOW_ROWS = 2
 
@@ -16,41 +15,29 @@ const props = defineProps({
 
 const { t } = useI18n()
 
-const shrinkContainer = ref(false)
-const shrinkedHeight = ref(null)
+const overflowing = ref(false)
 const showAll = ref(false)
 
-const containerStyle = computed(() => {
-  if (shrinkContainer.value && !showAll.value) {
-    return {
-      height: `${shrinkedHeight.value}px`,
-      overflowY: 'hidden'
-    }
+const containerClasses = () => {
+  let size = ''
+
+  if (overflowing.value && !showAll.value) {
+    size = 'certificates__container--trimmed'
   } else {
-    return {
-      // height: `fit-content`,
-      overflowY: 'auto'
-    }
+    size = 'certificates__container--full'
   }
-})
+
+  return [size]
+}
 
 onMounted(() => {
-  setTimeout(() => {
-    // TODO: remove
-    const containerSelector = 'certificate-card-container-' + props.type
-    const containerEl = document.getElementById(containerSelector)
-    const blocks = locateBlocks(containerEl)
+  const containerEl = document.getElementById(`certs-container-${props.type}`)
 
-    console.log('blocks', blocks)
+  const rowsLength = window.getComputedStyle(containerEl).gridTemplateRows.split(' ').length
 
-    if (blocks.length > SHOW_ROWS) {
-      shrinkedHeight.value = getRowSpaceY(0, blocks) + getRowSpaceY(1, blocks)
-
-      shrinkContainer.value = true
-    } else {
-      shrinkContainer.value = false
-    }
-  }, 100)
+  if (rowsLength > SHOW_ROWS) {
+    overflowing.value = true
+  }
 })
 
 const show = () => {
@@ -62,15 +49,20 @@ const title = upper(t(`certificates.${props.type}Certs`))
 
 <template>
   <div class="certificates">
-    <div class="certificates__subtitle-wrapper">
-      <h3 class="certificates__subtitle">
-        {{ title }}
-      </h3>
+    <h3 class="certificates__subtitle">
+      {{ title }}
+    </h3>
+    <div
+      class="certificates__container"
+      :id="`certs-container-${type}`"
+      :style="gridControllerStyle"
+      :class="containerClasses()"
+    >
+      <div v-for="cert in certificates" :key="cert.id" class="certificates-item-wrapper">
+        <CertificateCardView class="certificates-item" :cert="cert" />
+      </div>
     </div>
-    <div :id="`certificate-card-container-${type}`" class="certificates__container" :style="containerStyle">
-      <CertificateCardView v-for="cert in certificates" :key="cert.id" :cert="cert" />
-    </div>
-    <button v-if="shrinkContainer && !showAll" class="certificates__toogle-btn" @click="show">
+    <button v-if="overflowing && !showAll" class="certificates__toogle-btn" @click="show">
       {{ upper($t('common.showAll')) }}
     </button>
   </div>
@@ -79,21 +71,30 @@ const title = upper(t(`certificates.${props.type}Certs`))
 <style lang="scss" scoped>
 .certificates {
   &__container {
-    display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 450px);
+
+    &--trimmed {
+      grid-template-rows: repeat(v-bind(SHOW_ROWS), 1fr);
+      grid-auto-rows: 0;
+      overflow-y: hidden;
+    }
+
+    &--full {
+      grid-template-rows: 'repeat(auto, 1fr)';
+    }
+  }
+
+  &-item {
+    &-wrapper {
+      padding: 25px;
+    }
   }
 
   &__subtitle {
     margin-bottom: 0.5rem;
 
     font-weight: bold;
-
-    &-wrapper {
-      display: flex;
-
-      flex-direction: row;
-    }
   }
 
   &__toogle-btn {

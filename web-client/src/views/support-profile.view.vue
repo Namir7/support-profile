@@ -24,7 +24,7 @@ const expandDetailed = () =>
     showDeatiled()
   })
 
-const showCertificatesSection = !!props.certificates.length
+const showCertificatesSection = computed(() => props.certificates.length)
 
 const showDetailedClass = computed(() => (loading.value ? 'expand-detailed-btn--loading' : ''))
 </script>

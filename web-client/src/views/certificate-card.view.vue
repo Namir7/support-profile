@@ -19,8 +19,6 @@ const download = () => window.open(props.cert.url)
   width: fit-content;
   height: fit-content;
 
-  margin: 1rem;
-
   box-shadow:
     0px 6px 14px -6px rgba(24, 39, 75, 0.12),
     0px 10px 32px -4px rgba(24, 39, 75, 0.1);
@@ -28,8 +26,9 @@ const download = () => window.open(props.cert.url)
   cursor: alias;
 
   &__img {
-    max-width: 400px;
-    border-radius: 4px;
+    width: 400px;
+    height: 250px;
+    border-radius: 10px;
   }
 }
 </style>
