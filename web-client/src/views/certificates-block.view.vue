@@ -55,7 +55,6 @@ const title = upper(t(`certificates.${props.type}Certs`))
     <div
       class="certificates__container"
       :id="`certs-container-${type}`"
-      :style="gridControllerStyle"
       :class="containerClasses()"
     >
       <div v-for="cert in certificates" :key="cert.id" class="certificates-item-wrapper">

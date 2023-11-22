@@ -1,15 +1,11 @@
 import { Errors } from '@/enums/errors.enum'
+import { Strategy } from '@/enums/strategy.enum'
 
 type Params = {
   strategy: Strategy
   userId: string | null
   emails: string[] | null
   lang: Lang
-}
-
-enum Strategy {
-  SINGLE_BY_ID = 'SINGLE_BY_ID',
-  MULTIPLE_BY_EMAILS = 'MULTIPLE_BY_EMAILS'
 }
 
 type Lang = 'en' | 'pt' | 'es'

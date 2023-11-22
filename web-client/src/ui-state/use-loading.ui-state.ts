@@ -2,6 +2,7 @@ import { ref, computed, type Ref } from 'vue'
 
 export enum LoadingKeys {
   FETCH_DETAILED = 'FETCH_DETAILED',
+  FETCH_SUPPORT_PROFILE = 'FETCH_SUPPORT_PROFILE',
   SET_LECTURE_PROGRESS_STATUS = 'SET_LECTURE_PROGRESS_STATUS'
 }
 

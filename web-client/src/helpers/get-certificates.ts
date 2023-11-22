@@ -25,7 +25,7 @@ const certType = (certificate: any): CertificateType => {
   }
 }
 
-const mapCertificate = (certificate: any) => {
+const mapCertificate = (certificate: any): CertificateNode => {
   const id = certificate.id
   const title = certificate.file.title
 

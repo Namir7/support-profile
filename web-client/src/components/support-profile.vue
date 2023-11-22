@@ -4,27 +4,28 @@ import Enrollment from './enrollment.vue'
 import LectureDetail from './lecture-detail.vue'
 
 import { ref, provide } from 'vue'
-import { fetchMeUser, fetchSupportProfile } from '../api'
-import { getParams } from '../utils/get-params'
-import { withError, withErrorAsync } from '../composables/use-error.composable'
+import { fetchSupportProfile } from '../api'
+import { withErrorAsync } from '../composables/use-error.composable'
 import { useLectureDetail } from '../composables/use-lecture-detail'
-import { useMeUser } from '../composables/use-me-user'
 import { sortEnrollments } from '../helpers/sort-enrollments'
 import { getCertificates } from '../helpers/get-certificates'
+import * as cache from '../cache/users-profiles.cache'
 
-const [_meUser, setMeUser] = useMeUser()
-
-const {
-  data: { userId }
-} = withError(() => getParams(location.href))
+const props = defineProps({
+  userId: {
+    type: String,
+    required: true
+  }
+})
 
 const {
   data: { user, enrollments, coursesProgress }
-} = await withErrorAsync(() => fetchSupportProfile(userId, 'COMPACT'))
-
-const { data: meUserRaw } = await withErrorAsync(() => fetchMeUser())
-
-setMeUser(meUserRaw)
+} = await withErrorAsync(() =>
+  cache.withCache(() => fetchSupportProfile(props.userId, 'COMPACT'), {
+    id: props.userId,
+    type: 'brief'
+  })
+)
 
 const [lectureDetail] = useLectureDetail()
 
@@ -45,7 +46,12 @@ provide('surveysAnswers', surveysAnswers)
 provide('tickets', tickets)
 
 const fetchDetailed = async () => {
-  const { data: detailed } = await withErrorAsync(() => fetchSupportProfile(userId, 'DETAILED'))
+  const { data: detailed } = await withErrorAsync(() =>
+    cache.withCache(() => fetchSupportProfile(props.userId, 'DETAILED'), {
+      id: props.userId,
+      type: 'detailed'
+    })
+  )
 
   courses.value = detailed.courses
   assessments.value = detailed.assessments

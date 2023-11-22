@@ -14,14 +14,14 @@ const props = defineProps({
   fetchDetailed: Function as PropType<() => void>
 })
 
-const [detailed, showDeatiled] = useDetailed()
+const [detailed, setDetailed] = useDetailed()
 const [loading] = useLoading('FETCH_DETAILED')
 
 const expandDetailed = () =>
   withLoading('FETCH_DETAILED', async () => {
     await props.fetchDetailed()
 
-    showDeatiled()
+    setDetailed(true)
   })
 
 const showCertificatesSection = computed(() => props.certificates.length)
