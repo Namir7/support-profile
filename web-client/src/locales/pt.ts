@@ -21,7 +21,10 @@ export const pt = {
     permissionDenied: 'não tenho acesso',
     notAuthorized: 'não autorizado',
     userIdNotProvided: 'ID do usuário não fornecido',
-    userIdNotUuid: 'o ID do usuário não é uuid'
+    userIdNotUuid: 'o ID do usuário não é uuid',
+    strategyNotProvided: 'parâmetro de estratégia não fornecido ou inválido',
+    emailsNotProvided: 'parâmetro de e-mails não fornecido',
+    emailsValidation: 'o parâmetro emails não é válido'
   },
   common: {
     course: 'curso | cursos',
