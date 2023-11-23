@@ -7,28 +7,23 @@ const DATESTAMP_POW = Math.pow(0.1, 12)
 */
 export const sortEnrollments = (enrollments: any[]) =>
   enrollments.sort((a, b) => {
-    const firstDateStamp = Date.parse(a.dateFrom || a.created)
-    const secondDateStamp = Date.parse(b.dateFrom || b.created)
-
-    let firstWeight = 0
-    let secondWeight = 0
-
-    const isFirstInactive = !a.active
-    const isFirstExpired = !!(a.dateTo && new Date() > new Date(a.dateTo))
-
-    const isSecondInactive = !b.active
-    const isSecondExpired = !!(b.dateTo && new Date() > new Date(b.dateTo))
-
-    if (isFirstInactive || isFirstExpired) {
-      firstWeight = NONACTIVE_WEIGHT
-    }
-
-    if (isSecondInactive || isSecondExpired) {
-      secondWeight = NONACTIVE_WEIGHT
-    }
-
-    const first = firstWeight + firstDateStamp * DATESTAMP_POW
-    const second = secondWeight + secondDateStamp * DATESTAMP_POW
+    const first = getWeight(a)
+    const second = getWeight(b)
 
     return second - first
   })
+
+const getWeight = (enrollment: any): number => {
+  const dateStamp = Date.parse(enrollment.dateFrom || enrollment.created)
+
+  let weight = 0
+
+  const isInactive = !enrollment.active
+  const isExpired = !!(enrollment.dateTo && new Date() > new Date(enrollment.dateTo))
+
+  if (isInactive || isExpired) {
+    weight = NONACTIVE_WEIGHT
+  }
+
+  return weight + dateStamp * DATESTAMP_POW
+}

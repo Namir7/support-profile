@@ -11,6 +11,8 @@ import { Strategy } from '../enums/strategy.enum'
 import { useMeUser } from '../composables/use-me-user'
 import { useUsers } from '../composables/use-users.composable'
 import { getUsers } from '../helpers/get-users'
+import { sortUsers } from '../helpers/sort-users'
+
 
 const [{ currentId: userId, users }, setUser, setUsers] = useUsers()
 
@@ -23,7 +25,9 @@ if (params.strategy === Strategy.SINGLE_BY_ID) {
 } else if (params.strategy === Strategy.MULTIPLE_BY_EMAILS) {
   const { data: usersRaw } = await withErrorAsync(() => fetchUsers(params.emails))
 
-  const users = getUsers(usersRaw)
+  let users = sortUsers(usersRaw)
+
+  users = getUsers(usersRaw)
 
   setUser(users[0].id)
   setUsers(users)
