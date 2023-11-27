@@ -36,8 +36,8 @@ const ticketsSizable = computed(() => {
 const course = courses.value.find((course) => course.id === props.courseId)
 
 const locationLabel = (ticket: TicketNode) => {
-  const lectureNumber = getLectureScopedNumber(ticket.lecture.id, course) + 1
-  const moduleNumber = getModuleScopedNumber(ticket.module.id, course) + 1
+  const lectureNumber = ticket.lecture.customNumber || ticket.lecture.number
+  const moduleNumber = ticket.module.customNumber || ticket.module.number
 
   if (ticket.section) {
     const sectionNumber = getSectionOverallNumber(ticket.section.id, course) + 1
@@ -210,6 +210,7 @@ const MODULE_INACTIVE_LABEL = `${t('common.module')} ${t('common.inactive')}`
 
     padding: 0.1rem 0.35rem;
     border-radius: 5px;
+    font-size: 0.8rem;
     color: #fff;
   }
 
