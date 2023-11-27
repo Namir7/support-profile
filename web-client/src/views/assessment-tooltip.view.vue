@@ -74,30 +74,32 @@ const deletedReason = (assessment: any) => assessment.submissions[0].deletedReas
       {{ assessment.module.title }}
     </p>
 
-    <div v-if="showDeletedLabel(assessment)" class="assessment-tooltip__deleted-label">
-      {{ $t('deletedReason.' + deletedReason(assessment)) }}
-    </div>
+    <template v-if="assessment.submissions.length">
+      <div v-if="showDeletedLabel(assessment)" class="assessment-tooltip__deleted-label">
+        {{ $t('deletedReason.' + deletedReason(assessment)) }}
+      </div>
 
-    <div v-for="(submission, index) in assessment.submissions" :key="submission.id">
-      <SubmissionHomeworkView
-        v-if="assessment.type === AssessmentType.HOMEWORK"
-        :assessment="assessment"
-        :submission="submission"
-      />
+      <div v-for="(submission, index) in assessment.submissions" :key="submission.id">
+        <SubmissionHomeworkView
+          v-if="assessment.type === AssessmentType.HOMEWORK"
+          :assessment="assessment"
+          :submission="submission"
+        />
 
-      <SubmissionQuizView
-        v-if="assessment.type === AssessmentType.QUIZ"
-        :assessment="assessment"
-        :submission="submission"
-        :index="indexDescending(assessment.submissions.length, index) + 1"
-      />
+        <SubmissionQuizView
+          v-if="assessment.type === AssessmentType.QUIZ"
+          :assessment="assessment"
+          :submission="submission"
+          :index="indexDescending(assessment.submissions.length, index) + 1"
+        />
 
-      <SubmissionSurveyView
-        v-if="assessment.type === AssessmentType.SURVEY"
-        :assessment="assessment"
-        :submission="submission"
-      />
-    </div>
+        <SubmissionSurveyView
+          v-if="assessment.type === AssessmentType.SURVEY"
+          :assessment="assessment"
+          :submission="submission"
+        />
+      </div>
+    </template>
   </div>
 </template>
 
@@ -155,7 +157,6 @@ const deletedReason = (assessment: any) => assessment.submissions[0].deletedReas
   color: black;
   background-color: white;
 
-  
   max-height: 250px;
   overflow-y: auto;
 

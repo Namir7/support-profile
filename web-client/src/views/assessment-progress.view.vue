@@ -79,10 +79,6 @@ const tooltipVisible = ref(false)
 const tooltipAssessment = ref(null)
 
 const handleMouseOver = (assessment) => {
-  const status = getAssessmentProgressStatus(assessment)
-
-  if (status === AssessmentStatus.NOT_SUBMITTED) return
-
   tooltipAssessment.value = assessment
   tooltipVisible.value = true
 }
