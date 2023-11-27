@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import View from '../views/enrollment-progress.view.vue'
 
-import { inject, provide, Ref } from 'vue'
+import { inject, Ref } from 'vue'
 import { getCourseStructure } from '../helpers/get-course-structure'
 import { getHomeworksProgress } from '../helpers/assessments/get-homeworks-progress'
 import { getQuizesProgress } from '../helpers/assessments/get-quizes-progress'
