@@ -21,7 +21,10 @@ export const en = {
     permissionDenied: 'don`t have access',
     notAuthorized: 'not authorized',
     userIdNotProvided: 'user id not provied',
-    userIdNotUuid: 'user id is not uuid'
+    userIdNotUuid: 'user id is not uuid',
+    strategyNotProvided: 'strategy parameter not provided or is not valid',
+    emailsNotProvided: 'emails parameter not provided',
+    emailsValidation: 'emails parameter is not valid'
   },
   common: {
     course: 'coruse | courses',

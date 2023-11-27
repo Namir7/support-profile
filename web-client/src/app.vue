@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import Root from './components/root.vue'
 import Modal from './views/modal.view.vue'
-import SupportProfile from './components/support-profile.vue'
 import ErrorPage from './views/error-page.view.vue'
 import LoaderView from './components-ui/loader.view.vue'
 
@@ -13,7 +13,7 @@ const [error] = useError()
 
 <template>
   <Suspense>
-    <SupportProfile v-if="!error" />
+    <Root v-if="!error" />
 
     <template #fallback>
       <LoaderView size="xl" color="purple" />

@@ -8,5 +8,8 @@ export enum Errors {
   NOT_AUTHORIZED = 'notAuthorized',
 
   USER_ID_NOT_PROVIDED = 'userIdNotProvided',
-  USER_ID_NOT_UUID = 'userIdNotUuid'
+  USER_ID_NOT_UUID = 'userIdNotUuid',
+  STRATEGY_NOT_PROVIDED = 'strategyNotProvided',
+  EMAILS_NOT_PROVIDED = 'emailsNotProvided',
+  EMAILS_VALIDATION = 'emailsValidation'
 }
