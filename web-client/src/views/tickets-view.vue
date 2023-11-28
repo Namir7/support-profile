@@ -6,8 +6,6 @@ import { computed, PropType, inject, type Ref } from 'vue'
 import { TicketNode, TicketStatus } from '../helpers/get-tickets-result'
 import { getDate } from '../utils/get-date-formatted'
 import {
-  getLectureScopedNumber,
-  getModuleScopedNumber,
   getSectionOverallNumber
 } from '../helpers/get-section-number'
 import { getTutorUIUrl } from '../utils/get-tutor-ui-url'

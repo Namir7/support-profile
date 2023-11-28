@@ -39,6 +39,12 @@ export const getAssessmentsProgress = <A, S>(
 
       const lecture = course.lectures.find((lecture: any) => lecture.id === assessment.lecture.id)
       const module = course.modules.find((module: any) => module.id === lecture.moduleId)
+
+      // TODO: temp - fix in LMSP-3070
+      if (!(lecture && module)) {
+        continue
+      }
+
       const section = course.sections.find((section: any) => section.id === module.section_id)
 
       const courseAssessment = {
@@ -74,21 +80,12 @@ const getSubmissions = <S>(assessment: any, submissions: any[], type: Assessment
       switch (type) {
         case AssessmentType.HOMEWORK:
           // return b.attempt - a.attempt
-          return (
-            new Date(b.created).valueOf() -
-            new Date(a.created).valueOf()
-          )
+          return new Date(b.created).valueOf() - new Date(a.created).valueOf()
         case AssessmentType.SURVEY:
           // return b.attempt - a.attempt
-          return (
-            new Date(b.created).valueOf() -
-            new Date(a.created).valueOf()
-          )
+          return new Date(b.created).valueOf() - new Date(a.created).valueOf()
         case AssessmentType.QUIZ:
-          return (
-            new Date(b.created).valueOf() -
-            new Date(a.created).valueOf()
-          )
+          return new Date(b.created).valueOf() - new Date(a.created).valueOf()
       }
     })
 
