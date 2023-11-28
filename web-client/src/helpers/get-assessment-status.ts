@@ -1,5 +1,6 @@
 export enum AssessmentStatus {
   NOT_SUBMITTED = 'not_submitted',
+  DRAFT = 'draft',
   SUBMITTED = 'submitted',
   DECLINED = 'declined',
   GRADED = 'graded'
@@ -12,8 +13,11 @@ export enum AssessmentGradedStatus {
 
 export const getAssessmentProgressStatus = (assessment: any): AssessmentStatus => {
   const hasGraded = assessment.submissions.map(({ status }) => status).includes('graded')
-  const hasSubmitted = assessment.submissions.map(({ status }) => status).some((status) => status === 'submitted' || status === 'new')
+  const hasSubmitted = assessment.submissions
+    .map(({ status }) => status)
+    .some((status) => status === 'submitted' || status === 'new')
   const hasDeclined = assessment.submissions.map(({ status }) => status).includes('decline')
+  const hasDrafts = assessment.submissions.map(({ status }) => status).includes('draft')
 
   if (hasGraded) {
     return AssessmentStatus.GRADED
@@ -21,6 +25,8 @@ export const getAssessmentProgressStatus = (assessment: any): AssessmentStatus =
     return AssessmentStatus.DECLINED
   } else if (hasSubmitted) {
     return AssessmentStatus.SUBMITTED
+  } else if (hasDrafts) {
+    return AssessmentStatus.DRAFT
   } else {
     return AssessmentStatus.NOT_SUBMITTED
   }

@@ -61,8 +61,6 @@ const showDeletedLabel = (assessment: any) => {
 }
 
 const deletedReason = (assessment: any) => assessment.submissions[0].deletedReason
-
-const showLecture = (assessment: any) => !assessment.submissions.length
 </script>
 
 <template>
@@ -77,13 +75,11 @@ const showLecture = (assessment: any) => !assessment.submissions.length
         {{ assessment.module.title }}
       </p>
 
-      <template v-if="showLecture(assessment)">
-        <p class="assessment-tooltip__lecture-title">
-          <span class="upper"> {{ $t('common.lecture', 1) }} </span>
-          {{ assessment.lecture.customNumber || assessment.lecture.number }}:
-          {{ assessment.lecture.title }}
-        </p>
-      </template>
+      <p class="assessment-tooltip__lecture-title">
+        <span class="upper"> {{ $t('common.lecture', 1) }} </span>
+        {{ assessment.lecture.customNumber || assessment.lecture.number }}:
+        {{ assessment.lecture.title }}
+      </p>
     </div>
 
     <template v-if="assessment.submissions.length">
