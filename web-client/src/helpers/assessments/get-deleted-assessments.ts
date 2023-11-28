@@ -26,13 +26,16 @@ export type SubmissionNode = {
   id: string
   attempt: number
   score: number
-  status?: SubmissionStatus
   deletedReason: DeletedReason
   isQuestion: boolean
   gradedAt: Date
   submittedAt: Date
   startedAt: Date
-  tutor: string
+  success?: boolean
+  status?: SubmissionStatus
+  tutor?: string
+  answersCorrect?: number
+  answersTotal?: number
 }
 
 export const getDeletedAssessments = (
@@ -46,9 +49,7 @@ export const getDeletedAssessments = (
 
     const mappedSubmission = mapDeletedSubmission(submission)
 
-    const condidateIndex = deletedAssessments.findIndex(
-      ({ id }) => id === submission.assessment.id
-    )
+    const condidateIndex = deletedAssessments.findIndex(({ id }) => id === submission.assessment.id)
 
     if (condidateIndex !== -1) {
       deletedAssessments[condidateIndex].submissions.push(mappedSubmission)
@@ -82,8 +83,11 @@ const mapDeletedSubmission = (submission: any): SubmissionNode => ({
   submittedAt: submission.submittedAt,
   isQuestion: submission.isQuestion,
   startedAt: submission.created,
-  tutor: submission.tutor.name,
-  status: submission.status
+  status: submission.status,
+  tutor: submission.tutor?.name,
+  success: submission.success,
+  answersCorrect: submission.correctAnswerCount,
+  answersTotal: submission.assessment.questionCount
 })
 
 const mapAssessmentType = (typeRaw: string): AssessmentType => {

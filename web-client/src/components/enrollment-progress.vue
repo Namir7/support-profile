@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import View from '../views/enrollment-progress.view.vue'
 
-import { inject, provide, Ref } from 'vue'
+import { inject, Ref } from 'vue'
 import { getCourseStructure } from '../helpers/get-course-structure'
 import { getHomeworksProgress } from '../helpers/assessments/get-homeworks-progress'
 import { getQuizesProgress } from '../helpers/assessments/get-quizes-progress'
@@ -13,6 +13,7 @@ import {
   reduceAssessmentsUnique
 } from '../helpers/transform-assessments'
 import { getTicketsResult } from '../helpers/get-tickets-result'
+import { getLectureOverallNumber } from '../helpers/get-section-number'
 
 const props = defineProps({
   courseId: {
@@ -56,6 +57,11 @@ surveysEnhanced = reduceAssessmentsUnique(surveysEnhanced)
 const ticketsEnhanced = ticketsResult.tickets.sort(
   (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
 )
+
+const deletedAssessmentsEnhanced = deletedAssessments.assessments.sort(
+  (a, b) =>
+    getLectureOverallNumber(b.lecture.id, course) - getLectureOverallNumber(a.lecture.id, course)
+)
 </script>
 
 <template>
@@ -64,7 +70,7 @@ const ticketsEnhanced = ticketsResult.tickets.sort(
     :homeworks="homeworksEnhanced"
     :quizes="quizesProgress.quizes"
     :surveys="surveysEnhanced"
-    :deletedAssessments="deletedAssessments.assessments"
+    :deletedAssessments="deletedAssessmentsEnhanced"
     :tickets="ticketsEnhanced"
   />
 </template>
