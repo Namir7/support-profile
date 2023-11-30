@@ -1,5 +1,5 @@
 import type { UserNode } from '@/helpers/get-users'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 const _currentUserId = ref<string | null>(null)
 const _users = ref<UserNode[]>([])
@@ -28,3 +28,6 @@ export const useUsers = (): HookReturnType => {
     setUsers
   ]
 }
+
+export const getCurrentUser = () =>
+  computed(() => _users.value.find(({ id }) => id === _currentUserId.value))

@@ -84,7 +84,7 @@ export const getUserId = (href: string): string => {
 export const getEmails = (href: string): string[] => {
   const url = new URL(href)
 
-  const EMAIL_REG_EX = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/g
+  // const EMAIL_REG_EX = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/g
 
   const raw = url.searchParams.get(EMAILS_PARAM_LABEL)
 
@@ -98,11 +98,15 @@ export const getEmails = (href: string): string[] => {
     throw new Error(Errors.EMAILS_VALIDATION)
   }
 
-  for (const email of emails) {
-    if (!email.match(EMAIL_REG_EX)) {
-      throw new Error(Errors.EMAILS_VALIDATION)
-    }
+  if (!emails.length) {
+    throw new Error(Errors.EMAILS_VALIDATION)
   }
+
+  // for (const email of emails) {
+  //   if (!email.match(EMAIL_REG_EX)) {
+  //     throw new Error(Errors.EMAILS_VALIDATION)
+  //   }
+  // }
 
   return emails
 }

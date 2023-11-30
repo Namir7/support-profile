@@ -35,3 +35,15 @@ export const getDate = (dateStr: Date, options?: Options): string => {
 
   return `${day} ${month} ${year}, ${hour}:${minute}`
 }
+
+export const getDateNumeric = (dateStr: Date) => {
+  if (!dateStr) return ''
+
+  const date = new Date(dateStr)
+
+  const day = date.getDate()
+  const month = date.getMonth() + 1
+  const year = date.getFullYear().toString().substring(2, 4)
+
+  return `${day}-${month}-${year}`
+}

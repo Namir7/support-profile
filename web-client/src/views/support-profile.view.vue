@@ -7,9 +7,11 @@ import { computed, PropType } from 'vue'
 import { useDetailed } from '../helpers/use-detailed'
 import { useLoading, withLoading } from '../ui-state/use-loading.ui-state'
 import { CertificateNode } from '../helpers/get-certificates'
+import { EmailNode } from '../helpers/get-user-emails'
 
 const props = defineProps({
   user: Object as PropType<any>,
+  emails: Object as PropType<EmailNode[]>,
   certificates: Object as PropType<CertificateNode[]>,
   fetchDetailed: Function as PropType<() => void>
 })
@@ -32,7 +34,7 @@ const showDetailedClass = computed(() => (loading.value ? 'expand-detailed-btn--
 <template>
   <main>
     <section class="support-profile__section">
-      <UserCardView :user="user" />
+      <UserCardView :user="user" :emails="emails" />
       <button
         v-if="!detailed"
         :disabled="loading"

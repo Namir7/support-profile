@@ -24,7 +24,8 @@ export const es = {
     userIdNotUuid: 'la identificación de usuario no es uuid',
     strategyNotProvided: 'el parámetro de estrategia no se proporciona o no es válido',
     emailsNotProvided: 'parámetro de correo electrónico no proporcionado',
-    emailsValidation: 'el parámetro de correos electrónicos no es válido'
+    emailsValidation: 'el parámetro de correos electrónicos no es válido',
+    noUsersFound: 'no se encontró ningún usuario para la lista de correos electrónicos proporcionada'
   },
   common: {
     course: 'curso | cursos',
@@ -61,7 +62,9 @@ export const es = {
     forumCommentsCount: 'Comentarios\ndel foro',
     notesCount: 'Notas',
     surveyCount: 'Encuestas',
-    webinarsCount: 'Webinars'
+    webinarsCount: 'Webinars',
+    neverSeen: 'nunca',
+    showPrevious: 'mostrar anterior'
   },
   enrollment: {
     enrolled: 'Inscrito',
