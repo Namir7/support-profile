@@ -10,6 +10,7 @@ import { useLectureDetail } from '../composables/use-lecture-detail'
 import { sortEnrollments } from '../helpers/sort-enrollments'
 import { getCertificates } from '../helpers/get-certificates'
 import * as cache from '../cache/users-profiles.cache'
+import { getUserEmails } from '../helpers/get-user-emails'
 
 const props = defineProps({
   userId: {
@@ -25,6 +26,11 @@ const {
     id: props.userId,
     type: 'brief'
   })
+)
+
+const emails = getUserEmails(user.contactHistory).sort(
+  // @ts-ignore
+  (a, b) => Date.parse(b.from || 0) - Date.parse(a.from || 0)
 )
 
 const [lectureDetail] = useLectureDetail()
@@ -69,7 +75,12 @@ const courseProgress = (enrollment: any) =>
 </script>
 
 <template>
-  <SupportProfileView :user="user" :certificates="certificates" :fetch-detailed="fetchDetailed">
+  <SupportProfileView
+    :user="user"
+    :emails="emails"
+    :certificates="certificates"
+    :fetch-detailed="fetchDetailed"
+  >
     <template #enrollments>
       <Enrollment
         v-for="enrollment in sortEnrollments(enrollments)"

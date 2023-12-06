@@ -11,5 +11,6 @@ export enum Errors {
   USER_ID_NOT_UUID = 'userIdNotUuid',
   STRATEGY_NOT_PROVIDED = 'strategyNotProvided',
   EMAILS_NOT_PROVIDED = 'emailsNotProvided',
-  EMAILS_VALIDATION = 'emailsValidation'
+  EMAILS_VALIDATION = 'emailsValidation',
+  NO_USERS_FOUND = 'noUsersFound'
 }

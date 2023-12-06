@@ -1,64 +1,95 @@
 <script setup lang="ts">
-import { PropType } from 'vue'
+import PreviousEmailsView from './previous-emails.view.vue'
+
+import { PropType, ref } from 'vue'
 import { getDate } from '../utils/get-date-formatted'
+import { upper } from '../utils/upper'
+import { EmailNode } from '../helpers/get-user-emails'
 
 defineProps({
-  user: Object as PropType<any>
+  user: Object as PropType<any>,
+  emails: Object as PropType<EmailNode[]>
 })
+
+const previousEmailsOpened = ref(false)
+
+const showEmails = () => {
+  previousEmailsOpened.value = true
+}
 </script>
 
 <template>
-  <div class="user-card__header">
-    <h1>{{ user.name }}</h1>
-    <h3>{{ user.email }}</h3>
-  </div>
-  <div class="user-card__main">
-    <div class="user-card__dates">
-      <p class="user-card__dates-registered">
-        {{ $t('userInfo.registered') }}: <span class="bold">{{ getDate(user.created) }}</span>
-      </p>
-      <p class="user-card__dates-last-seen">
-        {{ $t('userInfo.lastSeen') }}:
-        <span class="bold">{{ getDate(user.activity.modified) }}</span>
-      </p>
+  <div class="user-card">
+    <div class="user-card__header">
+      <h1>{{ user.name }}</h1>
+      <div class="user-card__email-wrapper">
+        <p class="user-card__email">{{ user.email }}</p>
+        <span
+          v-if="!previousEmailsOpened && emails.length"
+          @click="showEmails()"
+          class="user-card__email-previous"
+        >
+          {{ $t('userInfo.showPrevious') }}
+        </span>
+      </div>
+      <previous-emails-view
+        v-show="previousEmailsOpened"
+        class="user-card__email-previous-list"
+        :emails="emails"
+      />
     </div>
+    <div class="user-card__main">
+      <div class="user-card__dates">
+        <p class="user-card__dates-registered">
+          {{ $t('userInfo.registered') }}: <span class="bold">{{ getDate(user.created) }}</span>
+        </p>
+        <p class="user-card__dates-last-seen">
+          {{ $t('userInfo.lastSeen') }}:
+          <span class="bold">{{
+            getDate(user.activity?.modified) || upper($t('userInfo.neverSeen'))
+          }}</span>
+        </p>
+      </div>
 
-    <div class="user-card__counts">
-      <div class="user-card__counts-item">
-        <span class="user-card__counts-item-value">
-          {{ user.viewedLecturesCount }}
-        </span>
-        <span class="user-card__counts-item-label"> {{ $t('userInfo.lecturesCount') }} </span>
-      </div>
-      <div class="user-card__counts-item">
-        <span class="user-card__counts-item-value">
-          {{ user.homeworksCount }}
-        </span>
-        <span class="user-card__counts-item-label"> {{ $t('userInfo.assessmentsCount') }} </span>
-      </div>
-      <div class="user-card__counts-item">
-        <span class="user-card__counts-item-value">
-          {{ user.forumMessagesCount }}
-        </span>
-        <span class="user-card__counts-item-label"> {{ $t('userInfo.forumCommentsCount') }} </span>
-      </div>
-      <div class="user-card__counts-item">
-        <span class="user-card__counts-item-value">
-          {{ user.notesCount }}
-        </span>
-        <span class="user-card__counts-item-label"> {{ $t('userInfo.notesCount') }} </span>
-      </div>
-      <div class="user-card__counts-item">
-        <span class="user-card__counts-item-value">
-          {{ user.surveysCount }}
-        </span>
-        <span class="user-card__counts-item-label"> {{ $t('userInfo.surveyCount') }} </span>
-      </div>
-      <div class="user-card__counts-item">
-        <span class="user-card__counts-item-value">
-          {{ user.webinarsCount }}
-        </span>
-        <span class="user-card__counts-item-label"> {{ $t('userInfo.webinarsCount') }} </span>
+      <div class="user-card__counts">
+        <div class="user-card__counts-item">
+          <span class="user-card__counts-item-value">
+            {{ user.viewedLecturesCount }}
+          </span>
+          <span class="user-card__counts-item-label"> {{ $t('userInfo.lecturesCount') }} </span>
+        </div>
+        <div class="user-card__counts-item">
+          <span class="user-card__counts-item-value">
+            {{ user.homeworksCount }}
+          </span>
+          <span class="user-card__counts-item-label"> {{ $t('userInfo.assessmentsCount') }} </span>
+        </div>
+        <div class="user-card__counts-item">
+          <span class="user-card__counts-item-value">
+            {{ user.forumMessagesCount }}
+          </span>
+          <span class="user-card__counts-item-label">
+            {{ $t('userInfo.forumCommentsCount') }}
+          </span>
+        </div>
+        <div class="user-card__counts-item">
+          <span class="user-card__counts-item-value">
+            {{ user.notesCount }}
+          </span>
+          <span class="user-card__counts-item-label"> {{ $t('userInfo.notesCount') }} </span>
+        </div>
+        <div class="user-card__counts-item">
+          <span class="user-card__counts-item-value">
+            {{ user.surveysCount }}
+          </span>
+          <span class="user-card__counts-item-label"> {{ $t('userInfo.surveyCount') }} </span>
+        </div>
+        <div class="user-card__counts-item">
+          <span class="user-card__counts-item-value">
+            {{ user.webinarsCount }}
+          </span>
+          <span class="user-card__counts-item-label"> {{ $t('userInfo.webinarsCount') }} </span>
+        </div>
       </div>
     </div>
   </div>
@@ -93,6 +124,26 @@ defineProps({
 
     // registered_block / gap / counts_block
     grid-template-columns: minmax(250px, auto) minmax(1rem, 1fr) minmax(250px, auto);
+  }
+
+  &__email {
+    font-size: 1.2rem;
+    font-weight: bold;
+
+    &-wrapper {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    &-previous {
+      opacity: 0.8;
+
+      &:hover {
+        opacity: 1;
+
+        cursor: pointer;
+      }
+    }
   }
 
   &__dates {

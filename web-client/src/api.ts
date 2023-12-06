@@ -65,7 +65,7 @@ export const fetchUsers = (emails: string[]) =>
       },
       params: {
         emails,
-        withContactHistory: true
+        checkContactHistory: true
       }
     })
     .then((res) => res.data)

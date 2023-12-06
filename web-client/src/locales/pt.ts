@@ -24,7 +24,8 @@ export const pt = {
     userIdNotUuid: 'o ID do usuário não é uuid',
     strategyNotProvided: 'parâmetro de estratégia não fornecido ou inválido',
     emailsNotProvided: 'parâmetro de e-mails não fornecido',
-    emailsValidation: 'o parâmetro emails não é válido'
+    emailsValidation: 'o parâmetro emails não é válido',
+    noUsersFound: 'nenhum usuário encontrado na lista de e-mails fornecida'
   },
   common: {
     course: 'curso | cursos',
@@ -61,7 +62,9 @@ export const pt = {
     forumCommentsCount: 'Comentários\ndo fórum',
     notesCount: 'Notas',
     surveyCount: 'Pesquisas',
-    webinarsCount: 'Webinars'
+    webinarsCount: 'Webinars',
+    neverSeen: 'nunca',
+    showPrevious: 'mostrar anterior'
   },
   lectureDetail: {
     title: 'Selecione o status para {msg}',
