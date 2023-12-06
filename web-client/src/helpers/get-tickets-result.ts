@@ -48,6 +48,11 @@ export const getTicketsResult = (course: any, tickets: any[]): TicketsResult => 
       section = course.sections.find(({ id }) => id === module?.section_id) || null
     }
 
+    // TODO: temp - fix in LMSP-3070
+    if (!(lecture && module)) {
+      continue
+    }
+
     const sourceDeleted = !lecture
 
     result.push({
