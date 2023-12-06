@@ -1,13 +1,23 @@
 const TOKEN_COOKIE_KEY = 'a_token'
+const TOKEN_QUERY_PARAM_KEY = 'token'
 
 export const getToken = () => {
-  const cookieValue = getCookieValue(TOKEN_COOKIE_KEY)
+  const fromCookie = getTokenFromCookie()
+  const fromQueryParam = getTokenFromQueryParam()
 
-  return cookieValue
+  return fromQueryParam || fromCookie
 }
 
-const getCookieValue = (key: string) =>
+const getTokenFromCookie = () =>
   document.cookie
     .split('; ')
-    .find((row) => row.startsWith(key))
+    .find((row) => row.startsWith(TOKEN_COOKIE_KEY))
     ?.split('=')[1]
+
+const getTokenFromQueryParam = () => {
+  const url = new URL(location.href)
+
+  const token = url.searchParams.get(TOKEN_QUERY_PARAM_KEY)
+
+  return token
+}

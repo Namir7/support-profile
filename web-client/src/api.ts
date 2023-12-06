@@ -57,6 +57,19 @@ export const fetchSupportProfile = (userId: string, type: keyof typeof Partial) 
     })
     .then((res) => res.data)
 
+export const fetchUsers = (emails: string[]) =>
+  axios
+    .get(API_URL + '/users/by-emails', {
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      params: {
+        emails,
+        checkContactHistory: true
+      }
+    })
+    .then((res) => res.data)
+
 export const setLectureProgress = (userId: string, lectureId: string, status: LectureStatus) =>
   axios
     .patch(

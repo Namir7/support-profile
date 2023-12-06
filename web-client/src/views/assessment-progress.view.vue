@@ -9,7 +9,6 @@ import {
   getAssessmentSuccess as successStatus,
   AssessmentStatus,
   AssessmentGradedStatus,
-  getAssessmentProgressStatus
 } from '../helpers/get-assessment-status'
 import { getTutorUIUrl } from '../utils/get-tutor-ui-url'
 
@@ -42,6 +41,9 @@ const assessmentClasses = (assessment): string[] => {
       break
     case AssessmentStatus.SUBMITTED:
       progressClass = 'assessments-progress__assessment--submitted'
+      break
+    case AssessmentStatus.DRAFT:
+      progressClass = 'assessments-progress__assessment--draft'
       break
     case AssessmentStatus.DECLINED:
       progressClass = 'assessments-progress__assessment--declined'
@@ -79,10 +81,6 @@ const tooltipVisible = ref(false)
 const tooltipAssessment = ref(null)
 
 const handleMouseOver = (assessment) => {
-  const status = getAssessmentProgressStatus(assessment)
-
-  if (status === AssessmentStatus.NOT_SUBMITTED) return
-
   tooltipAssessment.value = assessment
   tooltipVisible.value = true
 }
@@ -145,6 +143,13 @@ const handleClick = (assessment) => {
           class="assessments-progress__assessment-inner"
         >
           ?
+        </span>
+
+        <span
+          v-if="assessmentStatus(assessment) === AssessmentStatus.DRAFT"
+          class="assessments-progress__assessment-inner"
+        >
+          d
         </span>
 
         <span
@@ -260,6 +265,10 @@ const handleClick = (assessment) => {
 
     &--declined {
       color: #e10808;
+    }
+
+    &--draft {
+      color: #6e6e6e;
     }
 
     //

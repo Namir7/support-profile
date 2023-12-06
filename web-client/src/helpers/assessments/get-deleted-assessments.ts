@@ -56,7 +56,11 @@ export const getDeletedAssessments = (
     } else {
       const assessement = mapDeletedAssessment(submission.assessment, submission)
 
-      deletedAssessments.push({ ...assessement, submissions: [mappedSubmission] })
+      deletedAssessments.push({
+        ...assessement,
+        section: assessement.section || getSection(assessement, course),
+        submissions: [mappedSubmission]
+      })
     }
   }
 
@@ -102,3 +106,6 @@ const mapAssessmentType = (typeRaw: string): AssessmentType => {
       throw new Error('undefined assessment type')
   }
 }
+
+const getSection = (assessment: DeletedAssessmentNode, course: any) =>
+  course.sections.find((section: any) => section.id === assessment.module.sectionId) || null

@@ -13,7 +13,7 @@ export const sortEnrollments = (enrollments: any[]) =>
     return second - first
   })
 
-export const getWeight = (enrollment: any) => {
+const getWeight = (enrollment: any): number => {
   const dateStamp = Date.parse(enrollment.dateFrom || enrollment.created)
 
   let weight = 0

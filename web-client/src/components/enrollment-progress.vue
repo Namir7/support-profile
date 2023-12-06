@@ -22,6 +22,14 @@ const props = defineProps({
   }
 })
 
+const enhanceDeletedAssessments = (deletedAssessments: any[]) =>
+  deletedAssessments.sort(
+    (a, b) =>
+      getLectureOverallNumber(b.lecture.id, course) - getLectureOverallNumber(a.lecture.id, course)
+  )
+
+const enhanceQuizes = (quizes: any[]) => filterAssessmentsOnlyFromActiveLecture(quizes)
+
 const courses = inject<Ref<any[]>>('courses')
 const submissions = inject<Ref<any[]>>('submissions')
 const assessments = inject<Ref<any[]>>('assessments')
@@ -58,17 +66,15 @@ const ticketsEnhanced = ticketsResult.tickets.sort(
   (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
 )
 
-const deletedAssessmentsEnhanced = deletedAssessments.assessments.sort(
-  (a, b) =>
-    getLectureOverallNumber(b.lecture.id, course) - getLectureOverallNumber(a.lecture.id, course)
-)
+const quizesEnhanced = enhanceQuizes(quizesProgress.quizes)
+const deletedAssessmentsEnhanced = enhanceDeletedAssessments(deletedAssessments.assessments)
 </script>
 
 <template>
   <View
     :courseProgress="courseProgressStructure"
     :homeworks="homeworksEnhanced"
-    :quizes="quizesProgress.quizes"
+    :quizes="quizesEnhanced"
     :surveys="surveysEnhanced"
     :deletedAssessments="deletedAssessmentsEnhanced"
     :tickets="ticketsEnhanced"

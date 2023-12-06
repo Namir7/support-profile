@@ -1,0 +1,4 @@
+export enum Strategy {
+  SINGLE_BY_ID = 'SINGLE_BY_ID',
+  MULTIPLE_BY_EMAILS = 'MULTIPLE_BY_EMAILS'
+}

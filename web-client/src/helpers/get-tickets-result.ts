@@ -1,4 +1,4 @@
-import { cleanHTML } from '../utils/clean-html'
+import { replaceHTML } from '../utils/clean-html'
 
 export enum TicketStatus {
   DRAFT = 'draft',
@@ -64,15 +64,20 @@ export const getTicketsResult = (course: any, tickets: any[]): TicketsResult => 
 
 const mapTicket = (
   ticket: any
-): Omit<TicketNode, 'sourceDeleted' | 'lecture' | 'module' | 'section'> => ({
-  id: ticket.id,
-  number: ticket.ticketNumber,
-  createdAt: new Date(ticket.created),
-  message: formatMessage(cleanHTML(getMessage(ticket.messages).message)),
-  includesImage: checkIncludesImage(getMessage(ticket.messages)),
-  includesFile: checkIncludesFile(getMessage(ticket.messages)),
-  status: ticket.status
-})
+): Omit<TicketNode, 'sourceDeleted' | 'lecture' | 'module' | 'section'> => {
+  const messageItem = getMessage(ticket.messages)
+  const sanitized = replaceHTML(messageItem.message)
+
+  return {
+    id: ticket.id,
+    number: ticket.ticketNumber,
+    createdAt: new Date(ticket.created),
+    message: formatMessage(sanitized),
+    includesImage: checkIncludesImage(messageItem),
+    includesFile: checkIncludesFile(messageItem),
+    status: ticket.status
+  }
+}
 
 const getMessage = (messages: any[]) =>
   messages.sort((a, b) => new Date(a.created).getTime() - new Date(b.created).getTime())[0]
@@ -81,7 +86,7 @@ const formatMessage = (value: string): string =>
   value.length > MESSAGE_MAX_CHAR ? value.substring(0, MESSAGE_MAX_CHAR - 3) + '...' : value
 
 const checkIncludesImage = (message: any): boolean => {
-  const pattern = /<img\s[^>]*?src\s*=\s*['\"]([^'\"]*?)['\"][^>]*?>/
+  const pattern = /<img\s[^>]*?src\s*=\s*['"]([^'"]*?)['"][^>]*?>/
 
   return pattern.test(message.message)
 }

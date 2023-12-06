@@ -48,6 +48,8 @@ const showDeleted =
     <p class="submission-attempt">{{ index || submission.attempt }}</p>
 
     <div>
+      <p>{{ submission.id }}</p>
+
       <div v-if="showType" class="submission-type">
         <span class="submission-type-label">{{ $t('submissionDetail.type') }}: </span>
         <span class="submission-type-value bold">{{ upper($t('common.quiz')) }}</span>

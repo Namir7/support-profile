@@ -65,39 +65,49 @@ const deletedReason = (assessment: any) => assessment.submissions[0].deletedReas
 
 <template>
   <div class="assessment-tooltip" id="assessmentTooltip" :style="style">
-    <p v-if="assessment.section" class="assessment-tooltip__section-title">
-      {{ assessment.section.title }}
-    </p>
-    <p class="assessment-tooltip__module-title">
-      <span class="upper"> {{ $t('common.module', 1) }} </span>
-      {{ assessment.module.customNumber || assessment.module.number }}:
-      {{ assessment.module.title }}
-    </p>
+    <div class="assessment-tooltip__header">
+      <p v-if="assessment.section" class="assessment-tooltip__section-title">
+        {{ assessment.section.title }}
+      </p>
+      <p class="assessment-tooltip__module-title">
+        <span class="upper"> {{ $t('common.module', 1) }} </span>
+        {{ assessment.module.customNumber || assessment.module.number }}:
+        {{ assessment.module.title }}
+      </p>
 
-    <div v-if="showDeletedLabel(assessment)" class="assessment-tooltip__deleted-label">
-      {{ $t('deletedReason.' + deletedReason(assessment)) }}
+      <p class="assessment-tooltip__lecture-title">
+        <span class="upper"> {{ $t('common.lecture', 1) }} </span>
+        {{ assessment.lecture.customNumber || assessment.lecture.number }}:
+        {{ assessment.lecture.title }}
+      </p>
     </div>
 
-    <div v-for="(submission, index) in assessment.submissions" :key="submission.id">
-      <SubmissionHomeworkView
-        v-if="assessment.type === AssessmentType.HOMEWORK"
-        :assessment="assessment"
-        :submission="submission"
-      />
+    <template v-if="assessment.submissions.length">
+      <div v-if="showDeletedLabel(assessment)" class="assessment-tooltip__deleted-label">
+        {{ $t('deletedReason.' + deletedReason(assessment)) }}
+      </div>
 
-      <SubmissionQuizView
-        v-if="assessment.type === AssessmentType.QUIZ"
-        :assessment="assessment"
-        :submission="submission"
-        :index="indexDescending(assessment.submissions.length, index) + 1"
-      />
+      <div v-for="(submission, index) in assessment.submissions" :key="submission.id">
+        <SubmissionHomeworkView
+          v-if="assessment.type === AssessmentType.HOMEWORK"
+          :assessment="assessment"
+          :submission="submission"
+        />
 
-      <SubmissionSurveyView
-        v-if="assessment.type === AssessmentType.SURVEY"
-        :assessment="assessment"
-        :submission="submission"
-      />
-    </div>
+        <SubmissionQuizView
+          v-if="assessment.type === AssessmentType.QUIZ"
+          :assessment="assessment"
+          :submission="submission"
+          :index="indexDescending(assessment.submissions.length, index) + 1"
+        />
+
+        <SubmissionSurveyView
+          v-if="assessment.type === AssessmentType.SURVEY"
+          :assessment="assessment"
+          :submission="submission"
+        />
+      </div>
+    </template>
   </div>
 </template>
 
@@ -155,9 +165,12 @@ const deletedReason = (assessment: any) => assessment.submissions[0].deletedReas
   color: black;
   background-color: white;
 
-  
   max-height: 250px;
   overflow-y: auto;
+
+  &__header {
+    margin-bottom: 0.5rem;
+  }
 
   &__section-title {
     font-weight: 900;
@@ -167,8 +180,10 @@ const deletedReason = (assessment: any) => assessment.submissions[0].deletedReas
 
   &__module-title {
     font-weight: 900;
+  }
 
-    margin-bottom: 0.5rem;
+  &__lecture-title {
+    font-weight: 900;
   }
 
   &__deleted-label {

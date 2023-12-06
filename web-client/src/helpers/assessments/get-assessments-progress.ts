@@ -67,7 +67,7 @@ const getSubmissions = <S>(assessment: any, submissions: any[], type: Assessment
         case AssessmentType.SURVEY:
           return submission.assessment && submission.assessment.id === assessment.id
         case AssessmentType.QUIZ:
-          return submission.quiz && submission.quiz.commonId === assessment.commonId
+          return submission.quiz && submission.quiz.id === assessment.id
       }
     })
     .sort((a: any, b: any) => {

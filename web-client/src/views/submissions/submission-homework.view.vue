@@ -57,6 +57,8 @@ const showDeleted =
         <span class="submission-type-value bold">{{ upper($t('common.homework')) }}</span>
       </div>
 
+          {{ submission.id }}
+
       <p>
         {{ $t('submissionDetail.submitted') }}:
         <span class="bold">{{ getDate(submission.submittedAt, { trim: true }) }}</span>

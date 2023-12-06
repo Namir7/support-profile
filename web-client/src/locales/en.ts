@@ -21,7 +21,11 @@ export const en = {
     permissionDenied: 'don`t have access',
     notAuthorized: 'not authorized',
     userIdNotProvided: 'user id not provied',
-    userIdNotUuid: 'user id is not uuid'
+    userIdNotUuid: 'user id is not uuid',
+    strategyNotProvided: 'strategy parameter not provided or is not valid',
+    emailsNotProvided: 'emails parameter not provided',
+    emailsValidation: 'emails parameter is not valid',
+    noUsersFound: 'no one user found for provided emails list'
   },
   common: {
     course: 'coruse | courses',
@@ -60,7 +64,9 @@ export const en = {
     forumCommentsCount: 'Forum\ncomments',
     notesCount: 'Notes',
     surveyCount: 'Survey',
-    webinarsCount: 'Webinars'
+    webinarsCount: 'Webinars',
+    neverSeen: 'never',
+    showPrevious: 'show previous'
   },
   enrollment: {
     enrolled: 'Enrolled',
