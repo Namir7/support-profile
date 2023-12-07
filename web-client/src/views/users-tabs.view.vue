@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PropType } from 'vue'
 import { UserNode } from '../helpers/get-users'
-import { useDetailed } from '../helpers/use-detailed'
+import { useDetailed } from '../composables/use-detailed'
 
 const props = defineProps({
   activeUserId: {

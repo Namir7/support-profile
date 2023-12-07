@@ -6,6 +6,8 @@ export type AssessmentNode<A, S = Record<string, unknown>[]> = A & {
   lecture: any
   module: any
   section: any
+  course: any
+  bound?: any[]
   submissions: S[]
 }
 
@@ -46,6 +48,7 @@ export const getAssessmentsProgress = <A, S>(
         lecture,
         module,
         section,
+        course,
         submissions: assessementSubmissions
       }
 
@@ -74,21 +77,12 @@ const getSubmissions = <S>(assessment: any, submissions: any[], type: Assessment
       switch (type) {
         case AssessmentType.HOMEWORK:
           // return b.attempt - a.attempt
-          return (
-            new Date(b.created).valueOf() -
-            new Date(a.created).valueOf()
-          )
+          return new Date(b.created).valueOf() - new Date(a.created).valueOf()
         case AssessmentType.SURVEY:
           // return b.attempt - a.attempt
-          return (
-            new Date(b.created).valueOf() -
-            new Date(a.created).valueOf()
-          )
+          return new Date(b.created).valueOf() - new Date(a.created).valueOf()
         case AssessmentType.QUIZ:
-          return (
-            new Date(b.created).valueOf() -
-            new Date(a.created).valueOf()
-          )
+          return new Date(b.created).valueOf() - new Date(a.created).valueOf()
       }
     })
 

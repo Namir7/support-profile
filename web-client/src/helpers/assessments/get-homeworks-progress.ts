@@ -20,8 +20,8 @@ type SubmissionNode = {
   success: boolean
   score: number
   submittedAt: Date
-  gradedAt: Date,
-  startedAt: Date,
+  gradedAt: Date
+  startedAt: Date
 }
 
 export const getHomeworksProgress = (

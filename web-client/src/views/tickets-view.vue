@@ -6,8 +6,6 @@ import { computed, PropType, inject, type Ref } from 'vue'
 import { TicketNode, TicketStatus } from '../helpers/get-tickets-result'
 import { getDate } from '../utils/get-date-formatted'
 import {
-  getLectureScopedNumber,
-  getModuleScopedNumber,
   getSectionOverallNumber
 } from '../helpers/get-section-number'
 import { getTutorUIUrl } from '../utils/get-tutor-ui-url'
@@ -16,14 +14,13 @@ import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
   tickets: Object as PropType<TicketNode[]>,
-  courseId: String,
   expanded: Boolean,
   maxItems: Number
 })
 
-const { t } = useI18n()
+const course = inject<any>('course')
 
-const courses = inject<Ref<any>>('courses')
+const { t } = useI18n()
 
 const ticketsSizable = computed(() => {
   if (props.tickets.length > props.maxItems && !props.expanded) {
@@ -32,8 +29,6 @@ const ticketsSizable = computed(() => {
     return props.tickets
   }
 })
-
-const course = courses.value.find((course) => course.id === props.courseId)
 
 const locationLabel = (ticket: TicketNode) => {
   const lectureNumber = ticket.lecture.customNumber || ticket.lecture.number
