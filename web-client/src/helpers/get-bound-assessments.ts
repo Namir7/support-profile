@@ -19,6 +19,7 @@ export const getBoundHomeworksFromAllCourses = (
     const boundAssessments = assessments.filter(
       (boundAssessment) =>
         assessment.id !== boundAssessment.id &&
+        assessment.lecture.id !== boundAssessment.lecture.id &&
         boundAssessment.type === 'default' &&
         boundLectures.some((boundLecture) => boundLecture.id === boundAssessment.lecture.id)
     )
@@ -47,6 +48,7 @@ export const getBoundHomeworksFromOneCourse = (
   const boundAssessments = assessments.filter(
     (boundAssessment) =>
       assessment.id !== boundAssessment.id &&
+      assessment.lecture.id !== boundAssessment.lecture.id &&
       boundAssessment.type === 'default' &&
       boundLectures.some((boundLecture) => boundLecture.id === boundAssessment.lecture.id)
   )

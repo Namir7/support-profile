@@ -22,10 +22,27 @@ const groupedByLecture = (assessments: any[]) => getGroupedAssessmentsByLectures
 const course = (group: any[]) => group[0].course
 const lecture = (group: any[]) => group[0].lecture
 
-const lectureTitle = (assessment: any) =>
-  `S${getSectionOverallNumber(assessment.section.id, assessment.course) + 1} M${
-    assessment.module.customNumber || assessment.module.number
-  } L${assessment.lecture.customNumber || assessment.lecture.number}`
+const courseTitle = (course: any) => {
+  if (course.version > 1) {
+    return `${course.title} v${course.version}`
+  } else {
+    return course.title
+  }
+}
+
+const lectureTitle = (assessment: any) => {
+  const sectionNumber = assessment.section
+    ? getSectionOverallNumber(assessment.section.id, assessment.course) + 1
+    : null
+  const moduleNumber = assessment.module.customNumber || assessment.module.number
+  const lectureNumber = assessment.lecture.customNumber || assessment.lecture.number
+
+  if (sectionNumber || sectionNumber === 0) {
+    return `S${sectionNumber} M${moduleNumber} L${lectureNumber}`
+  } else {
+    return `M${moduleNumber} L${lectureNumber}`
+  }
+}
 
 const showGroup = (group: any[]) => filterAssessmentWithSubmissions(group).length
 </script>
@@ -44,7 +61,7 @@ const showGroup = (group: any[]) => filterAssessmentWithSubmissions(group).lengt
     >
       <template v-if="showGroup(courseGroup)">
         <p class="bound-assessments__course-title">
-          {{ course(courseGroup).title }}
+          {{ courseTitle(course(courseGroup)) }}
         </p>
 
         <div

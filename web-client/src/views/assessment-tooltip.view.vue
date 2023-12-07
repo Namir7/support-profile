@@ -64,8 +64,9 @@ const showDeletedLabel = (assessment: any) => {
 
 const deletedReason = (assessment: any) => assessment.submissions[0].deletedReason
 
-const showBoundAssessments = (assessment: AssessmentNode<HomeworkNode>) => {
-  if (!(assessment.type === 'homework' || assessment.bound)) {
+const showBoundAssessments = (assessment: AssessmentNode<HomeworkNode | DeletedAssessmentNode>) => {
+  // @ts-ignore
+  if (assessment.type !== 'homework' || assessment.deleted) {
     return false
   }
 
