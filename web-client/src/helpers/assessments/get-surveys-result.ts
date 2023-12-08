@@ -22,8 +22,8 @@ export type SurveyNode = {
 
 type SubmissionNode = {
   id: string
-  submittedAt: Date,
-  gradedAt: Date,
+  submittedAt: Date
+  gradedAt: Date
   answers: AnswerNode[]
 }
 
@@ -52,14 +52,14 @@ export const getSurveysResult = (
   surveys: any[],
   submissions: any[],
   answers: any[]
-) => {  
+) => {
   const mapSubmission = (submission: any): SubmissionNode => {
-    const submissionAnswers = answers.find(({ id }) => id === submission.id)    
+    const submissionAnswers = answers.find(({ id }) => id === submission.id)
 
     return {
       id: submission.id,
       submittedAt: submission.submittedAt,
-      gradedAt:submission.gradedAt,
+      gradedAt: submission.gradedAt,
       answers: submissionAnswers.answers.map(mapAnswer)
     }
   }
@@ -88,15 +88,17 @@ const mapAnswer = (answer: any): AnswerNode => {
   if (answer.question.type === QuestionType.SINGLE_CHOICE) {
     answerValue = answer.data.isUserInput ? answer.data.userInput : answer.data.value
   } else if (answer.question.type === QuestionType.MULTICHOICE) {
-    answerValue = answer.data.map(({ value, userInput, isUserInput }) => isUserInput ? userInput : value)
+    answerValue = answer.data.map(({ value, userInput, isUserInput }) =>
+      isUserInput ? userInput : value
+    )
   } else if (answer.question.type === QuestionType.RATE) {
     answerValue = answer.data.value
   } else if (answer.question.type === QuestionType.TRUE_FALSE) {
     answerValue = answer.data.value
   } else if (answer.question.type === QuestionType.SHORT_ANSWER) {
-    answerValue = cleanHTML(answer.data.userInput)
-  } else if(answer.question.type === QuestionType.FILE_UPLOAD) {
-    answerValue = cleanHTML(answer.data.userInput)
+    answerValue = answer.data.userInput ? cleanHTML(answer.data.userInput) : ''
+  } else if (answer.question.type === QuestionType.FILE_UPLOAD) {
+    answerValue = answer.data.userInput ? cleanHTML(answer.data.userInput) : ''
     files = answer.files.map(mapFiles)
   }
 

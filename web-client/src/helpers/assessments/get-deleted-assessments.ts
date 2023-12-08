@@ -49,7 +49,15 @@ export const getDeletedAssessments = (
 
     const mappedSubmission = mapDeletedSubmission(submission)
 
-    const condidateIndex = deletedAssessments.findIndex(({ id }) => id === submission.assessment.id)
+    const condidateIndex = deletedAssessments.findIndex(({ id }) => {
+      const type = mapAssessmentType(submission.assessment.type)
+
+      if (type === AssessmentType.QUIZ) {
+        return id === submission.assessment.commonId
+      } else {
+        return id === submission.assessment.id
+      }
+    })
 
     if (condidateIndex !== -1) {
       deletedAssessments[condidateIndex].submissions.push(mappedSubmission)
@@ -68,7 +76,18 @@ export const getDeletedAssessments = (
 }
 
 const mapDeletedAssessment = (assessment: any, submission: any): DeletedAssessmentNode => ({
-  id: assessment.id,
+  id: (() => {
+    const type = mapAssessmentType(assessment.type)
+
+    switch (type) {
+      case AssessmentType.HOMEWORK:
+        return assessment.id
+      case AssessmentType.QUIZ:
+        return assessment.commonId
+      case AssessmentType.SURVEY:
+        return assessment.id
+    }
+  })(),
   section: submission.section,
   lecture: submission.lecture,
   module: submission.module,
