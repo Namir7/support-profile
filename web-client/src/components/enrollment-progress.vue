@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import View from '../views/enrollment-progress.view.vue'
 
-import { inject, Ref } from 'vue'
+import { inject, PropType, Ref } from 'vue'
 import { getCourseStructure } from '../helpers/get-course-structure'
 import { getHomeworksProgress } from '../helpers/assessments/get-homeworks-progress'
 import { getQuizesProgress } from '../helpers/assessments/get-quizes-progress'
@@ -15,8 +15,8 @@ import {
 import { getTicketsResult } from '../helpers/get-tickets-result'
 
 const props = defineProps({
-  courseId: {
-    type: String,
+  enrollment: {
+    type: Object as PropType<any>,
     required: true
   }
 })
@@ -28,7 +28,7 @@ const surveysAnswers = inject<Ref<any[]>>('surveysAnswers')
 const deletedSubmissions = inject<Ref<any[]>>('deletedSubmissions')
 const tickets = inject<Ref<any[]>>('tickets')
 
-const course = courses.value.find((course) => course.id === props.courseId)
+const course = courses.value.find((course) => course.id === props.enrollment.courseId)
 
 const homeworks = assessments.value.filter((assessment) => assessment.type === 'default')
 const quizes = assessments.value.filter((assessment) => assessment.type === 'quiz')
@@ -45,7 +45,7 @@ const surveysResults = getSurveysResult(
   onlyGradedSubmissions,
   surveysAnswers.value
 )
-const deletedAssessments = getDeletedAssessments(course, deletedSubmissions.value)
+const deletedAssessments = getDeletedAssessments(course, props.enrollment, deletedSubmissions.value)
 const ticketsResult = getTicketsResult(course, tickets.value)
 
 const homeworksEnhanced = filterAssessmentsOnlyFromActiveLecture(homeworksProgress.homeworks)

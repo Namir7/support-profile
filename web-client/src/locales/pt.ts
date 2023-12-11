@@ -93,6 +93,7 @@ export const pt = {
     deleted: 'Este envio foi excluído'
   },
   deletedReason: {
+    anotherTier: 'O envio não está incluído no nível',
     moduleInactive: 'Módulo está inativo',
     lectureDeleted: 'Aula excluída',
     lectureInactive: 'Aula inativa',

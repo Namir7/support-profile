@@ -1,4 +1,5 @@
 export enum DeletedReason {
+  ANOTHER_TIER = 'anotherTier',
   MODULE_INACTIVE = 'moduleInactive',
   LECTURE_DELETED = 'lectureDeleted',
   LECTURE_INACTIVE = 'lectureInactive',
@@ -7,7 +8,11 @@ export enum DeletedReason {
   SUBMISSION_DELETED = 'submissionDeleted'
 }
 
-export const getDeletedReason = (submission: any): DeletedReason => {
+export const getDeletedReason = (submission: any, tierId: string): DeletedReason => {
+  // if (submission.id === '073d5c2c-e652-4c1d-a047-9801c0c73272') {
+  //   console.log('submission', submission, tierId)
+  // }
+
   if (!submission.module.active) {
     return DeletedReason.MODULE_INACTIVE
   } else if (submission.lecture.deleted) {

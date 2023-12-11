@@ -93,6 +93,7 @@ export const es = {
     deleted: 'Este envío ha sido eliminado'
   },
   deletedReason: {
+    anotherTier: 'Envío no está incluida en el nível',
     moduleInactive: 'El módulo está inactivo',
     lectureDeleted: 'Clase eliminada',
     lectureInactive: 'La clase está inactiva',

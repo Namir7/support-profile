@@ -8,18 +8,12 @@ defineProps({
   enrollment: Object as PropType<any>,
   courseProgress: Object as PropType<any>
 })
-
-enum EnrollmentStatus {
-  ACTIVE = 'ACTIVE',
-  INACTIVE = 'INACTIVE',
-  EXPIRED = 'EXPIRED'
-}
 </script>
 
 <template>
   <EnrollmentCardView :enrollment="enrollment" :courseProgress="courseProgress">
     <template #detailed>
-      <EnrollmentProgress :courseId="enrollment.courseId" />
+      <EnrollmentProgress :enrollment="enrollment" />
     </template>
   </EnrollmentCardView>
 </template>
