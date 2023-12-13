@@ -69,13 +69,13 @@ const deletedReason = (assessment: any) => assessment.submissions[0].deletedReas
       <p v-if="assessment.section" class="assessment-tooltip__section-title">
         {{ assessment.section.title }}
       </p>
-      <p class="assessment-tooltip__module-title">
+      <p v-if="assessment.module" class="assessment-tooltip__module-title">
         <span class="upper"> {{ $t('common.module', 1) }} </span>
         {{ assessment.module.customNumber || assessment.module.number }}:
         {{ assessment.module.title }}
       </p>
 
-      <p class="assessment-tooltip__lecture-title">
+      <p v-if="assessment.lecture" class="assessment-tooltip__lecture-title">
         <span class="upper"> {{ $t('common.lecture', 1) }} </span>
         {{ assessment.lecture.customNumber || assessment.lecture.number }}:
         {{ assessment.lecture.title }}

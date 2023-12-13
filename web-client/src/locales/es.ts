@@ -73,7 +73,8 @@ export const es = {
     type: 'Tipo',
     inactive: 'Inactivo',
     expired: 'Caducado',
-    deletedSubmissions: 'envíos eliminados'
+    deletedSubmissions: 'envíos eliminados',
+    depricatedLabel: 'esta inscripción está en desuso'
   },
   certificates: {
     courseCerts: 'certificados de cursos',

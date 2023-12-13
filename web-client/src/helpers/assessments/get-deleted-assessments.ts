@@ -37,7 +37,6 @@ export type SubmissionNode = {
 
 export const getDeletedAssessments = (
   course: any,
-  enrollment: any,
   deletedSubmissions: any[]
 ): DeletedAssessments => {
   const deletedAssessments: DeletedAssessmentNode[] = []
@@ -45,7 +44,7 @@ export const getDeletedAssessments = (
   for (const submission of deletedSubmissions) {
     if (submission?.course?.id !== course.id) continue
 
-    const mappedSubmission = mapDeletedSubmission(submission, enrollment.tier.id)
+    const mappedSubmission = mapDeletedSubmission(submission)
 
     const condidateIndex = deletedAssessments.findIndex(({ id }) => id === submission.assessment.id)
 
@@ -72,12 +71,12 @@ const mapDeletedAssessment = (assessment: any, submission: any): DeletedAssessme
   submissions: submission
 })
 
-const mapDeletedSubmission = (submission: any, tierId: string): SubmissionNode => ({
+const mapDeletedSubmission = (submission: any): SubmissionNode => ({
   id: submission.id,
   attempt: submission.attempt,
   score: submission.score,
   gradedAt: submission.gradedAt,
-  deletedReason: getDeletedReason(submission, tierId),
+  deletedReason: getDeletedReason(submission),
   submittedAt: submission.submittedAt,
   isQuestion: submission.isQuestion,
   startedAt: submission.created,

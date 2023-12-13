@@ -26,8 +26,8 @@ export type TicketNode = {
   status: TicketStatus
   includesImage: boolean
   includesFile: boolean
-  lecture: any
-  module: any
+  lecture: any | null
+  module: any | null
   section: any | null
 }
 
@@ -42,18 +42,10 @@ export const getTicketsResult = (course: any, tickets: any[]): TicketsResult => 
     let section: any = null
 
     lecture = course.lectures.find(({ id }) => id === ticket.lecture?.id) || null
+    module = course.modules.find(({ id }) => id === lecture?.moduleId) || null
+    section = course.sections.find(({ id }) => id === module?.section_id) || null
 
-    if (lecture) {
-      module = course.modules.find(({ id }) => id === lecture?.moduleId) || null
-      section = course.sections.find(({ id }) => id === module?.section_id) || null
-    }
-
-    // TODO: temp - fix in LMSP-3070
-    if (!(lecture && module)) {
-      continue
-    }
-
-    const sourceDeleted = !lecture
+    const sourceDeleted = !lecture || !module
 
     result.push({
       ...mapTicket(ticket),

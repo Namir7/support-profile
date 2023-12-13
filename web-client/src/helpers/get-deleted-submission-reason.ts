@@ -8,11 +8,7 @@ export enum DeletedReason {
   SUBMISSION_DELETED = 'submissionDeleted'
 }
 
-export const getDeletedReason = (submission: any, tierId: string): DeletedReason => {
-  // if (submission.id === '073d5c2c-e652-4c1d-a047-9801c0c73272') {
-  //   console.log('submission', submission, tierId)
-  // }
-
+export const getDeletedReason = (submission: any): DeletedReason => {
   if (!submission.module.active) {
     return DeletedReason.MODULE_INACTIVE
   } else if (submission.lecture.deleted) {

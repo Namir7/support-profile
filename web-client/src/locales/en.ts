@@ -75,7 +75,8 @@ export const en = {
     type: 'Type',
     inactive: 'Inactive',
     expired: 'Expired',
-    deletedSubmissions: 'deleted submissions'
+    deletedSubmissions: 'deleted submissions',
+    depricatedLabel: 'this enrollment is depricated'
   },
   certificates: {
     courseCerts: 'course certificates',

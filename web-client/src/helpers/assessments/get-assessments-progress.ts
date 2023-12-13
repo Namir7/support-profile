@@ -38,14 +38,9 @@ export const getAssessmentsProgress = <A, S>(
       )
 
       const lecture = course.lectures.find((lecture: any) => lecture.id === assessment.lecture.id)
-      const module = course.modules.find((module: any) => module.id === lecture.moduleId)
-
-      // TODO: temp - fix in LMSP-3070
-      if (!(lecture && module)) {
-        continue
-      }
-
-      const section = course.sections.find((section: any) => section.id === module.section_id)
+      const module = course.modules.find((module: any) => module.id === lecture?.moduleId) || null
+      const section =
+        course.sections.find((section: any) => section.id === module?.section_id) || null
 
       const courseAssessment = {
         ...mapAssessement(assessment),
@@ -89,13 +84,11 @@ const getSubmissions = <S>(assessment: any, submissions: any[], type: Assessment
       }
     })
 
-const sortAssessmentsByStructure = <A, S>(
+export const sortAssessmentsByStructure = <A, S>(
   assessmentsNodes: AssessmentNode<A, S>[]
 ): AssessmentNode<A, S>[] =>
   assessmentsNodes.sort((a, b) => {
     const sectionDefined = a.section && b.section
-
-    // got error where module is undefined
     const moduleDefined = a.module && b.module
     const lectureDefined = a.lecture && b.lecture
 
