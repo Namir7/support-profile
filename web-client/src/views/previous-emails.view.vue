@@ -9,7 +9,7 @@ defineProps({
 
 const dateLabel = (email: EmailNode): string => {
   if (email.to) {
-    return `/ ${getDateNumeric(email.to)}`
+    return ` / ${getDateNumeric(email.to)}`
   } else {
     return ''
   }

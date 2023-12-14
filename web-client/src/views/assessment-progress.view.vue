@@ -8,9 +8,10 @@ import {
   getBestScore as bestScore,
   getAssessmentSuccess as successStatus,
   AssessmentStatus,
-  AssessmentGradedStatus,
+  AssessmentGradedStatus
 } from '../helpers/get-assessment-status'
 import { getTutorUIUrl } from '../utils/get-tutor-ui-url'
+import { filterAssessmentWithSubmissions } from '../helpers/get-grouped-assessments'
 
 defineProps({
   assessments: Object as PropType<any[]>
@@ -101,6 +102,9 @@ const handleClick = (assessment) => {
     window.open(url, '_blank').focus()
   }
 }
+
+const hasBoundSubmissions = (assesment: any) =>
+  filterAssessmentWithSubmissions(assesment.bound).length
 </script>
 
 <template>
@@ -136,6 +140,16 @@ const handleClick = (assessment) => {
           class="assessments-progress__assessment-inner"
         >
           -
+        </span>
+
+        <span
+          v-if="
+            assessmentStatus(assessment) === AssessmentStatus.NOT_SUBMITTED &&
+            hasBoundSubmissions(assessment)
+          "
+          class="assessments-progress__assessment-inner"
+        >
+          •
         </span>
 
         <span

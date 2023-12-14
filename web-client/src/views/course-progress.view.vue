@@ -89,7 +89,10 @@ const activeAndPublished = (modules: any[]) =>
 <template>
   <div class="course-progress">
     <div v-for="section in structure.sections" :key="section.id" class="course-progress__section">
-      <div v-if="modulesExist(section)" :class="sectionClassess(section)">
+      <div
+        v-if="modulesExist(section) && activeAndPublished(section.modules).length"
+        :class="sectionClassess(section)"
+      >
         <div class="course-progress__section-title-wrapper">
           <StarIcon
             v-if="getSectionRequired(section) === SectionRequired.NON_REQUIRED"

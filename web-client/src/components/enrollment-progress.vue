@@ -1,18 +1,19 @@
 <script setup lang="ts">
 import View from '../views/enrollment-progress.view.vue'
 
-import { inject, Ref } from 'vue'
+import { inject, provide, Ref } from 'vue'
 import { getCourseStructure } from '../helpers/get-course-structure'
-import { getHomeworksProgress } from '../helpers/assessments/get-homeworks-progress'
+import { getHomeworksProgress, HomeworkNode } from '../helpers/assessments/get-homeworks-progress'
 import { getQuizesProgress } from '../helpers/assessments/get-quizes-progress'
-import { getSurveysResult } from '../helpers/assessments/get-surveys-result'
+import { getSurveysResult, SurveyNode } from '../helpers/assessments/get-surveys-result'
 import { getDeletedAssessments } from '../helpers/assessments/get-deleted-assessments'
 import {
   filterAssessmentsOnlyFromActiveLecture,
   filterAssessmentsSubmittedOnly,
   reduceAssessmentsUnique
 } from '../helpers/transform-assessments'
-import { getTicketsResult } from '../helpers/get-tickets-result'
+import { getTicketsResult, TicketNode } from '../helpers/get-tickets-result'
+import { getBoundHomeworksFromAllCourses } from '../helpers/get-bound-assessments'
 
 const props = defineProps({
   courseId: {
@@ -20,6 +21,32 @@ const props = defineProps({
     required: true
   }
 })
+
+const enhanceHomeworks = (homeworks: HomeworkNode[]) =>
+  filterAssessmentsOnlyFromActiveLecture(homeworks).map((homework) => {
+    /*
+      set bound assessments
+    */
+    return {
+      ...homework,
+      bound: getBoundHomeworksFromAllCourses(
+        homework,
+        assessments.value,
+        submissions.value,
+        courses.value
+      )
+    }
+  })
+
+const enhanceSurveys = (surveys: SurveyNode[]) => {
+  const filtered = filterAssessmentsSubmittedOnly(surveys)
+  const reduced = reduceAssessmentsUnique(filtered)
+
+  return reduced
+}
+
+const enhanceTickets = (tickets: TicketNode[]) =>
+  tickets.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
 
 const courses = inject<Ref<any[]>>('courses')
 const submissions = inject<Ref<any[]>>('submissions')
@@ -48,14 +75,15 @@ const surveysResults = getSurveysResult(
 const deletedAssessments = getDeletedAssessments(course, deletedSubmissions.value)
 const ticketsResult = getTicketsResult(course, tickets.value)
 
-const homeworksEnhanced = filterAssessmentsOnlyFromActiveLecture(homeworksProgress.homeworks)
+/*
+  Sorting, mapping, ...etc
+*/
 
-let surveysEnhanced = filterAssessmentsSubmittedOnly(surveysResults.surveys)
-surveysEnhanced = reduceAssessmentsUnique(surveysEnhanced)
+const homeworksEnhanced = enhanceHomeworks(homeworksProgress.homeworks)
+const surveysEnhanced = enhanceSurveys(surveysResults.surveys)
+const ticketsEnhanced = enhanceTickets(ticketsResult.tickets)
 
-const ticketsEnhanced = ticketsResult.tickets.sort(
-  (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-)
+provide('course', course)
 </script>
 
 <template>

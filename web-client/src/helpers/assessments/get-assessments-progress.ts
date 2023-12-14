@@ -6,6 +6,8 @@ export type AssessmentNode<A, S = Record<string, unknown>[]> = A & {
   lecture: any
   module: any
   section: any
+  course: any
+  bound?: any[]
   submissions: S[]
 }
 
@@ -52,6 +54,7 @@ export const getAssessmentsProgress = <A, S>(
         lecture,
         module,
         section,
+        course,
         submissions: assessementSubmissions
       }
 

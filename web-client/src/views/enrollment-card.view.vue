@@ -5,7 +5,7 @@ import ProgressBarView from '../components-ui/progress-bar.view.vue'
 
 import { PropType } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useDetailed } from '../helpers/use-detailed'
+import { useDetailed } from '../composables/use-detailed'
 
 const props = defineProps({
   enrollment: Object as PropType<any>,
