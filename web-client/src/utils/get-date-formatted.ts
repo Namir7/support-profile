@@ -45,5 +45,16 @@ export const getDateNumeric = (dateStr: Date) => {
   const month = date.getMonth() + 1
   const year = date.getFullYear().toString().substring(2, 4)
 
-  return `${day}-${month}-${year}`
+  let dayStr = day.toString()
+  let monthStr = month.toString()
+
+  if (dayStr.length <= 1) {
+    dayStr = '0' + dayStr
+  }
+
+  if (monthStr.length <= 1) {
+    monthStr = '0' + monthStr
+  }
+
+  return `${dayStr}-${monthStr}-${year}`
 }

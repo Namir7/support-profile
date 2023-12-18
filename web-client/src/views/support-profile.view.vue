@@ -2,9 +2,10 @@
 import UserCardView from './user-card.view.vue'
 import LoaderView from '../components-ui/loader.view.vue'
 import CertificatesView from '../views/certificates.view.vue'
+import SettingsWindowView from '../views/settings-window.view.vue'
 
 import { computed, PropType } from 'vue'
-import { useDetailed } from '../helpers/use-detailed'
+import { useDetailed } from '../composables/use-detailed'
 import { useLoading, withLoading } from '../ui-state/use-loading.ui-state'
 import { CertificateNode } from '../helpers/get-certificates'
 import { EmailNode } from '../helpers/get-user-emails'
@@ -27,7 +28,6 @@ const expandDetailed = () =>
   })
 
 const showCertificatesSection = computed(() => props.certificates.length)
-
 const showDetailedClass = computed(() => (loading.value ? 'expand-detailed-btn--loading' : ''))
 </script>
 

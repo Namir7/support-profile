@@ -14,14 +14,13 @@ import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
   tickets: Object as PropType<TicketNode[]>,
-  courseId: String,
   expanded: Boolean,
   maxItems: Number
 })
 
-const { t } = useI18n()
+const course = inject<any>('course')
 
-const courses = inject<Ref<any>>('courses')
+const { t } = useI18n()
 
 const ticketsSizable = computed(() => {
   if (props.tickets.length > props.maxItems && !props.expanded) {
@@ -30,8 +29,6 @@ const ticketsSizable = computed(() => {
     return props.tickets
   }
 })
-
-const course = courses.value.find((course) => course.id === props.courseId)
 
 const locationLabel = (ticket: TicketNode) => {
   const lectureNumber = ticket.lecture.customNumber || ticket.lecture.number

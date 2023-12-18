@@ -97,8 +97,6 @@ const showDeleted =
 .submission {
   display: flex;
 
-  margin-bottom: 0.7rem;
-
   &-attempt {
     margin-right: 0.5rem;
 

@@ -60,8 +60,6 @@ export const locateBlocks = (containerEl: HTMLElement): Container => {
 
 const getSpaceX = (el: HTMLElement): number => {
   const width = el.offsetWidth
-  console.log('width', width);
-  
 
   const marginLeft = parseInt(window.getComputedStyle(el).marginLeft)
   const marginRight = parseInt(window.getComputedStyle(el).marginRight)
@@ -71,7 +69,6 @@ const getSpaceX = (el: HTMLElement): number => {
 
 const getSpaceY = (el: HTMLElement): number => {
   const height = el.offsetHeight
-  console.log('height', height);
 
   const marginTop = parseInt(window.getComputedStyle(el).marginTop)
   const marginBottom = parseInt(window.getComputedStyle(el).marginBottom)

@@ -84,12 +84,7 @@ const ticketsToogleLabel = computed(() =>
         </button>
       </div>
       <div class="enrollment-progress__value">
-        <TicketsView
-          :tickets="tickets"
-          :expanded="ticketsExpand"
-          :maxItems="TICKETS_MAX_SIZE"
-          :courseId="courseProgress.id"
-        />
+        <TicketsView :tickets="tickets" :expanded="ticketsExpand" :maxItems="TICKETS_MAX_SIZE" />
       </div>
     </div>
 
