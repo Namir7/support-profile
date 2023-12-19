@@ -2,13 +2,15 @@
 import SubmissionHomeworkView from './submissions/submission-homework.view.vue'
 import SubmissionQuizView from './submissions/submission-quiz.view.vue'
 import SubmissionSurveyView from './submissions/submission-survey.view.vue'
+import BoundAssessmentsView from './bound-assessments.view.vue'
 
 import { onMounted, PropType, ref } from 'vue'
 import { HomeworkNode } from '../helpers/assessments/get-homeworks-progress'
 import { QuizNode } from '../helpers/assessments/get-quizes-progress'
 import { DeletedAssessmentNode } from '../helpers/assessments/get-deleted-assessments'
-import { AssessmentType } from '../helpers/assessments/get-assessments-progress'
 import { DeletedReason } from '../helpers/get-deleted-submission-reason'
+import { AssessmentNode, AssessmentType } from '../helpers/assessments/get-assessments-progress'
+import { filterAssessmentWithSubmissions } from '../helpers/get-grouped-assessments'
 
 defineProps({
   assessment: Object as PropType<HomeworkNode | QuizNode | DeletedAssessmentNode>
@@ -61,6 +63,15 @@ const showDeletedLabel = (assessment: any) => {
 }
 
 const deletedReason = (assessment: any) => assessment.submissions[0].deletedReason
+
+const showBoundAssessments = (assessment: AssessmentNode<HomeworkNode | DeletedAssessmentNode>) => {
+  // @ts-ignore
+  if (assessment.type !== 'homework' || assessment.deleted) {
+    return false
+  }
+
+  return filterAssessmentWithSubmissions(assessment.bound).length
+}
 </script>
 
 <template>
@@ -90,12 +101,14 @@ const deletedReason = (assessment: any) => assessment.submissions[0].deletedReas
       <div v-for="(submission, index) in assessment.submissions" :key="submission.id">
         <SubmissionHomeworkView
           v-if="assessment.type === AssessmentType.HOMEWORK"
+          class="assessment-tooltip__submission"
           :assessment="assessment"
           :submission="submission"
         />
 
         <SubmissionQuizView
           v-if="assessment.type === AssessmentType.QUIZ"
+          class="assessment-tooltip__submission"
           :assessment="assessment"
           :submission="submission"
           :index="indexDescending(assessment.submissions.length, index) + 1"
@@ -103,11 +116,13 @@ const deletedReason = (assessment: any) => assessment.submissions[0].deletedReas
 
         <SubmissionSurveyView
           v-if="assessment.type === AssessmentType.SURVEY"
+          class="assessment-tooltip__submission"
           :assessment="assessment"
           :submission="submission"
         />
       </div>
     </template>
+    <bound-assessments-view v-if="showBoundAssessments(assessment)" :assessment="assessment" />
   </div>
 </template>
 
@@ -173,6 +188,8 @@ const deletedReason = (assessment: any) => assessment.submissions[0].deletedReas
   }
 
   &__section-title {
+    font-size: 0.8rem;
+
     font-weight: 900;
 
     color: rgb(151, 150, 150);
@@ -190,6 +207,10 @@ const deletedReason = (assessment: any) => assessment.submissions[0].deletedReas
     margin-bottom: 0.5rem;
 
     color: #f63c4e;
+  }
+
+  &__submission {
+    margin-bottom: 0.7rem;
   }
 }
 </style>
