@@ -52,7 +52,8 @@ export const pt = {
     showAll: 'mostre tudo',
     hide: 'esconder',
 
-    errorLabel: 'ocorreu um erro'
+    errorLabel: 'ocorreu um erro',
+    unfoundEmails: 'não encontrado'
   },
   userInfo: {
     registered: 'Registrado',
