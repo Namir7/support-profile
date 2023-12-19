@@ -97,9 +97,18 @@ const handleClick = (assessment) => {
 
     const lastSubmission = assessment.submissions[assessment.submissions.length - 1]
 
-    const url = base + '/submission/' + lastSubmission.id
+    const status = assessmentStatus(assessment)
+    const permitted = [
+      AssessmentStatus.GRADED,
+      AssessmentStatus.DECLINED,
+      AssessmentStatus.SUBMITTED
+    ]
 
-    window.open(url, '_blank').focus()
+    if (permitted.includes(status)) {
+      const url = base + '/submission/' + lastSubmission.id
+
+      window.open(url, '_blank').focus()
+    }
   }
 }
 
@@ -210,7 +219,6 @@ const hasBoundSubmissions = (assesment: any) =>
           {{ bestScore(assessment) }}
         </span>
       </template>
-
       <AssessmentTooltipView
         v-if="tooltipVisible && tooltipAssessment.id === assessment.id"
         class="assessment-tooltip"

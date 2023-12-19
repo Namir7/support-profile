@@ -11,6 +11,8 @@ import { DeletedAssessmentNode } from '../helpers/assessments/get-deleted-assess
 import { DeletedReason } from '../helpers/get-deleted-submission-reason'
 import { AssessmentNode, AssessmentType } from '../helpers/assessments/get-assessments-progress'
 import { filterAssessmentWithSubmissions } from '../helpers/get-grouped-assessments'
+import { getTutorUIUrl } from '../utils/get-tutor-ui-url'
+import { getSubmissionStatus, SubmissionStatus } from '../helpers/get-submission-status'
 
 defineProps({
   assessment: Object as PropType<HomeworkNode | QuizNode | DeletedAssessmentNode>
@@ -72,6 +74,19 @@ const showBoundAssessments = (assessment: AssessmentNode<HomeworkNode | DeletedA
 
   return filterAssessmentWithSubmissions(assessment.bound).length
 }
+
+const handleClick = (submission: any) => {
+  const base = getTutorUIUrl()
+
+  const status = getSubmissionStatus(submission)
+  const permitted = [SubmissionStatus.GRADED, SubmissionStatus.DECLINED, SubmissionStatus.SUBMITTED]
+
+  if (permitted.includes(status)) {
+    const url = base + '/submission/' + submission.id
+
+    window.open(url, '_blank').focus()
+  }
+}
 </script>
 
 <template>
@@ -104,6 +119,7 @@ const showBoundAssessments = (assessment: AssessmentNode<HomeworkNode | DeletedA
           class="assessment-tooltip__submission"
           :assessment="assessment"
           :submission="submission"
+          @click.stop="() => handleClick(submission)"
         />
 
         <SubmissionQuizView
