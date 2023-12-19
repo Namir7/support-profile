@@ -15,10 +15,10 @@ export const reduceAssessmentsUnique = (assessments: any[]) =>
   }, [])
 
 export const filterAssessmentsOnlyFromActiveLecture = (assessments: any[]) =>
-  assessments.filter((homework) => {
-    if (homework.section) {
-      return homework.lecture.active && homework.module?.active && homework.section.active
+  assessments.filter((assessment) => {
+    if (assessment.section) {
+      return assessment.lecture.active && assessment.module?.active && assessment.section.active
     } else {
-      return homework.lecture.active && homework.module?.active
+      return assessment.lecture.active && assessment.module?.active
     }
   })

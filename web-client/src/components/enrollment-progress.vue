@@ -12,6 +12,7 @@ import {
   filterAssessmentsSubmittedOnly,
   reduceAssessmentsUnique
 } from '../helpers/transform-assessments'
+import { getLectureOverallNumber } from '../helpers/get-section-number'
 import { getTicketsResult, TicketNode } from '../helpers/get-tickets-result'
 import { getBoundHomeworksFromAllCourses } from '../helpers/get-bound-assessments'
 
@@ -22,6 +23,13 @@ const props = defineProps({
   }
 })
 
+const enhanceDeletedAssessments = (deletedAssessments: any[]) =>
+  deletedAssessments.sort(
+    (a, b) =>
+      getLectureOverallNumber(b.lecture.id, course) - getLectureOverallNumber(a.lecture.id, course)
+  )
+
+const enhanceQuizes = (quizes: any[]) => filterAssessmentsOnlyFromActiveLecture(quizes)
 const enhanceHomeworks = (homeworks: HomeworkNode[]) =>
   filterAssessmentsOnlyFromActiveLecture(homeworks).map((homework) => {
     /*
@@ -83,6 +91,8 @@ const homeworksEnhanced = enhanceHomeworks(homeworksProgress.homeworks)
 const surveysEnhanced = enhanceSurveys(surveysResults.surveys)
 const ticketsEnhanced = enhanceTickets(ticketsResult.tickets)
 
+const quizesEnhanced = enhanceQuizes(quizesProgress.quizes)
+const deletedAssessmentsEnhanced = enhanceDeletedAssessments(deletedAssessments.assessments)
 provide('course', course)
 </script>
 
@@ -90,9 +100,9 @@ provide('course', course)
   <View
     :courseProgress="courseProgressStructure"
     :homeworks="homeworksEnhanced"
-    :quizes="quizesProgress.quizes"
+    :quizes="quizesEnhanced"
     :surveys="surveysEnhanced"
-    :deletedAssessments="deletedAssessments.assessments"
+    :deletedAssessments="deletedAssessmentsEnhanced"
     :tickets="ticketsEnhanced"
   />
 </template>

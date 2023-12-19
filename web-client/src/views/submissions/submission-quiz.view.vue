@@ -112,5 +112,11 @@ const showDeleted =
       color: #e10808;
     }
   }
+
+    &-deleted {
+    &-label {
+      color: #f63c4e;
+    }
+  }
 }
 </style>

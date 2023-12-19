@@ -26,13 +26,16 @@ export type SubmissionNode = {
   id: string
   attempt: number
   score: number
-  status?: SubmissionStatus
   deletedReason: DeletedReason
   isQuestion: boolean
   gradedAt: Date
   submittedAt: Date
   startedAt: Date
-  tutor: string
+  success?: boolean
+  status?: SubmissionStatus
+  tutor?: string
+  answersCorrect?: number
+  answersTotal?: number
 }
 
 export const getDeletedAssessments = (
@@ -46,16 +49,26 @@ export const getDeletedAssessments = (
 
     const mappedSubmission = mapDeletedSubmission(submission)
 
-    const condidateIndex = deletedAssessments.findIndex(
-      ({ id }) => id === submission.assessment.id
-    )
+    const condidateIndex = deletedAssessments.findIndex(({ id }) => {
+      const type = mapAssessmentType(submission.assessment.type)
+
+      if (type === AssessmentType.QUIZ) {
+        return id === submission.assessment.commonId
+      } else {
+        return id === submission.assessment.id
+      }
+    })
 
     if (condidateIndex !== -1) {
       deletedAssessments[condidateIndex].submissions.push(mappedSubmission)
     } else {
       const assessement = mapDeletedAssessment(submission.assessment, submission)
 
-      deletedAssessments.push({ ...assessement, submissions: [mappedSubmission] })
+      deletedAssessments.push({
+        ...assessement,
+        section: assessement.section || getSection(assessement, course),
+        submissions: [mappedSubmission]
+      })
     }
   }
 
@@ -63,7 +76,18 @@ export const getDeletedAssessments = (
 }
 
 const mapDeletedAssessment = (assessment: any, submission: any): DeletedAssessmentNode => ({
-  id: assessment.id,
+  id: (() => {
+    const type = mapAssessmentType(assessment.type)
+
+    switch (type) {
+      case AssessmentType.HOMEWORK:
+        return assessment.id
+      case AssessmentType.QUIZ:
+        return assessment.commonId
+      case AssessmentType.SURVEY:
+        return assessment.id
+    }
+  })(),
   section: submission.section,
   lecture: submission.lecture,
   module: submission.module,
@@ -82,8 +106,11 @@ const mapDeletedSubmission = (submission: any): SubmissionNode => ({
   submittedAt: submission.submittedAt,
   isQuestion: submission.isQuestion,
   startedAt: submission.created,
-  tutor: submission.tutor.name,
-  status: submission.status
+  status: submission.status,
+  tutor: submission.tutor?.name,
+  success: submission.success,
+  answersCorrect: submission.correctAnswerCount,
+  answersTotal: submission.assessment.questionCount
 })
 
 const mapAssessmentType = (typeRaw: string): AssessmentType => {
@@ -98,3 +125,6 @@ const mapAssessmentType = (typeRaw: string): AssessmentType => {
       throw new Error('undefined assessment type')
   }
 }
+
+const getSection = (assessment: DeletedAssessmentNode, course: any) =>
+  course.sections.find((section: any) => section.id === assessment.module.sectionId) || null
