@@ -67,15 +67,15 @@ const tabLabel = (name: string) =>
 
 .users-tab {
   display: flex;
+  flex-wrap: wrap;
   padding-top: 2rem;
-
-  overflow-x: auto;
 
   &__tab {
     max-width: 150px;
     min-width: 150px;
     padding: 0.25rem 0.5rem;
     margin-right: 0.1rem;
+    margin-bottom: 0.25rem;
 
     background-color: #5226a3;
     // background-color: #0d99ff;
