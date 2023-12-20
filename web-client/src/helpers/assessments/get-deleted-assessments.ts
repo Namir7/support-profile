@@ -82,7 +82,7 @@ const mapDeletedSubmission = (submission: any): SubmissionNode => ({
   submittedAt: submission.submittedAt,
   isQuestion: submission.isQuestion,
   startedAt: submission.created,
-  tutor: submission.tutor.name,
+  tutor: submission.tutor?.name || '',
   status: submission.status
 })
 
