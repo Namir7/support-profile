@@ -17,8 +17,8 @@ import {
 } from '../helpers/transform-assessments'
 import { filterAssessmentsByTier } from '../helpers/tiers/filter-assessments-by-tier'
 import { getDeletedAssessmentsFromAnotherTier } from '../helpers/assessments/get-deleted-assessments-from-another-tier'
-import { sortAssessmentsByStructure } from '../helpers/assessments/get-assessments-progress'
 import { removeDuplicateAssessments } from '../helpers/remove-duplicate-assessments'
+import { getLectureOverallNumber } from '../helpers/get-section-number'
 import { getTicketsResult, TicketNode } from '../helpers/get-tickets-result'
 import { getBoundHomeworksFromAllCourses } from '../helpers/get-bound-assessments'
 
@@ -38,11 +38,12 @@ const enhanceDeletedAssessments = (...sources: DeletedAssessmentNode[][]) => {
 
   deletesAssessments = removeDuplicateAssessments(deletesAssessments)
 
-  deletesAssessments = sortAssessmentsByStructure(deletesAssessments)
+  deletesAssessments = deletesAssessments.sort((a, b) => getLectureOverallNumber(b.lecture.id, course) - getLectureOverallNumber(a.lecture.id, course))
 
   return deletesAssessments
 }
 
+const enhanceQuizes = (quizes: any[]) => filterAssessmentsOnlyFromActiveLecture(quizes)
 const enhanceHomeworks = (homeworks: HomeworkNode[]) =>
   filterAssessmentsOnlyFromActiveLecture(homeworks).map((homework) => {
     /*
@@ -128,6 +129,7 @@ const homeworksEnhanced = enhanceHomeworks(homeworksProgress.homeworks)
 const surveysEnhanced = enhanceSurveys(surveysResults.surveys)
 const ticketsEnhanced = enhanceTickets(ticketsResult.tickets)
 
+const quizesEnhanced = enhanceQuizes(quizesProgress.quizes)
 provide('course', course)
 </script>
 
@@ -135,7 +137,7 @@ provide('course', course)
   <View
     :courseProgress="courseProgressStructure"
     :homeworks="homeworksEnhanced"
-    :quizes="quizesProgress.quizes"
+    :quizes="quizesEnhanced"
     :surveys="surveysEnhanced"
     :deletedAssessments="deletedAssessmentsEnhanced"
     :tickets="ticketsEnhanced"

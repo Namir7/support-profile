@@ -3,6 +3,7 @@ export type UserNode = {
   name: string
   email: string
   active: boolean
+  contactHistory: any[]
   lastActive: Date | null
 }
 
@@ -13,5 +14,6 @@ const mapUser = (user: any): UserNode => ({
   name: user.name,
   email: user.email,
   active: user.active,
+  contactHistory: user.contactHistory,
   lastActive: user.activity?.modified ? new Date(user.activity.modified) : null
 })

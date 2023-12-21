@@ -100,9 +100,9 @@ const mapAnswer = (answer: any): AnswerNode => {
   } else if (answer.question.type === QuestionType.TRUE_FALSE) {
     answerValue = answer.data.value
   } else if (answer.question.type === QuestionType.SHORT_ANSWER) {
-    answerValue = cleanHTML(answer.data.userInput)
+    answerValue = answer.data.userInput ? cleanHTML(answer.data.userInput) : ''
   } else if (answer.question.type === QuestionType.FILE_UPLOAD) {
-    answerValue = cleanHTML(answer.data.userInput)
+    answerValue = answer.data.userInput ? cleanHTML(answer.data.userInput) : ''
     files = answer.files.map(mapFiles)
   }
 

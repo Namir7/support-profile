@@ -2,15 +2,20 @@
 import { PropType } from 'vue'
 import { UserNode } from '../helpers/get-users'
 import { useDetailed } from '../composables/use-detailed'
+import { upper } from '../utils/upper'
 
 const props = defineProps({
   activeUserId: {
     type: String,
-    required: true
+    required: false
   },
   users: {
     type: Object as PropType<UserNode[]>,
     required: true
+  },
+  unfoundEmails: {
+    type: Object as PropType<string[]>,
+    required: false
   },
   setActive: {
     type: Function,
@@ -42,6 +47,8 @@ const handleClick = (id: string) => {
 
 const tabLabel = (name: string) =>
   name.length > LABEL_MAX_LENGHT ? name.substring(0, LABEL_MAX_LENGHT - 3) + ' ..' : name
+
+const showUnfoundEmails = () => props.unfoundEmails.length
 </script>
 
 <template>
@@ -57,6 +64,16 @@ const tabLabel = (name: string) =>
         {{ tabLabel(user.name) }}
       </span>
     </div>
+
+    <div
+      v-if="showUnfoundEmails()"
+      class="users-tab__tab users-tab__tab--unfound"
+      @click="handleClick(null)"
+    >
+      <span class="users-tab__tab-label">
+        {{ upper($t('common.unfoundEmails')) }}
+      </span>
+    </div>
   </div>
 </template>
 
@@ -67,18 +84,17 @@ const tabLabel = (name: string) =>
 
 .users-tab {
   display: flex;
+  flex-wrap: wrap;
   padding-top: 2rem;
-
-  overflow-x: auto;
 
   &__tab {
     max-width: 150px;
     min-width: 150px;
     padding: 0.25rem 0.5rem;
     margin-right: 0.1rem;
+    margin-bottom: 0.25rem;
 
     background-color: #5226a3;
-    // background-color: #0d99ff;
     opacity: 0.6;
     color: white;
     font-weight: 700;
@@ -95,6 +111,10 @@ const tabLabel = (name: string) =>
 
     &:hover {
       cursor: pointer;
+    }
+
+    &--unfound {
+      background-color: #848386;
     }
   }
 }
