@@ -53,7 +53,8 @@ export const en = {
     showAll: 'show all',
     hide: 'hide',
 
-    errorLabel: 'error occured'
+    errorLabel: 'error occured',
+    unfoundEmails: 'not found'
   },
   userInfo: {
     registered: 'Registered',

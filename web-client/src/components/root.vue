@@ -3,6 +3,7 @@ import StrategyDriven from './strategy-driven.vue'
 import UsersTabView from '../views/users-tabs.view.vue'
 import SupportProfile from './support-profile.vue'
 import LoaderView from '../components-ui/loader.view.vue'
+import UnfoundEmailsListView from '../views/unfound-emails-list.view.vue'
 
 import { withError, withErrorAsync } from '../composables/use-error.composable'
 import { getParams } from '../utils/get-params'
@@ -13,8 +14,10 @@ import { useUsers } from '../composables/use-users.composable'
 import { getUsers } from '../helpers/get-users'
 import { sortUsers } from '../helpers/sort-users'
 import { Errors } from '../enums/errors.enum'
+import { getUserEmails } from '../helpers/get-user-emails'
 
 const [{ currentId: userId, users }, setUser, setUsers] = useUsers()
+let unfoundEmails: string[] = []
 
 const { data: params } = withError(() => getParams(location.href))
 
@@ -38,6 +41,26 @@ if (params.strategy === Strategy.SINGLE_BY_ID) {
 
   users = getUsers(usersRaw)
 
+  // emails
+
+  const allUsersEmails: string[] = []
+
+  for (const user of users) {
+    const emails = getUserEmails(user.contactHistory).map(({ email }) => email)
+
+    allUsersEmails.push(...emails, user.email)
+  }
+
+  for (const email of params.emails) {
+    const includes = allUsersEmails.includes(email)
+
+    if (!includes) {
+      unfoundEmails.push(email)
+    }
+  }
+
+  //
+
   setUser(users[0].id)
   setUsers(users)
 }
@@ -49,14 +72,23 @@ useMeUser(meUserRaw)
 
 <template>
   <strategy-driven :strategy="Strategy.MULTIPLE_BY_EMAILS">
-    <users-tab-view :users="users" :active-user-id="userId" :set-active="setUser" />
+    <users-tab-view
+      :users="users"
+      :active-user-id="userId"
+      :set-active="setUser"
+      :unfound-emails="unfoundEmails"
+    />
   </strategy-driven>
 
-  <Suspense :key="userId">
+  <Suspense v-if="userId" :key="userId">
     <support-profile :user-id="userId" :key="userId" />
 
     <template #fallback>
       <LoaderView size="xl" color="purple" />
     </template>
   </Suspense>
+
+  <template v-if="!userId">
+    <UnfoundEmailsListView :unfound-emails="unfoundEmails" />
+  </template>
 </template>
