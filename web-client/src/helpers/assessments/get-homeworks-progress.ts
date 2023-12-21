@@ -27,7 +27,7 @@ type SubmissionNode = {
 export const getHomeworksProgress = (
   course: any,
   homeworks: any[],
-  submissions: any[]
+  submissions: any[],
 ): HomeworksProgress => {
   const { assessments } = getAssessmentsProgress<HomeworkNode, SubmissionNode>(
     course,

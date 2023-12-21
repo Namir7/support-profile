@@ -78,7 +78,8 @@ export const pt = {
     type: 'Tipo',
     inactive: 'Inativo',
     expired: 'Expirado',
-    deletedSubmissions: 'envios excluídos'
+    deletedSubmissions: 'envios excluídos',
+    depricatedLabel: 'esta inscrição está obsoleta'
   },
   certificates: {
     courseCerts: 'certificados de cursos',
@@ -94,6 +95,7 @@ export const pt = {
     deleted: 'Este envio foi excluído'
   },
   deletedReason: {
+    anotherTier: 'O envio não está incluído no nível',
     moduleInactive: 'Módulo está inativo',
     lectureDeleted: 'Aula excluída',
     lectureInactive: 'Aula inativa',

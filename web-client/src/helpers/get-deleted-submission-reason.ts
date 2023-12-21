@@ -1,4 +1,5 @@
 export enum DeletedReason {
+  ANOTHER_TIER = 'anotherTier',
   MODULE_INACTIVE = 'moduleInactive',
   LECTURE_DELETED = 'lectureDeleted',
   LECTURE_INACTIVE = 'lectureInactive',

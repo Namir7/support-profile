@@ -76,7 +76,8 @@ export const en = {
     type: 'Type',
     inactive: 'Inactive',
     expired: 'Expired',
-    deletedSubmissions: 'deleted submissions'
+    deletedSubmissions: 'deleted submissions',
+    depricatedLabel: 'this enrollment is depricated'
   },
   certificates: {
     courseCerts: 'course certificates',
@@ -96,6 +97,7 @@ export const en = {
     deleted: 'This submission is deleted'
   },
   deletedReason: {
+    anotherTier: 'Submission is not included in tier',
     moduleInactive: 'Module is inactive',
     lectureDeleted: 'Lecture is deleted',
     lectureInactive: 'Lecture is inactive',

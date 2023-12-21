@@ -22,8 +22,10 @@ export type SurveyNode = {
 
 type SubmissionNode = {
   id: string
+  status: string
   submittedAt: Date
   gradedAt: Date
+  startedAt: Date
   answers: AnswerNode[]
 }
 
@@ -58,9 +60,11 @@ export const getSurveysResult = (
 
     return {
       id: submission.id,
+      status: submission.status,
+      startedAt: submission.created,
       submittedAt: submission.submittedAt,
       gradedAt: submission.gradedAt,
-      answers: submissionAnswers.answers.map(mapAnswer)
+      answers: submissionAnswers?.answers.map(mapAnswer) || []
     }
   }
 

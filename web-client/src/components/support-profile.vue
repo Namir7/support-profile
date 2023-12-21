@@ -38,6 +38,7 @@ const [lectureDetail] = useLectureDetail()
 const courses = ref<any[] | null>(null)
 const submissions = ref<any[] | null>(null)
 const assessments = ref<any[] | null>(null)
+const assessmentsToTiers = ref<any[] | null>()
 const deletedSubmissions = ref<any[] | null>(null)
 const lectureProgress = ref<any[] | null>(null)
 const surveysAnswers = ref<any[] | null>(null)
@@ -46,10 +47,14 @@ const tickets = ref<any[] | null>(null)
 provide('courses', courses)
 provide('submissions', submissions)
 provide('assessments', assessments)
+provide('assessmentsToTiers', assessmentsToTiers)
 provide('deletedSubmissions', deletedSubmissions)
 provide('lectureProgress', lectureProgress)
 provide('surveysAnswers', surveysAnswers)
 provide('tickets', tickets)
+
+// Non reactive
+provide('enrollments', enrollments)
 
 const fetchDetailed = async () => {
   const { data: detailed } = await withErrorAsync(() =>
@@ -61,6 +66,7 @@ const fetchDetailed = async () => {
 
   courses.value = detailed.courses
   assessments.value = detailed.assessments
+  assessmentsToTiers.value = detailed.assessmentsToTiers
   submissions.value = detailed.submissions
   deletedSubmissions.value = detailed.deletedSubmissions
   lectureProgress.value = detailed.lectureProgress

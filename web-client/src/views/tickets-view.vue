@@ -5,9 +5,7 @@ import ImageIcon from '../icons/image.icon.vue'
 import { computed, PropType, inject, type Ref } from 'vue'
 import { TicketNode, TicketStatus } from '../helpers/get-tickets-result'
 import { getDate } from '../utils/get-date-formatted'
-import {
-  getSectionOverallNumber
-} from '../helpers/get-section-number'
+import { getSectionOverallNumber } from '../helpers/get-section-number'
 import { getTutorUIUrl } from '../utils/get-tutor-ui-url'
 import { upper } from '../utils/upper'
 import { useI18n } from 'vue-i18n'
@@ -31,15 +29,17 @@ const ticketsSizable = computed(() => {
 })
 
 const locationLabel = (ticket: TicketNode) => {
-  const lectureNumber = ticket.lecture.customNumber || ticket.lecture.number
-  const moduleNumber = ticket.module.customNumber || ticket.module.number
+  const lectureNumber = ticket.lecture?.customNumber || ticket.lecture?.number
+  const moduleNumber = ticket.module?.customNumber || ticket.module?.number
 
-  if (ticket.section) {
+  if (ticket.section && ticket.module && ticket.lecture) {
     const sectionNumber = getSectionOverallNumber(ticket.section.id, course) + 1
 
     return `${sectionNumber}.${moduleNumber}.${lectureNumber}`
-  } else {
+  } else if (ticket.module && ticket.lecture) {
     return `${moduleNumber}.${lectureNumber}`
+  } else {
+    return ''
   }
 }
 
