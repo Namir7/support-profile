@@ -1,7 +1,7 @@
 import { AssessmentStatus } from './get-assessment-status'
 
-type SubmissionStatus = AssessmentStatus
-const SubmissionStatus = AssessmentStatus
+export type SubmissionStatus = AssessmentStatus
+export const SubmissionStatus = AssessmentStatus
 
 export const getSubmissionStatus = (submission: any): SubmissionStatus => {
   switch (submission.status) {
@@ -11,7 +11,7 @@ export const getSubmissionStatus = (submission: any): SubmissionStatus => {
       return SubmissionStatus.SUBMITTED
     case 'new':
       return SubmissionStatus.SUBMITTED
-    case 'declined':
+    case 'decline':
       return SubmissionStatus.DECLINED
     default:
       return SubmissionStatus.NOT_SUBMITTED

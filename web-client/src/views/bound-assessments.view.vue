@@ -11,6 +11,8 @@ import {
   filterAssessmentWithSubmissions
 } from '../helpers/get-grouped-assessments'
 import { getSectionOverallNumber } from '../helpers/get-section-number'
+import { getTutorUIUrl } from '../utils/get-tutor-ui-url'
+import { getSubmissionStatus, SubmissionStatus } from '../helpers/get-submission-status'
 
 defineProps({
   assessment: Object as PropType<AssessmentNode<HomeworkNode>>
@@ -45,6 +47,19 @@ const lectureTitle = (assessment: any) => {
 }
 
 const showGroup = (group: any[]) => filterAssessmentWithSubmissions(group).length
+
+const handleClick = (submission: any) => {
+  const base = getTutorUIUrl()
+
+  const status = getSubmissionStatus(submission)
+  const permitted = [SubmissionStatus.GRADED, SubmissionStatus.DECLINED, SubmissionStatus.SUBMITTED]
+
+  if (permitted.includes(status)) {
+    const url = base + '/submission/' + submission.id
+
+    window.open(url, '_blank').focus()
+  }
+}
 </script>
 
 <template>
@@ -85,6 +100,7 @@ const showGroup = (group: any[]) => filterAssessmentWithSubmissions(group).lengt
                 :key="submission.id"
                 :assessment="assessment"
                 :submission="submission"
+                @click.stop="() => handleClick(submission)"
               />
 
               <div class="bound-assessments__assessment-delimiter" />
