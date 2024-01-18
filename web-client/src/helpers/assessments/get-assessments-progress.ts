@@ -69,7 +69,7 @@ const getSubmissions = <S>(assessment: any, submissions: any[], type: Assessment
         case AssessmentType.HOMEWORK:
           return submission.assessment && submission.assessment.id === assessment.id
         case AssessmentType.SURVEY:
-          return submission.assessment && submission.assessment.id === assessment.id
+          return submission.assessment && submission.assessment.commonId === assessment.commonId
         case AssessmentType.QUIZ:
           return submission.quiz && submission.quiz.commonId === assessment.commonId
       }

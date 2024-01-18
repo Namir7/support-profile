@@ -18,6 +18,7 @@ export type SurveyNode = {
   id: string
   type: 'survey'
   title: string
+  commonId: string
 }
 
 type SubmissionNode = {
@@ -82,7 +83,8 @@ export const getSurveysResult = (
 const mapSurvey = (survey: any): SurveyNode => ({
   id: survey.id,
   type: 'survey',
-  title: survey.title
+  title: survey.title,
+  commonId: survey.commonId
 })
 
 const mapAnswer = (answer: any): AnswerNode => {

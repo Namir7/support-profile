@@ -38,7 +38,10 @@ const enhanceDeletedAssessments = (...sources: DeletedAssessmentNode[][]) => {
 
   deletesAssessments = removeDuplicateAssessments(deletesAssessments)
 
-  deletesAssessments = deletesAssessments.sort((a, b) => getLectureOverallNumber(b.lecture.id, course) - getLectureOverallNumber(a.lecture.id, course))
+  deletesAssessments = deletesAssessments.sort(
+    (a, b) =>
+      getLectureOverallNumber(b.lecture.id, course) - getLectureOverallNumber(a.lecture.id, course)
+  )
 
   return deletesAssessments
 }
