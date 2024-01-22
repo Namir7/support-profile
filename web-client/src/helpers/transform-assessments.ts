@@ -5,7 +5,7 @@ export const filterAssessmentsSubmittedOnly = (assessments: any[]) =>
 
 export const reduceAssessmentsUnique = (assessments: any[]) =>
   assessments.reduce((acc, value) => {
-    const exist = acc.some(({ id }) => value.id === id)
+    const exist = acc.some(({ id, commonId }) => value.id === id || value.commonId === commonId)
 
     if (exist) {
       return [...acc]

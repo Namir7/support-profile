@@ -54,6 +54,8 @@ export const getDeletedAssessments = (
 
       if (type === AssessmentType.QUIZ) {
         return id === submission.assessment.commonId
+      } else if (type === AssessmentType.SURVEY) {
+        return id === submission.assessment.commonId
       } else {
         return id === submission.assessment.id
       }
@@ -85,7 +87,7 @@ const mapDeletedAssessment = (assessment: any, submission: any): DeletedAssessme
       case AssessmentType.QUIZ:
         return assessment.commonId
       case AssessmentType.SURVEY:
-        return assessment.id
+        return assessment.commonId
     }
   })(),
   section: submission.section,
