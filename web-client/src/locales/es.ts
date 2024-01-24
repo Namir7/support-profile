@@ -4,7 +4,7 @@ export const es = {
     2: 'Febrero',
     3: 'Marzo',
     4: 'Abril',
-    5: 'Puede',
+    5: 'Mayo',
     6: 'Junio',
     7: 'Julio',
     8: 'Agosto',
