@@ -65,7 +65,8 @@ export const pt = {
     surveyCount: 'Pesquisas',
     webinarsCount: 'Webinars',
     neverSeen: 'nunca',
-    showPrevious: 'mostrar anterior'
+    showPrevious: 'mostrar anterior',
+    goToAmo: "Abrir no AmoCRM"
   },
   lectureDetail: {
     title: 'Selecione o status para {msg}',

@@ -1,27 +1,43 @@
 <script setup lang="ts">
 import PreviousEmailsView from './previous-emails.view.vue'
 
-import { PropType, ref } from 'vue'
+import { computed, PropType, ref } from 'vue'
 import { getDate } from '../utils/get-date-formatted'
 import { upper } from '../utils/upper'
 import { EmailNode } from '../helpers/get-user-emails'
 
-defineProps({
+const props = defineProps({
   user: Object as PropType<any>,
   emails: Object as PropType<EmailNode[]>
 })
 
+const amoButtonClicked = ref(false)
 const previousEmailsOpened = ref(false)
 
 const showEmails = () => {
   previousEmailsOpened.value = true
 }
+
+const goToAmo = () => {
+  window.open(props.user.amoLink, '_blank').focus()
+
+  amoButtonClicked.value = true
+}
+
+const showGoToAmoButton = computed(
+  () => window === window.parent && props.user.amoLink && !amoButtonClicked.value
+)
 </script>
 
 <template>
   <div class="user-card">
     <div class="user-card__header">
-      <h1>{{ user.name }}</h1>
+      <div class="user-card__header-wrapper">
+        <h1>{{ user.name }}</h1>
+        <button v-if="showGoToAmoButton" class="go-to-amo-btn" @click="goToAmo">
+          {{ $t('userInfo.goToAmo') }}
+        </button>
+      </div>
       <div class="user-card__email-wrapper">
         <p class="user-card__email">{{ user.email }}</p>
         <span
@@ -100,6 +116,18 @@ const showEmails = () => {
   font-weight: bold;
 }
 
+.go-to-amo-btn {
+  border-radius: 5px;
+  border: none;
+
+  padding: 0.5rem 0.75rem;
+
+  color: white;
+  background-color: rgb(72, 103, 243);
+
+  margin-bottom: 1rem;
+}
+
 .user-card {
   &__header {
     display: flex;
@@ -109,6 +137,11 @@ const showEmails = () => {
     padding-top: 1rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid #d5d9de;
+
+    &-wrapper {
+      display: flex;
+      justify-content: space-between;
+    }
 
     & .get-detailed-button {
       margin-left: auto;
