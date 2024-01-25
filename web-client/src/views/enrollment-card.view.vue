@@ -2,8 +2,9 @@
 import HealtScoreBadgeView from '../components-ui/healthscore-badge.view.vue'
 import InfoSectionView from '../views/enrollment-info-section.view.vue'
 import ProgressBarView from '../components-ui/progress-bar.view.vue'
+import ArrowIcon from '../icons/arrow.icon.vue'
 
-import { PropType } from 'vue'
+import { PropType, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useDetailed } from '../composables/use-detailed'
 
@@ -16,8 +17,19 @@ const [detailed] = useDetailed()
 const { t } = useI18n()
 
 const healthScore = Number(props.enrollment.healthScore)
-
 const healthscoreBadge = props.enrollment.healthScore
+
+const hidden = ref(false)
+
+const enrollmentContentClasses = (): string[] => {
+  let hiddenClass = ''
+
+  if (hidden.value) {
+    hiddenClass = 'enrollment__content--hidden'
+  }
+
+  return [hiddenClass]
+}
 
 const statusBadge = () => {
   const inactive = !props.enrollment.active
@@ -32,13 +44,28 @@ const statusBadge = () => {
 
 const showVersion = props.enrollment.course.version > 1
 const showTier = !props.enrollment.tier.isSingle
+
+const arrowDirection = (): 'top' | 'bottom' => (hidden.value ? 'top' : 'bottom')
+
+const toogleHidden = () => {
+  hidden.value = !hidden.value
+}
 </script>
 
 <template>
   <div class="enrollment">
     <div class="enrollment__title-wrapper">
-      <h3 class="enrollment__title">{{ enrollment.course.title }}</h3>
-      <span v-if="showVersion" class="enrollment__version"> v{{ enrollment.course.version }} </span>
+      <div class="enrollment__title-row">
+        <h3 class="enrollment__title">{{ enrollment.course.title }}</h3>
+        <span v-if="showVersion" class="enrollment__version">
+          v{{ enrollment.course.version }}
+        </span>
+
+        <button class="hide-btn" @click="toogleHidden">
+          <arrow-icon :direction="arrowDirection()" />
+        </button>
+      </div>
+
       <p v-if="showTier" class="enrollment__tier" :style="{ color: '#' + enrollment.tier.color }">
         {{ enrollment.tier.name }}
       </p>
@@ -54,16 +81,18 @@ const showTier = !props.enrollment.tier.isSingle
       </div>
     </div>
 
-    <div class="enrollment__info-section">
-      <InfoSectionView :enrollment="enrollment" :courseProgress="courseProgress" />
-    </div>
+    <div class="enrollment__content" :class="enrollmentContentClasses()">
+      <div class="enrollment__info-section">
+        <InfoSectionView :enrollment="enrollment" :courseProgress="courseProgress" />
+      </div>
 
-    <div v-if="!detailed" class="enrollment__progress-bar">
-      <ProgressBarView :progress="courseProgress.progress" />
-    </div>
+      <div v-if="!detailed" class="enrollment__progress-bar">
+        <ProgressBarView :progress="courseProgress.progress" />
+      </div>
 
-    <div v-if="detailed" class="enrollment__detailed">
-      <slot name="detailed" />
+      <div v-if="detailed" class="enrollment__detailed">
+        <slot name="detailed" />
+      </div>
     </div>
   </div>
 </template>
@@ -71,6 +100,17 @@ const showTier = !props.enrollment.tier.isSingle
 <style lang="scss" scoped>
 .bold {
   font-weight: bold;
+}
+
+.hide-btn {
+  background-color: white;
+  border: none;
+
+  height: fit-content;
+  width: fit-content;
+  margin-left: 0.5rem;
+
+  padding: 0;
 }
 
 .enrollment__badges {
@@ -115,6 +155,11 @@ const showTier = !props.enrollment.tier.isSingle
     &-wrapper {
       margin-bottom: 1rem;
     }
+
+    &-row {
+      display: flex;
+      align-items: center;
+    }
   }
 
   &__version {
@@ -130,6 +175,20 @@ const showTier = !props.enrollment.tier.isSingle
     font-weight: bold;
 
     font-size: 0.85rem;
+  }
+
+  &__content {
+    opacity: 1;
+    height: auto;
+    transition:
+      height 0ms 400ms,
+      opacity 400ms 0ms;
+
+    &--hidden {
+      opacity: 0;
+      height: 0;
+      overflow: hidden;
+    }
   }
 
   &__info-section {
@@ -149,7 +208,7 @@ const showTier = !props.enrollment.tier.isSingle
   .enrollment {
     &__title {
       max-width: 95%;
-      
+
       &-wrapper {
         padding-top: 1rem;
       }
