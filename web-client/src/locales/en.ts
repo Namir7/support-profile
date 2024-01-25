@@ -67,7 +67,8 @@ export const en = {
     surveyCount: 'Survey',
     webinarsCount: 'Webinars',
     neverSeen: 'never',
-    showPrevious: 'show previous'
+    showPrevious: 'show previous',
+    goToAmo: "Open in AmoCRM"
   },
   enrollment: {
     enrolled: 'Enrolled',
